@@ -768,14 +768,14 @@
   <!-- Continuous Background Telemetry Strip (Works Outside Formal Sessions!) -->
   <section class="passive-strip" aria-label="Background Autonomic Monitor">
     <div class="passive-status">
-      <div id="passiveDot" class="pulse-dot"></div>
+      <div id="passiveDot" class="pulse-dot paused"></div>
       <div>
         <div style="font-size:0.86rem; font-weight:700;">
-          Passive Background Recording: <span id="passiveStateLabel" style="color:var(--peak);">Active</span>
+          Passive Background Recording: <span id="passiveStateLabel" style="color:var(--ink-soft);">Waiting for Sensor</span>
           <button class="info-tip" data-term="passive" aria-label="Explain Passive Recording">?</button>
         </div>
         <div style="font-size:0.75rem; color:var(--ink-muted);" id="passiveSubtext">
-          Continuously measuring HRV in the background outside sessions · Next auto-snapshot in <strong id="passiveCountdown">05:00</strong>
+          Snapshots are recorded only from a connected BLE sensor. Simulation is never saved.
         </div>
       </div>
     </div>
@@ -802,10 +802,10 @@
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
           <div>
             <h2 class="card-title">Live Autonomic Stream</h2>
-            <p class="card-sub" id="sensorStatusText">Stream: Simulation Mode (Pair Garmin / BLE anytime without stopping)</p>
+            <p class="card-sub" id="sensorStatusText">Simulation preview — NOT saved. Connect a chest strap (Polar H10, HRM-Pro) to record.</p>
           </div>
           <div style="display:flex; gap:8px;">
-            <button id="btnSimToggle" class="btn btn-sm">Sim: Live</button>
+            <button id="btnSimToggle" class="btn btn-sm">Sim: On</button>
             <button id="btnSessionToggle" class="btn btn-primary">Start Guided Breath</button>
           </div>
         </div>
@@ -813,8 +813,8 @@
         <div class="visualizer-box">
           <canvas id="waveCanvas" width="640" height="210"></canvas>
           <div class="breath-prompt">
-            <div class="breath-phase" id="breathPhaseText">Passive Monitoring Active</div>
-            <div class="breath-detail" id="breathDetailText">Your HRV is tracked continuously even without starting a formal session</div>
+            <div class="breath-phase" id="breathPhaseText">Live Monitor</div>
+            <div class="breath-detail" id="breathDetailText">Passive snapshots are logged automatically while a real sensor is connected</div>
             <div id="adaptiveLockBadge" class="badge-lock" style="display:none;"></div>
           </div>
         </div>
@@ -822,21 +822,21 @@
         <div class="metrics-row">
           <div class="metric-tile">
             <div class="metric-label">Heart Rate</div>
-            <div class="metric-val"><span id="valHR">68</span> <span class="metric-unit">bpm</span></div>
+            <div class="metric-val"><span id="valHR">--</span> <span class="metric-unit">bpm</span></div>
           </div>
           <div class="metric-tile">
             <div class="metric-label">
               Live RMSSD
               <button class="info-tip" data-term="rmssd">?</button>
             </div>
-            <div class="metric-val"><span id="valRMSSD">54</span> <span class="metric-unit">ms</span></div>
+            <div class="metric-val"><span id="valRMSSD">--</span> <span class="metric-unit">ms</span></div>
           </div>
           <div class="metric-tile">
             <div class="metric-label">
               Coherence
               <button class="info-tip" data-term="coherence">?</button>
             </div>
-            <div class="metric-val"><span id="valCoherence">62</span> <span class="metric-unit">%</span></div>
+            <div class="metric-val"><span id="valCoherence">--</span> <span class="metric-unit">%</span></div>
           </div>
           <div class="metric-tile">
             <div class="metric-label" id="timerTileLabel">Session Clock</div>
@@ -848,7 +848,7 @@
       <!-- Right: Flexible Protocol Controls -->
       <div class="card">
         <h2 class="card-title">Flexible Session Options</h2>
-        <p class="card-sub">No rigid rules—practice for 1 minute or 30 minutes, or let passive mode track automatically.</p>
+        <p class="card-sub">Practice as long as you like. Coherence needs ≥64 s; resonance calibration needs 10 min.</p>
 
         <div class="control-group">
           <label class="control-label">
@@ -869,7 +869,7 @@
             <button class="info-tip" data-term="pacing">?</button>
           </label>
           <div class="pill-row" id="pacingModePills">
-            <button class="pill active" data-mode="adaptive">Adaptive Lock (Auto)</button>
+            <button class="pill active" data-mode="adaptive">Adaptive (Calibrate 10 min)</button>
             <button class="pill" data-mode="unforced">Unforced Natural</button>
             <button class="pill" data-mode="custom">Custom Rate</button>
           </div>
@@ -913,7 +913,7 @@
         </div>
 
         <div class="control-group">
-          <label class="control-label">Eyes-Closed Sensory Cues (Audio & Android Haptics)</label>
+          <label class="control-label">Eyes-Closed Sensory Cues (Audio & Android Haptics, paced modes only)</label>
           <div class="pill-row">
             <button id="btnAudioCue" class="pill active">Singing Bowl: ON</button>
             <button id="btnHapticCue" class="pill active">Haptic Pulse: ON</button>
@@ -935,8 +935,8 @@
     <div class="synthesis-card">
       <div class="synthesis-header">
         <div>
-          <h2 class="card-title" style="margin-bottom:2px;">Daily Autonomic Synthesis & Prescription</h2>
-          <p style="font-size:0.78rem; color:var(--ink-muted);">Combines all passive background snapshots + active breathing sessions for the selected date.</p>
+          <h2 class="card-title" style="margin-bottom:2px;">Daily Autonomic Synthesis <button class="info-tip" data-term="baseline" aria-label="How the status is calculated">?</button></h2>
+          <p style="font-size:0.78rem; color:var(--ink-muted);">Status compares resting passive snapshots with your own 14-day baseline. Wellness indicator only — not a medical diagnosis.</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <input type="date" id="summaryDateInput" style="width:auto; min-height:38px;" />
@@ -948,23 +948,23 @@
         <div>
           <h4 class="serif" style="font-size:1.12rem; margin-bottom:6px;" id="dailyHeadline">No readings recorded for this date yet.</h4>
           <p style="font-size:0.83rem; color:var(--ink-muted); margin-bottom:12px;" id="dailyNarrative">
-            Connect your Garmin/BLE sensor for background passive tracking, capture a quick snapshot, or load the sample full-day dataset to inspect how CADENCE synthesizes your day.
+            Connect a chest strap for passive tracking, or load the sample dataset to preview the synthesis.
           </p>
           <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.78rem;">
             <span><strong>Total Readings:</strong> <span id="dayCountTotal">0</span> (<span id="dayCountBreakdown">0 passive, 0 active</span>)</span>
-            <span><strong>Day Avg RMSSD:</strong> <span id="dayAvgRMSSD">--</span> ms</span>
-            <span><strong>Day Avg HR:</strong> <span id="dayAvgHR">--</span> bpm</span>
+            <span><strong>Resting RMSSD:</strong> <span id="dayAvgRMSSD">--</span> ms</span>
+            <span><strong>Passive Avg HR:</strong> <span id="dayAvgHR">--</span> bpm</span>
           </div>
         </div>
 
         <div>
           <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-gold); margin-bottom:8px;">
-            Actionable Recommendations For You
+            Observations
           </div>
           <ul class="rx-list" id="dailyRxList">
             <li>
               <strong>Start Passive or Spot Tracking</strong>
-              Keep the monitor tab open with your Garmin/BLE strap connected while working, or run a 2-minute breath reset to generate personalized physiological advice.
+              Keep the monitor open with a BLE chest strap connected while working.
             </li>
           </ul>
         </div>
@@ -976,22 +976,22 @@
       <div class="card">
         <div class="metric-label">14-Day Baseline RMSSD</div>
         <div class="metric-val"><span id="statBaselineRMSSD">--</span> <span class="metric-unit">ms</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);" id="statBaselineStatus">Established across passive & active logs</div>
+        <div style="font-size:0.74rem; color:var(--ink-muted);" id="statBaselineStatus">Resting passive snapshots only</div>
       </div>
       <div class="card">
-        <div class="metric-label">Active vs. Passive Lift</div>
+        <div class="metric-label">Paired Breathing Lift</div>
         <div class="metric-val"><span id="statResonanceLift">--</span> <span class="metric-unit">%</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);">HRV boost during guided breathing vs. desk work</div>
+        <div style="font-size:0.74rem; color:var(--ink-muted);" id="statLiftStatus">Session RMSSD vs. resting snapshot just before</div>
       </div>
       <div class="card">
-        <div class="metric-label">Personal Sweet-Spot</div>
-        <div class="metric-val"><span id="statSweetSpot">5.5</span> <span class="metric-unit">br/min</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);">Highest RSA amplitude cadence</div>
+        <div class="metric-label">Personal Resonance Rate</div>
+        <div class="metric-val"><span id="statSweetSpot">--</span> <span class="metric-unit">br/min</span></div>
+        <div style="font-size:0.74rem; color:var(--ink-muted);" id="statSweetStatus">From a full Adaptive calibration</div>
       </div>
       <div class="card">
         <div class="metric-label">Total Stored Logs</div>
         <div class="metric-val"><span id="statTotalSessions">0</span> <span class="metric-unit">entries</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);">Passive snapshots + active sessions</div>
+        <div style="font-size:0.74rem; color:var(--ink-muted);" id="statTotalStatus">Passive snapshots + active sessions</div>
       </div>
     </div>
 
@@ -1003,7 +1003,8 @@
           <p class="card-sub" style="margin-bottom:0;">Tracks every background snapshot and breathing session chronologically.</p>
         </div>
         <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btnLoadSample" class="btn btn-sm">Load Full-Day Sample</button>
+          <button id="btnLoadSample" class="btn btn-sm">Load Sample (8 days)</button>
+          <button id="btnRemoveSample" class="btn btn-sm">Remove Sample</button>
           <button id="btnPrintPDF" class="btn btn-primary btn-sm">Print / Save PDF Report</button>
         </div>
       </div>
@@ -1034,7 +1035,7 @@
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3 class="card-title">Unified Telemetry Ledger</h3>
-        <button id="btnClearLogs" class="btn btn-sm no-print">Clear All</button>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;"><button id="btnRemoveLegacy" class="btn btn-sm">Remove Legacy v3.0</button><button id="btnClearLogs" class="btn btn-sm">Clear All</button></div>
       </div>
       <div style="overflow-x:auto;">
         <table>
@@ -1047,6 +1048,7 @@
               <th>HR</th>
               <th>RMSSD</th>
               <th>Coherence</th>
+              <th>Quality</th>
             </tr>
           </thead>
           <tbody id="ledgerBody"></tbody>
@@ -1063,19 +1065,19 @@
       <div class="insight-list" style="margin-bottom:0;">
         <div class="insight-box">
           <h4>1. Continuous Background Context</h4>
-          <p>Formal 5-minute breathing sessions only show how well you recover when trying. Passive 5-minute snapshots during real desk work, meetings, and digestion reveal true sympathetic load throughout the day.</p>
+          <p>Breathing sessions show how you respond to paced breathing. Passive 5-minute snapshots show your state during the day — but only seated, resting windows are comparable day to day; talking, walking and digestion lower HRV mechanically.</p>
         </div>
         <div class="insight-box">
           <h4>2. Individual Resonance Frequency</h4>
-          <p>Research by Lehrer & Vaschillo shows optimal baroreflex resonance lies between <strong>4.5 and 6.5 breaths/min</strong> depending on blood volume and vascular tone. Adaptive Lock finds your natural peak without rigid timers.</p>
+          <p>Research by Lehrer & Vaschillo shows optimal baroreflex resonance lies between <strong>~4.5 and 6.5 breaths/min</strong>. Adaptive mode runs a simplified 5-step, 10-minute calibration and picks the rate with the largest heart-rate swing per breath.</p>
         </div>
         <div class="insight-box">
           <h4>3. Sensor Guidance (Garmin & BLE)</h4>
-          <p>Chest straps (<strong>Garmin HRM-Pro, Polar H10, Coospo</strong>) stream true beat-to-beat RR-intervals. Garmin watches with <em>Broadcast Heart Rate</em> enabled work seamlessly for continuous passive HR/HRV tracking.</p>
+          <p>Chest straps (<strong>Garmin HRM-Pro, Polar H10, Coospo</strong>) stream true beat-to-beat RR intervals and are required for HRV. Most watches with <em>Broadcast Heart Rate</em> send heart rate only — CADENCE then shows HR but no RMSSD or coherence.</p>
         </div>
         <div class="insight-box">
           <h4>4. Cross-Platform Architecture</h4>
-          <p><strong>Android & Desktop:</strong> Chrome, Edge, or Brave over HTTPS supports Web Bluetooth, Screen Wake Lock, and Haptics. <strong>iOS:</strong> Open your GitHub Pages URL inside the free <em>Bluefy</em> browser for BLE pairing.</p>
+          <p><strong>Android & Desktop:</strong> Chrome, Edge, or Brave over HTTPS supports Web Bluetooth, Screen Wake Lock, and Haptics. <strong>iOS:</strong> Open your GitHub Pages URL inside the free <em>Bluefy</em> browser for BLE pairing. Recording pauses when the screen locks or the tab is hidden.</p>
         </div>
       </div>
     </div>
@@ -1084,7 +1086,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
           <h3 class="card-title">Live HRV & Breathwork Literature Feed</h3>
-          <p class="card-sub" id="litStatusText" style="margin-bottom:0;">Connected to Europe PMC / PubMed Open REST API (with offline cache).</p>
+          <p class="card-sub" id="litStatusText" style="margin-bottom:0;">Newest results from the Europe PMC REST API (with offline cache).</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <select id="litTopicSelect" style="width:auto; min-height:36px;">
@@ -1113,112 +1115,230 @@
 
 <script>
 (() => {
+  "use strict";
+
   /* =========================================================
      1. PLAIN-ENGLISH FOOTNOTE DICTIONARY
      ========================================================= */
   const FOOTNOTES = {
     passive: {
-      title: "Passive Background Recording (Outside Sessions)",
-      body: "You do NOT need to start a formal breathing session to record HRV. Whenever your Garmin/BLE sensor (or live stream) is active, CADENCE automatically saves a silent 5-minute autonomic snapshot in the background tagged with your current activity (e.g., Deep Work, Meeting, Post-Meal)."
+      title: "Passive Background Recording",
+      body: "Snapshots are recorded ONLY while a real BLE sensor is connected — simulation data is never saved.\n\n• Each snapshot is a 5-minute window of raw beat-to-beat RR intervals; RMSSD is computed once over the whole window.\n• A window is discarded if clean beats cover less than 60% of it, or if more than 20% of beats are artifacts.\n• After a breathing session there is a 60 s washout so paced breathing doesn't leak into passive data.\n• Changing the activity tag closes the current window and starts a new one.\n• Browsers pause JavaScript and Bluetooth when the screen locks or the tab is hidden. Keep the app open on screen; gaps simply lower window coverage."
     },
     openended: {
       title: "Flexible & Open-Ended Session Duration",
-      body: "Choose 'Open-Ended (Stopwatch)' to breathe for as short as 30 seconds or as long as 30 minutes without being forced into a rigid countdown. Press 'Finish & Save' whenever you feel ready."
+      body: "Choose 'Open-Ended (Stopwatch)' to breathe for as long as you like and press 'Finish & Save' whenever you're ready. Note: RMSSD needs at least ~30 clean beats and coherence needs 64 s of data, so very short sessions are saved with '--' for those values. Adaptive calibration needs 10 minutes."
     },
     rmssd: {
       title: "RMSSD (Root Mean Square of Successive Differences)",
-      body: "RMSSD (in milliseconds) reflects parasympathetic (vagus nerve) recovery. Higher scores mean stronger nervous system resilience. Compare your readings against your own 14-day baseline."
+      body: "Computed only from true beat-to-beat RR intervals (chest straps such as Polar H10 or Garmin HRM-Pro). Sensors that broadcast heart rate only — most watches — show '--', because RMSSD cannot be derived from averaged heart rate.\n\nArtifact handling: a beat is rejected if it deviates more than 20% from the local median of its 5 neighbours; differences spanning a rejected beat or a signal gap are excluded.\n\nLive value = last 60 s. RMSSD varies strongly between people and with age, so only compare against your own baseline."
     },
     coherence: {
-      title: "Cardiorespiratory Coherence (%)",
-      body: "Measures how smoothly your heart rate oscillates in harmony with breathing. During passive desk work, coherence naturally sits around 35–55%; during slow resonance breathing, it climbs above 75%."
+      title: "Cardiorespiratory Coherence (%) — Spectral",
+      body: "The last 64 s of RR intervals are resampled at 4 Hz, detrended and Hann-windowed. Coherence = share of 0.04–0.40 Hz power lying within ±0.03 Hz of the dominant peak (searched in 0.04–0.26 Hz).\n\nHigh values mean heart rate oscillates at one clear rhythm, which is typical of slow paced breathing. This is an open approximation and not identical to HeartMath's proprietary score. Needs 64 s of clean RR data."
     },
     pacing: {
       title: "Breathing Cadence Mode",
-      body: "• Adaptive Lock (Auto): Gently calibrates from 6.2 br/min downward and locks onto the exact rate that maximizes your heart wave amplitude.\n• Unforced Natural: Hides rigid breath prompts so you breathe comfortably without air hunger.\n• Custom Rate: Fixed pace between 4.5 and 7.0 breaths/min."
+      body: "• Adaptive (Calibrate): a simplified Lehrer/Vaschillo resonance protocol. Paces 6.5 → 6.0 → 5.5 → 5.0 → 4.5 br/min for 2 minutes each, ignores the first 30 s of every step, measures the mean peak-to-trough heart-rate swing per breath, then continues at the rate with the largest swing. Needs 10 minutes; shorter sessions give a partial result that is not saved as your resonance rate.\n• Unforced Natural: no pacing prompts. The recorded cadence is MEASURED from the spectral peak of your heart rhythm, not assumed.\n• Custom Rate: fixed pace between 4.5 and 7.0 br/min."
     },
     resonance: {
       title: "Resonance Frequency (br/min)",
-      body: "Every individual has a personal cardiovascular resonance speed (typically 4.5–6.5 breaths/min) where baroreflex feedback and vagal tone peak."
+      body: "Every individual has a personal cardiovascular resonance rate (typically about 4.5–6.5 breaths/min) where heart-rate oscillation from breathing is largest. Determine yours with a full Adaptive calibration session."
     },
     context: {
       title: "Flexible Context / Activity Label",
-      body: "Type any custom label or pick a suggestion. CADENCE groups your daily readings by context to diagnose what drains or restores your energy across the day."
+      body: "Type any custom label or pick a suggestion. Labels let you compare sessions done in different situations."
     },
     tension: {
       title: "Subjective State / Tension (1–5)",
-      body: "Rate how tense or drained you feel right now. CADENCE pairs subjective tension with objective RMSSD to detect hidden physiological fatigue."
+      body: "Rated for breathing sessions only. Passive snapshots don't store a tension value because the rating would be stale."
+    },
+    baseline: {
+      title: "How the Daily Status Is Calculated",
+      body: "Daily value = geometric mean RMSSD of RESTING passive snapshots only (Desk / Deep Work and Rest / Break).\n\nYour normal range = mean ± 0.5 SD of ln(RMSSD) across the daily values of the previous 14 days (at least 5 days required). This individual-baseline method follows the approach used in HRV-guided training research (e.g., Plews et al.).\n\nExcluded from the status: breathing sessions (paced breathing raises HRV by itself), meetings (talking changes breathing), walking (movement), and post-meal windows. These are still shown as context observations.\n\nThis is a wellness indicator, not a medical diagnosis."
     }
   };
 
   /* =========================================================
-     2. STATE & STORAGE
+     2. CONSTANTS, HELPERS, STATE & STORAGE
      ========================================================= */
   const STORAGE_KEY = "cadence_logs_v30";
-  const LIT_CACHE_KEY = "cadence_lit_cache_v30";
+  const LIT_CACHE_KEY = "cadence_lit_cache_v31";
   const THEME_KEY = "cadence_theme_v30";
+  const RESONANCE_KEY = "cadence_resonance_v31";
+  const SCHEMA_V = 31;
 
-  let logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  const PASSIVE_WINDOW_MS = 5 * 60 * 1000;
+  const MIN_WINDOW_MS = 60 * 1000;
+  const MIN_COVERAGE = 0.6;
+  const MAX_ARTIFACT_RATE = 0.2;
+  const WASHOUT_MS = 60 * 1000;
+  const LIVE_WINDOW_MS = 60 * 1000;
+  const SPECTRAL_WINDOW_SEC = 64;
+  const RESTING_CONTEXTS = ["Desk / Deep Work", "Rest / Break"];
+  const CONFOUNDED_CONTEXTS = {
+    "Meeting / Calls": "talking changes breathing rhythm and lowers RMSSD mechanically",
+    "Commute / Walk": "movement raises heart rate and lowers RMSSD regardless of stress",
+    "Post-Meal / Digestion": "digestion normally raises heart rate and lowers HRV for 1–2 hours"
+  };
+  const CAL_STEPS = [6.5, 6.0, 5.5, 5.0, 4.5];
+  const CAL_STEP_MS = 120 * 1000;
+  const CAL_SETTLE_MS = 30 * 1000;
+  const BASELINE_DAYS = 14;
+  const MIN_BASELINE_DAYS = 5;
+  const NO_RR_TIMEOUT_MS = 15000;
+  const PAIR_WINDOW_MS = 90 * 60 * 1000;
+
+  const $ = (id) => document.getElementById(id);
+  const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+  const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+  const stdev = (a) => {
+    if (a.length < 2) return 0;
+    const m = mean(a);
+    return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1));
+  };
+  const median = (a) => {
+    const s = [...a].sort((x, y) => x - y);
+    const m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  };
+  const round1 = (v) => Math.round(v * 10) / 10;
+  const geoMean = (a) => Math.exp(mean(a.map((v) => Math.log(v))));
+  const escapeHTML = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+  ));
+  const show = (v, suffix = "") => (isNum(v) ? `${v}${suffix}` : "--");
+
+  // Local calendar date (fixes UTC/WIB day-boundary bug)
+  function localDateKey(input) {
+    const d = new Date(input);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function shiftDateKey(key, days) {
+    const [y, m, d] = key.split("-").map(Number);
+    return localDateKey(new Date(y, m - 1, d + days));
+  }
+  const fmtTime = (ts) => new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+  function formatMMSS(sec) {
+    const s = Math.max(0, Math.round(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  function sanitizeEntry(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const ts = new Date(raw.timestamp);
+    if (typeof raw.id !== "string" || !raw.id || isNaN(ts.getTime())) return null;
+    if (raw.type !== "passive" && raw.type !== "active") return null;
+    const num = (v) => (v === null || v === undefined || v === "" ? null : (Number.isFinite(Number(v)) ? Number(v) : null));
+    return {
+      id: raw.id.slice(0, 80),
+      type: raw.type,
+      timestamp: ts.toISOString(),
+      context: String(raw.context ?? "").slice(0, 80),
+      durationSec: num(raw.durationSec) ?? 0,
+      cadence: num(raw.cadence) || null,
+      cadenceSource: ["paced", "measured", "calibrated"].includes(raw.cadenceSource) ? raw.cadenceSource : null,
+      hr: num(raw.hr),
+      rmssd: num(raw.rmssd),
+      coherence: num(raw.coherence),
+      tension: num(raw.tension),
+      quality: typeof raw.quality === "string" ? raw.quality.slice(0, 20) : null,
+      artifactRate: num(raw.artifactRate),
+      sample: raw.sample === true,
+      v: num(raw.v)
+    };
+  }
+
+  // Entries from v3.0 have no schema version: they may be simulated, so they're excluded from statistics.
+  const countsForStats = (l) => isNum(l.v) && l.v >= SCHEMA_V;
+  const isRestingPassive = (l) =>
+    countsForStats(l) && l.type === "passive" && isNum(l.rmssd) && l.rmssd > 0 && RESTING_CONTEXTS.includes(l.context);
+
+  let logs = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    logs = (Array.isArray(parsed) ? parsed : []).map(sanitizeEntry).filter(Boolean);
+  } catch (_) { logs = []; }
+  logs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+  let quotaWarned = false;
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    } catch (_) {
+      if (!quotaWarned) {
+        quotaWarned = true;
+        alert("Browser storage is full. Export a JSON backup, then clear old entries.");
+      }
+    }
+  }
+
+  // Stream state
+  let streamSource = "sim"; // "sim" (preview only, never saved) | "ble" | "none"
   let bleDevice = null;
   let bleCharacteristic = null;
-  let isSimulating = true;
-  let isSessionRunning = false;
-
-  // Passive background recording state (runs outside sessions!)
-  let passiveEnabled = true;
-  let passiveSecCounter = 0;
-  const PASSIVE_INTERVAL_SEC = 300; // Auto-snapshot every 5 minutes outside sessions
-  let passiveHRBuffer = [];
-  let passiveRMSSDBuffer = [];
-  let passiveCohBuffer = [];
+  let bleConnectedAt = 0;
+  let lastRRSeenTs = 0;
+  let lastPacketTs = 0;
+  let sensorContactLost = false;
+  let segId = 0;
+  let beatClock = 0;
+  let liveBeats = [];
+  let hrHistory = [];
+  let currentHR = null;
+  let liveRMSSD = null;
+  let liveCoherence = null;
 
   // Active session state
-  let pacingMode = "adaptive";
-  let targetRate = 5.5;
-  let targetDurationSec = 0; // 0 = open-ended stopwatch
+  let isSessionRunning = false;
+  let sessionStartTs = 0;
   let sessionElapsedSec = 0;
+  let sessionSource = null;
+  let activeBeats = [];
+  let activeHR = [];
+  let activeCoh = [];
+  let activePeakHz = [];
+  let pacingMode = "adaptive";
+  let targetRate = CAL_STEPS[0];
+  let customRate = 5.5;
+  let targetDurationSec = 0;
   let perceivedTension = 3;
   let audioEnabled = true;
   let hapticEnabled = true;
   let wakeLock = null;
-
-  // Live telemetry buffers
-  let currentHR = 68;
-  let rrIntervals = [880, 895, 870, 905, 885];
-  let hrHistory = [];
-  let coherenceScore = 54;
-  let rmssdScore = 52;
-  let activeHRBuffer = [];
-  let activeRMSSDBuffer = [];
-  let activeCohBuffer = [];
-
-  // Adaptive RSA tracker
-  let rateAmplitudeMap = {};
+  let cal = null;
   let lockedRate = null;
   let lastBreathPhase = "";
+
+  // Passive state
+  let passiveEnabled = true;
+  let passiveWindowStart = null;
+  let passiveBeats = [];
+  let passiveHR = [];
+  let passiveCoh = [];
+  let washoutUntil = 0;
+  let passiveMsg = null;
+  let passiveMsgUntil = 0;
 
   /* =========================================================
      3. THEME & PWA SETUP
      ========================================================= */
-  const savedTheme = localStorage.getItem(THEME_KEY) || "light";
-  if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  if ((localStorage.getItem(THEME_KEY) || "light") === "dark") document.documentElement.setAttribute("data-theme", "dark");
 
-  document.getElementById("btnTheme").addEventListener("click", () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const next = isDark ? "light" : "dark";
+  $("btnTheme").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem(THEME_KEY, next);
   });
 
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
   let deferredPrompt = null;
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    const btn = document.getElementById("btnInstallPWA");
+    const btn = $("btnInstallPWA");
     btn.style.display = "inline-flex";
     btn.onclick = async () => {
       if (!deferredPrompt) return;
@@ -1238,251 +1358,474 @@
       document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
       btn.classList.add("active");
       const target = btn.dataset.tab;
-      document.getElementById(`view-${target}`).classList.add("active");
+      $(`view-${target}`).classList.add("active");
       if (target === "analytics") renderAnalytics();
       if (target === "science") loadLiterature();
     });
   });
 
-  const modal = document.getElementById("infoModal");
+  const modal = $("infoModal");
   document.querySelectorAll(".info-tip").forEach((tip) => {
     tip.addEventListener("click", (e) => {
+      e.preventDefault();
       e.stopPropagation();
       const item = FOOTNOTES[tip.dataset.term];
       if (!item) return;
-      document.getElementById("modalTitle").textContent = item.title;
-      document.getElementById("modalBody").innerText = item.body;
+      $("modalTitle").textContent = item.title;
+      $("modalBody").innerText = item.body;
       modal.classList.add("open");
     });
   });
-  document.getElementById("btnCloseModal").addEventListener("click", () => modal.classList.remove("open"));
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.remove("open");
-  });
+  $("btnCloseModal").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+  const analyticsVisible = () => $("view-analytics").classList.contains("active");
+  const refreshAnalyticsIfVisible = () => { if (analyticsVisible()) renderAnalytics(); };
 
   /* =========================================================
-     5. PASSIVE BACKGROUND RECORDING (OUTSIDE SESSIONS)
+     5. SIGNAL PROCESSING (RR → RMSSD, SPECTRAL COHERENCE, RSA)
      ========================================================= */
-  function savePassiveSnapshot(durationSecOverride = null) {
-    const avgHR = passiveHRBuffer.length
-      ? Math.round(passiveHRBuffer.reduce((a, b) => a + b, 0) / passiveHRBuffer.length)
-      : currentHR;
-    const avgRMSSD = passiveRMSSDBuffer.length
-      ? Math.round(passiveRMSSDBuffer.reduce((a, b) => a + b, 0) / passiveRMSSDBuffer.length)
-      : rmssdScore;
-    const avgCoh = passiveCohBuffer.length
-      ? Math.round(passiveCohBuffer.reduce((a, b) => a + b, 0) / passiveCohBuffer.length)
-      : coherenceScore;
+  const tail = (beats, ms) => {
+    const cutoff = Date.now() - ms;
+    let i = beats.length;
+    while (i > 0 && beats[i - 1].t >= cutoff) i--;
+    return beats.slice(i);
+  };
 
-    const entry = {
-      id: `pas-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      type: "passive",
-      timestamp: new Date().toISOString(),
-      context: document.getElementById("passiveTagSelect").value,
-      durationSec: durationSecOverride || Math.max(30, passiveSecCounter),
-      cadence: 0,
-      hr: avgHR,
-      rmssd: avgRMSSD,
-      coherence: avgCoh,
-      tension: perceivedTension
-    };
-
-    logs.unshift(entry);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
-    passiveSecCounter = 0;
-    passiveHRBuffer = [];
-    passiveRMSSDBuffer = [];
-    passiveCohBuffer = [];
+  // Reject a beat when it deviates >20% from the median of its (up to) 5 neighbours in the same segment.
+  function flagBeats(beats) {
+    const n = beats.length;
+    const ok = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const win = [];
+      for (let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) {
+        if (beats[j].seg === beats[i].seg) win.push(beats[j].rr);
+      }
+      const med = median(win);
+      ok[i] = win.length >= 3 && Math.abs(beats[i].rr - med) / med <= 0.2;
+    }
+    return ok;
   }
 
-  document.getElementById("btnCaptureSnapshotNow").addEventListener("click", () => {
-    savePassiveSnapshot(Math.max(30, passiveSecCounter));
-    const sub = document.getElementById("passiveSubtext");
-    sub.innerHTML = `<strong style="color:var(--peak);">Snapshot saved!</strong> (${currentHR} bpm · RMSSD ${rmssdScore} ms) · Next auto-snapshot in <strong id="passiveCountdown">05:00</strong>`;
-  });
-
-  document.getElementById("btnTogglePassive").addEventListener("click", (e) => {
-    passiveEnabled = !passiveEnabled;
-    const dot = document.getElementById("passiveDot");
-    const label = document.getElementById("passiveStateLabel");
-    if (passiveEnabled) {
-      dot.classList.remove("paused");
-      label.textContent = "Active";
-      label.style.color = "var(--peak)";
-      e.target.textContent = "Pause Auto-Log";
-    } else {
-      dot.classList.add("paused");
-      label.textContent = "Paused";
-      label.style.color = "var(--ink-soft)";
-      e.target.textContent = "Resume Auto-Log";
+  function rrStats(beats) {
+    const n = beats.length;
+    if (n < 30) return null;
+    const ok = flagBeats(beats);
+    let sumSq = 0, pairs = 0, okCount = 0, okSum = 0;
+    for (let i = 0; i < n; i++) {
+      if (!ok[i]) continue;
+      okCount++;
+      okSum += beats[i].rr;
+      if (i > 0 && ok[i - 1] && beats[i - 1].seg === beats[i].seg) {
+        const d = beats[i].rr - beats[i - 1].rr;
+        sumSq += d * d;
+        pairs++;
+      }
     }
-  });
+    if (pairs < 20) return null;
+    return { rmssd: Math.sqrt(sumSq / pairs), meanRR: okSum / okCount, artifactRate: 1 - okCount / n, cleanMs: okSum };
+  }
+
+  function spectralCoherence(beats) {
+    if (beats.length < 40) return null;
+    const lastSeg = beats[beats.length - 1].seg;
+    const t1 = beats[beats.length - 1].t / 1000;
+    const t0 = t1 - SPECTRAL_WINDOW_SEC;
+    const seg = beats.filter((b) => b.seg === lastSeg && b.t / 1000 >= t0 - 3);
+    if (seg.length < 40 || seg[0].t / 1000 > t0 + 2) return null;
+
+    const ok = flagBeats(seg);
+    if (ok.filter(Boolean).length / ok.length < 0.8) return null;
+    const vals = seg.map((b, i) => (ok[i] ? b.rr : null));
+    for (let i = 0; i < vals.length; i++) {
+      if (vals[i] !== null) continue;
+      let a = i - 1; while (a >= 0 && vals[a] === null) a--;
+      let b = i + 1; while (b < vals.length && vals[b] === null) b++;
+      const va = a >= 0 ? vals[a] : null;
+      const vb = b < vals.length ? vals[b] : null;
+      vals[i] = va !== null && vb !== null ? va + (vb - va) * (i - a) / (b - a) : (va ?? vb ?? seg[i].rr);
+    }
+    const times = seg.map((b) => b.t / 1000);
+
+    // Resample RR tachogram at 4 Hz
+    const fs = 4;
+    const N = SPECTRAL_WINDOW_SEC * fs;
+    const x = new Float64Array(N);
+    let k = 0;
+    for (let i = 0; i < N; i++) {
+      const t = t0 + i / fs;
+      while (k < times.length - 2 && times[k + 1] < t) k++;
+      const ta = times[k], tb = times[k + 1];
+      const frac = tb > ta ? Math.min(1, Math.max(0, (t - ta) / (tb - ta))) : 0;
+      x[i] = vals[k] + (vals[k + 1] - vals[k]) * frac;
+    }
+    // Linear detrend + Hann window
+    const xm = (N - 1) / 2;
+    let ym = 0; for (let i = 0; i < N; i++) ym += x[i]; ym /= N;
+    let sxy = 0, sxx = 0;
+    for (let i = 0; i < N; i++) { sxy += (i - xm) * (x[i] - ym); sxx += (i - xm) ** 2; }
+    const slope = sxy / sxx;
+    for (let i = 0; i < N; i++) {
+      x[i] = (x[i] - ym - slope * (i - xm)) * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (N - 1)));
+    }
+    // DFT on the bins of interest
+    const df = fs / N;
+    const loBin = Math.ceil(0.04 / df);
+    const pkHiBin = Math.floor(0.26 / df);
+    const hiBin = Math.floor(0.4 / df);
+    const power = [];
+    for (let bin = loBin - 1; bin <= hiBin + 1; bin++) {
+      let re = 0, im = 0;
+      const w = (2 * Math.PI * bin) / N;
+      for (let i = 0; i < N; i++) { re += x[i] * Math.cos(w * i); im -= x[i] * Math.sin(w * i); }
+      power[bin] = re * re + im * im;
+    }
+    let peakBin = loBin;
+    for (let b = loBin; b <= pkHiBin; b++) if (power[b] > power[peakBin]) peakBin = b;
+    const halfW = Math.round(0.03 / df);
+    let peakP = 0, totalP = 0;
+    for (let b = loBin; b <= hiBin; b++) {
+      totalP += power[b];
+      if (Math.abs(b - peakBin) <= halfW) peakP += power[b];
+    }
+    if (totalP <= 0) return null;
+    let peakHz = peakBin * df;
+    const a = power[peakBin - 1], c = power[peakBin + 1], bp = power[peakBin];
+    const den = a - 2 * bp + c;
+    if (den !== 0) peakHz = (peakBin + (0.5 * (a - c)) / den) * df;
+    return { coherence: Math.round((100 * peakP) / totalP), peakHz };
+  }
+
+  // Mean peak-to-trough heart-rate swing per breath cycle (Lehrer resonance criterion)
+  function rsaAmplitude(beats, rate) {
+    if (beats.length < 20) return null;
+    const ok = flagBeats(beats);
+    const periodMs = 60000 / rate;
+    const t0 = beats[0].t;
+    const cycles = new Map();
+    beats.forEach((b, i) => {
+      if (!ok[i]) return;
+      const key = `${b.seg}:${Math.floor((b.t - t0) / periodMs)}`;
+      if (!cycles.has(key)) cycles.set(key, []);
+      cycles.get(key).push(60000 / b.rr);
+    });
+    const amps = [];
+    cycles.forEach((arr) => { if (arr.length >= 4) amps.push(Math.max(...arr) - Math.min(...arr)); });
+    if (amps.length < 3) return null;
+    return { amp: mean(amps), cycles: amps.length };
+  }
 
   /* =========================================================
-     6. WEB BLUETOOTH (GARMIN / BLE HEART RATE 0x180D)
+     6. DATA INGESTION (BLE + SIMULATION PREVIEW)
      ========================================================= */
-  document.getElementById("btnConnectBLE").addEventListener("click", async () => {
+  const sensorSendsRR = () => lastRRSeenTs > 0 && Date.now() - lastRRSeenTs < NO_RR_TIMEOUT_MS;
+  const hrOnlyDetected = () =>
+    streamSource === "ble" && Date.now() - bleConnectedAt > NO_RR_TIMEOUT_MS && !sensorSendsRR();
+
+  function isPassiveCollecting(now) {
+    return passiveEnabled && !isSessionRunning && streamSource === "ble" && !sensorContactLost &&
+      now >= washoutUntil && passiveWindowStart !== null;
+  }
+
+  function ingest(hr, rrList) {
+    const now = Date.now();
+    const packetMs = rrList.reduce((s, v) => s + v, 0);
+    if (now - lastPacketTs > 3000) {
+      segId++; // real signal gap: never compute differences across it
+      beatClock = now - packetMs;
+    } else if (Math.abs(beatClock + packetMs - now) > 4000) {
+      beatClock = now - packetMs; // re-align clock drift without breaking the beat sequence
+    }
+    lastPacketTs = now;
+    const collectingPassive = isPassiveCollecting(now);
+
+    for (const rr of rrList) {
+      if (rr < 300 || rr > 2000) { segId++; continue; }
+      beatClock += rr;
+      const beat = { rr, t: beatClock, seg: segId };
+      liveBeats.push(beat);
+      if (isSessionRunning) activeBeats.push(beat);
+      else if (collectingPassive) passiveBeats.push(beat);
+    }
+    const cutoff = now - 180000;
+    while (liveBeats.length && liveBeats[0].t < cutoff) liveBeats.shift();
+
+    if (isNum(hr) && hr > 25 && hr < 230) {
+      currentHR = Math.round(hr);
+      hrHistory.push(hr);
+      if (hrHistory.length > 90) hrHistory.shift();
+      if (isSessionRunning) activeHR.push(hr);
+      else if (collectingPassive) passiveHR.push(hr);
+    }
+  }
+
+  function handleHRMeasurement(event) {
+    const data = event.target.value;
+    const flags = data.getUint8(0);
+    const is16Bit = (flags & 0x01) !== 0;
+    const contactSupported = (flags & 0x04) !== 0;
+    const contactDetected = (flags & 0x02) !== 0;
+    let offset = 1;
+    const hr = is16Bit ? data.getUint16(offset, true) : data.getUint8(offset);
+    offset += is16Bit ? 2 : 1;
+    if (flags & 0x08) offset += 2; // Energy Expended field
+
+    const rrs = [];
+    if (flags & 0x10) {
+      while (offset + 1 < data.byteLength) {
+        rrs.push(Math.round((data.getUint16(offset, true) / 1024) * 1000));
+        offset += 2;
+      }
+    }
+
+    sensorContactLost = contactSupported && !contactDetected;
+    if (sensorContactLost) { segId++; return; }
+    if (rrs.length) lastRRSeenTs = Date.now();
+    if (streamSource !== "ble") return;
+    // No fallback RR from averaged HR: that would produce fake HRV.
+    ingest(hr, rrs);
+  }
+
+  let simClock = 0;
+  function simulateTick() {
+    const now = Date.now();
+    if (!simClock || now - simClock > 5000) simClock = now - 1000;
+    const paced = isSessionRunning && pacingMode !== "unforced";
+    const breathRate = isSessionRunning ? (paced ? targetRate : 6.0) : 14;
+    // Simulated person with resonance near 5.4 br/min, so calibration can be previewed
+    const gain = isSessionRunning ? Math.exp(-((breathRate - 5.4) ** 2) / 0.6) : 0;
+    const amp = isSessionRunning ? 3 + 7 * gain : 2.5;
+    const base = isSessionRunning ? 66 : 72;
+    const rrs = [];
+    let hrSum = 0;
+    while (simClock < now) {
+      const hr = base + amp * Math.sin(2 * Math.PI * (breathRate / 60) * (simClock / 1000)) + (Math.random() - 0.5) * 1.5;
+      const rr = 60000 / hr;
+      rrs.push(Math.round(Math.random() < 0.004 ? rr * 2 : rr)); // occasional missed beat to exercise the artifact filter
+      simClock += rr;
+      hrSum += hr;
+    }
+    ingest(rrs.length ? hrSum / rrs.length : null, rrs);
+  }
+
+  function resetStreamBuffers() {
+    segId++;
+    liveBeats = [];
+    hrHistory = [];
+    currentHR = null;
+    simClock = 0;
+  }
+
+  $("btnConnectBLE").addEventListener("click", async () => {
     if (!navigator.bluetooth) {
       alert("Web Bluetooth is unavailable in this browser. On Android/Desktop use Chrome or Edge over HTTPS. On iOS, open this link in the Bluefy browser.");
       return;
     }
     try {
-      bleDevice = await navigator.bluetooth.requestDevice({
-        filters: [{ services: ["heart_rate"] }]
-      });
+      bleDevice = await navigator.bluetooth.requestDevice({ filters: [{ services: ["heart_rate"] }] });
+      bleDevice.addEventListener("gattserverdisconnected", onBleDisconnect);
       const server = await bleDevice.gatt.connect();
       const service = await server.getPrimaryService("heart_rate");
       bleCharacteristic = await service.getCharacteristic("heart_rate_measurement");
-      await bleCharacteristic.startNotifications();
       bleCharacteristic.addEventListener("characteristicvaluechanged", handleHRMeasurement);
+      await bleCharacteristic.startNotifications();
 
-      isSimulating = false;
-      document.getElementById("btnSimToggle").textContent = "Sim: Off";
-      document.getElementById("sensorStatusText").textContent = `Connected: ${bleDevice.name || "Garmin / BLE Sensor"} (Streaming Passive & Active HRV)`;
-      document.getElementById("btnConnectBLE").textContent = "Garmin / BLE Live";
+      if (isSessionRunning) finishActiveSession(); // a simulated session is discarded
+      streamSource = "ble";
+      bleConnectedAt = Date.now();
+      lastRRSeenTs = 0;
+      resetStreamBuffers();
+      resetPassiveWindow();
+      $("btnSimToggle").disabled = true;
+      $("btnSimToggle").textContent = "Sim: Off";
+      $("btnConnectBLE").textContent = "Sensor Live";
       requestWakeLock();
-
-      bleDevice.addEventListener("gattserverdisconnected", () => {
-        document.getElementById("sensorStatusText").textContent = "Sensor disconnected — switched to Simulation";
-        document.getElementById("btnConnectBLE").textContent = "Connect Garmin / BLE";
-        isSimulating = true;
-        document.getElementById("btnSimToggle").textContent = "Sim: Live";
-      });
     } catch (err) {
       console.warn("BLE cancelled or failed:", err);
     }
   });
 
-  function handleHRMeasurement(event) {
-    const data = event.target.value;
-    const flags = data.getUint8(0);
-    const is16Bit = flags & 0x01;
-    const hasRR = (flags & 0x10) !== 0;
-    let offset = 1;
-    const hr = is16Bit ? data.getUint16(offset, true) : data.getUint8(offset);
-    offset += is16Bit ? 2 : 1;
-
-    if (flags & 0x08) offset += 2;
-
-    if (hasRR) {
-      while (offset + 1 < data.byteLength) {
-        const rawRR = data.getUint16(offset, true);
-        const rrMs = Math.round((rawRR / 1024) * 1000);
-        if (rrMs > 300 && rrMs < 2000) pushRR(rrMs);
-        offset += 2;
-      }
-    } else {
-      pushRR(Math.round(60000 / Math.max(40, hr)));
-    }
-    updateTelemetry(hr);
+  function onBleDisconnect() {
+    if (passiveWindowStart) showPassiveMsg(closePassiveWindow().msg);
+    streamSource = "none";
+    bleCharacteristic = null;
+    resetStreamBuffers();
+    $("btnSimToggle").disabled = false;
+    $("btnSimToggle").textContent = "Sim: Off";
+    $("btnConnectBLE").textContent = "Connect Garmin / BLE";
   }
 
-  document.getElementById("btnSimToggle").addEventListener("click", () => {
-    isSimulating = !isSimulating;
-    document.getElementById("btnSimToggle").textContent = isSimulating ? "Sim: Live" : "Sim: Paused";
-    document.getElementById("sensorStatusText").textContent = isSimulating
-      ? "Stream: Simulation Mode (Pair Garmin / BLE anytime without stopping)"
-      : "Stream: Paused";
+  $("btnSimToggle").addEventListener("click", () => {
+    if (streamSource === "ble") return;
+    if (isSessionRunning) finishActiveSession();
+    streamSource = streamSource === "sim" ? "none" : "sim";
+    resetStreamBuffers();
+    $("btnSimToggle").textContent = streamSource === "sim" ? "Sim: On" : "Sim: Off";
   });
 
-  function pushRR(ms) {
-    rrIntervals.push(ms);
-    if (rrIntervals.length > 32) rrIntervals.shift();
+  function renderSensorStatus() {
+    let text;
+    if (streamSource === "sim") {
+      text = "Simulation preview — NOT saved. Connect a chest strap (Polar H10, HRM-Pro) to record.";
+    } else if (streamSource === "none") {
+      text = "No stream. Connect a sensor, or turn on the simulation preview.";
+    } else {
+      const name = bleDevice?.name || "BLE sensor";
+      if (sensorContactLost) text = `${name}: no skin contact — moisten the strap electrodes.`;
+      else if (hrOnlyDetected()) text = `${name}: sends heart rate only (no RR intervals) — HRV unavailable. Use a chest strap for HRV.`;
+      else if (sensorSendsRR()) text = `${name}: beat-to-beat RR intervals OK.`;
+      else text = `${name}: connected, waiting for RR intervals…`;
+    }
+    $("sensorStatusText").textContent = text;
   }
 
-  function computeRMSSD() {
-    if (rrIntervals.length < 3) return 50;
-    let sumSq = 0;
-    let count = 0;
-    for (let i = 1; i < rrIntervals.length; i++) {
-      const diff = rrIntervals[i] - rrIntervals[i - 1];
-      sumSq += diff * diff;
-      count++;
-    }
-    return Math.min(160, Math.max(12, Math.round(Math.sqrt(sumSq / count))));
-  }
-
-  function updateTelemetry(hr) {
-    currentHR = Math.round(hr);
-    hrHistory.push(currentHR);
-    if (hrHistory.length > 90) hrHistory.shift();
-
-    rmssdScore = computeRMSSD();
-
-    if (hrHistory.length >= 10) {
-      const recent = hrHistory.slice(-24);
-      const maxH = Math.max(...recent);
-      const minH = Math.min(...recent);
-      const amp = maxH - minH;
-      let reversals = 0;
-      for (let i = 2; i < recent.length; i++) {
-        const d1 = recent[i - 1] - recent[i - 2];
-        const d2 = recent[i] - recent[i - 1];
-        if ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) reversals++;
-      }
-      const smoothness = Math.max(0, 1 - Math.max(0, reversals - 3) * 0.14);
-      const ampFactor = Math.min(1, amp / 12);
-      coherenceScore = Math.min(99, Math.max(18, Math.round((smoothness * 0.65 + ampFactor * 0.35) * 100)));
-
-      if (isSessionRunning && pacingMode === "adaptive" && !lockedRate) {
-        const bucket = targetRate.toFixed(1);
-        if (!rateAmplitudeMap[bucket]) rateAmplitudeMap[bucket] = [];
-        rateAmplitudeMap[bucket].push(amp * smoothness);
-
-        const buckets = Object.keys(rateAmplitudeMap);
-        if (sessionElapsedSec >= 60 && buckets.length >= 3) {
-          let bestRate = targetRate;
-          let bestScore = -1;
-          buckets.forEach((r) => {
-            const arr = rateAmplitudeMap[r];
-            const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
-            if (avg > bestScore) {
-              bestScore = avg;
-              bestRate = parseFloat(r);
-            }
-          });
-          lockedRate = bestRate;
-          targetRate = lockedRate;
-          const badge = document.getElementById("adaptiveLockBadge");
-          badge.style.display = "inline-block";
-          badge.textContent = `Resonance Locked: ${lockedRate.toFixed(1)} br/min`;
-        }
-      }
-    }
-
-    document.getElementById("valHR").textContent = currentHR;
-    document.getElementById("valRMSSD").textContent = rmssdScore;
-    document.getElementById("valCoherence").textContent = coherenceScore;
-
-    if (isSessionRunning) {
-      activeHRBuffer.push(currentHR);
-      activeRMSSDBuffer.push(rmssdScore);
-      activeCohBuffer.push(coherenceScore);
-    } else if (passiveEnabled) {
-      passiveHRBuffer.push(currentHR);
-      passiveRMSSDBuffer.push(rmssdScore);
-      passiveCohBuffer.push(coherenceScore);
-    }
+  function renderLiveMetrics() {
+    $("valHR").textContent = show(currentHR);
+    $("valRMSSD").textContent = show(liveRMSSD);
+    $("valCoherence").textContent = show(liveCoherence);
   }
 
   /* =========================================================
-     7. EYES-CLOSED AUDIO & HAPTICS
+     7. PASSIVE BACKGROUND RECORDING
+     ========================================================= */
+  function resetPassiveWindow() {
+    passiveWindowStart = null;
+    passiveBeats = [];
+    passiveHR = [];
+    passiveCoh = [];
+  }
+
+  function showPassiveMsg(msg) {
+    passiveMsg = msg;
+    passiveMsgUntil = Date.now() + 10000;
+  }
+
+  function closePassiveWindow() {
+    const start = passiveWindowStart;
+    const beats = passiveBeats, hrs = passiveHR, cohs = passiveCoh;
+    resetPassiveWindow();
+    if (!start) return { saved: false, msg: "No recording window open." };
+    const durMs = Date.now() - start;
+    if (durMs < MIN_WINDOW_MS) return { saved: false, msg: "Window shorter than 60 s — not saved." };
+    if (!hrs.length) return { saved: false, msg: "No sensor data received in this window — not saved." };
+
+    const hrOnly = beats.length < 10;
+    let rmssd = null, artifactRate = null, quality = "hr-only";
+    if (!hrOnly) {
+      const s = rrStats(beats);
+      const coverage = s ? s.cleanMs / durMs : 0;
+      if (!s || coverage < MIN_COVERAGE || s.artifactRate > MAX_ARTIFACT_RATE) {
+        return {
+          saved: false,
+          msg: `Snapshot discarded — low signal quality (coverage ${Math.round(coverage * 100)}%, artifacts ${s ? Math.round(s.artifactRate * 100) : "--"}%).`
+        };
+      }
+      rmssd = round1(s.rmssd);
+      artifactRate = Math.round(s.artifactRate * 1000) / 1000;
+      quality = "ok";
+    }
+
+    const entry = {
+      id: `pas-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      type: "passive",
+      timestamp: new Date(start).toISOString(),
+      context: $("passiveTagSelect").value,
+      durationSec: Math.round(durMs / 1000),
+      cadence: null,
+      cadenceSource: null,
+      hr: Math.round(mean(hrs)),
+      rmssd,
+      coherence: cohs.length ? Math.round(median(cohs)) : null,
+      tension: null,
+      quality,
+      artifactRate,
+      sample: false,
+      v: SCHEMA_V
+    };
+    logs.unshift(entry);
+    persist();
+    refreshAnalyticsIfVisible();
+    return { saved: true, msg: `Snapshot saved — ${entry.hr} bpm · RMSSD ${show(rmssd, " ms")}.` };
+  }
+
+  function tickPassive(now) {
+    const eligible = passiveEnabled && streamSource === "ble" && !sensorContactLost && now >= washoutUntil;
+    if (!eligible) {
+      if (passiveWindowStart && (streamSource !== "ble" || !passiveEnabled)) resetPassiveWindow();
+      return;
+    }
+    if (passiveWindowStart === null) { passiveWindowStart = now; return; }
+    if (now - passiveWindowStart >= SPECTRAL_WINDOW_SEC * 1000) {
+      const spec = spectralCoherence(tail(passiveBeats, (SPECTRAL_WINDOW_SEC + 4) * 1000));
+      if (spec) passiveCoh.push(spec.coherence);
+    }
+    if (now - passiveWindowStart >= PASSIVE_WINDOW_MS) showPassiveMsg(closePassiveWindow().msg);
+  }
+
+  function renderPassiveStrip(now) {
+    const dot = $("passiveDot");
+    const label = $("passiveStateLabel");
+    let state, color, paused = true, sub;
+
+    if (!passiveEnabled) {
+      state = "Paused"; color = "var(--ink-soft)"; sub = "Auto-logging paused.";
+    } else if (streamSource !== "ble") {
+      state = "Waiting for Sensor"; color = "var(--ink-soft)";
+      sub = "Snapshots are recorded only from a connected BLE sensor. Simulation is never saved.";
+    } else if (sensorContactLost) {
+      state = "No Contact"; color = "var(--warn)"; sub = "Strap reports no skin contact.";
+    } else if (isSessionRunning) {
+      state = "Paused During Session"; color = "var(--ink-soft)"; sub = "Passive logging resumes after the session plus 60 s washout.";
+    } else if (now < washoutUntil) {
+      state = "Washout"; color = "var(--accent-gold)";
+      sub = `Post-session washout · passive window starts in ${Math.ceil((washoutUntil - now) / 1000)} s`;
+    } else if (passiveWindowStart) {
+      state = "Recording"; color = "var(--peak)"; paused = false;
+      sub = `Recording 5-min window · next snapshot in ${formatMMSS((PASSIVE_WINDOW_MS - (now - passiveWindowStart)) / 1000)}`;
+      if (hrOnlyDetected()) sub += " · HR only (sensor sends no RR)";
+    } else {
+      state = "Starting"; color = "var(--peak)"; sub = "Opening recording window…";
+    }
+    if (passiveMsg && now < passiveMsgUntil) sub = `${passiveMsg} · ${sub}`;
+
+    dot.classList.toggle("paused", paused);
+    label.textContent = state;
+    label.style.color = color;
+    $("passiveSubtext").textContent = sub;
+  }
+
+  $("btnCaptureSnapshotNow").addEventListener("click", () => {
+    if (streamSource !== "ble") { showPassiveMsg("Connect a real sensor first — simulation is never saved."); return; }
+    showPassiveMsg(closePassiveWindow().msg);
+    renderPassiveStrip(Date.now());
+  });
+
+  $("passiveTagSelect").addEventListener("change", () => {
+    // Close the window so a snapshot never mixes two activities
+    if (passiveWindowStart && Date.now() - passiveWindowStart >= MIN_WINDOW_MS) showPassiveMsg(closePassiveWindow().msg);
+    else resetPassiveWindow();
+  });
+
+  $("btnTogglePassive").addEventListener("click", (e) => {
+    passiveEnabled = !passiveEnabled;
+    if (!passiveEnabled) resetPassiveWindow();
+    e.target.textContent = passiveEnabled ? "Pause Auto-Log" : "Resume Auto-Log";
+    renderPassiveStrip(Date.now());
+  });
+
+  /* =========================================================
+     8. EYES-CLOSED AUDIO & HAPTICS
      ========================================================= */
   let audioCtx = null;
-
   function triggerSensoryCue(phase) {
-    if (hapticEnabled && "vibrate" in navigator) {
-      navigator.vibrate(phase === "inhale" ? [35] : [20, 40, 20]);
-    }
+    if (hapticEnabled && "vibrate" in navigator) navigator.vibrate(phase === "inhale" ? [35] : [20, 40, 20]);
     if (!audioEnabled) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
-
       const now = audioCtx.currentTime;
       const baseFreq = phase === "inhale" ? 256 : 192;
-      const freqs = coherenceScore >= 75 ? [baseFreq, baseFreq * 1.5] : [baseFreq];
-
+      const freqs = isNum(liveCoherence) && liveCoherence >= 60 ? [baseFreq, baseFreq * 1.5] : [baseFreq];
       freqs.forEach((f) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -1500,7 +1843,7 @@
   }
 
   /* =========================================================
-     8. FLEXIBLE SESSION CONTROLS & LIFECYCLE
+     9. SESSION CONTROLS, CALIBRATION & LIFECYCLE
      ========================================================= */
   document.querySelectorAll("#durationPills .pill").forEach((pill) => {
     pill.addEventListener("click", () => {
@@ -1514,20 +1857,19 @@
 
   document.querySelectorAll("#pacingModePills .pill").forEach((pill) => {
     pill.addEventListener("click", () => {
+      if (isSessionRunning) return;
       document.querySelectorAll("#pacingModePills .pill").forEach((p) => p.classList.remove("active"));
       pill.classList.add("active");
       pacingMode = pill.dataset.mode;
-      document.getElementById("customRateBox").style.display = pacingMode === "custom" ? "block" : "none";
-      if (pacingMode === "adaptive") {
-        targetRate = 6.2;
-        lockedRate = null;
-      }
+      $("customRateBox").style.display = pacingMode === "custom" ? "block" : "none";
+      targetRate = pacingMode === "custom" ? customRate : (pacingMode === "adaptive" ? CAL_STEPS[0] : 6.0);
     });
   });
 
-  document.getElementById("rateSlider").addEventListener("input", (e) => {
-    targetRate = parseFloat(e.target.value);
-    document.getElementById("rateLabel").textContent = targetRate.toFixed(1);
+  $("rateSlider").addEventListener("input", (e) => {
+    customRate = parseFloat(e.target.value);
+    if (pacingMode === "custom") targetRate = customRate;
+    $("rateLabel").textContent = customRate.toFixed(1);
   });
 
   document.querySelectorAll("#tensionPills .pill").forEach((pill) => {
@@ -1538,132 +1880,195 @@
     });
   });
 
-  document.getElementById("btnAudioCue").addEventListener("click", (e) => {
+  $("btnAudioCue").addEventListener("click", (e) => {
     audioEnabled = !audioEnabled;
     e.target.classList.toggle("active", audioEnabled);
     e.target.textContent = `Singing Bowl: ${audioEnabled ? "ON" : "OFF"}`;
   });
 
-  document.getElementById("btnHapticCue").addEventListener("click", (e) => {
+  $("btnHapticCue").addEventListener("click", (e) => {
     hapticEnabled = !hapticEnabled;
     e.target.classList.toggle("active", hapticEnabled);
     e.target.textContent = `Haptic Pulse: ${hapticEnabled ? "ON" : "OFF"}`;
   });
 
-  function formatMMSS(sec) {
-    const s = Math.max(0, sec);
-    const m = String(Math.floor(s / 60)).padStart(2, "0");
-    const rem = String(s % 60).padStart(2, "0");
-    return `${m}:${rem}`;
-  }
-
   function updateClockUI() {
-    const valEl = document.getElementById("valTimer");
-    const unitEl = document.getElementById("timerTileUnit");
-    const labelEl = document.getElementById("timerTileLabel");
-
+    const valEl = $("valTimer"), unitEl = $("timerTileUnit"), labelEl = $("timerTileLabel");
     if (!isSessionRunning) {
-      if (targetDurationSec === 0) {
-        labelEl.textContent = "Session Clock";
-        valEl.textContent = "00:00";
-        unitEl.textContent = "open";
-      } else {
-        labelEl.textContent = "Target Time";
-        valEl.textContent = formatMMSS(targetDurationSec);
-        unitEl.textContent = "min";
-      }
+      if (targetDurationSec === 0) { labelEl.textContent = "Session Clock"; valEl.textContent = "00:00"; unitEl.textContent = "open"; }
+      else { labelEl.textContent = "Target Time"; valEl.textContent = formatMMSS(targetDurationSec); unitEl.textContent = "min"; }
       return;
     }
-
-    if (targetDurationSec === 0) {
-      labelEl.textContent = "Elapsed";
-      valEl.textContent = formatMMSS(sessionElapsedSec);
-      unitEl.textContent = "free";
-    } else {
-      labelEl.textContent = "Remaining";
-      valEl.textContent = formatMMSS(targetDurationSec - sessionElapsedSec);
-      unitEl.textContent = "min";
-    }
+    if (targetDurationSec === 0) { labelEl.textContent = "Elapsed"; valEl.textContent = formatMMSS(sessionElapsedSec); unitEl.textContent = "free"; }
+    else { labelEl.textContent = "Remaining"; valEl.textContent = formatMMSS(targetDurationSec - sessionElapsedSec); unitEl.textContent = "min"; }
   }
 
   async function requestWakeLock() {
-    try {
-      if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
-    } catch (_) {}
+    try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch (_) {}
   }
-
-  document.getElementById("btnSessionToggle").addEventListener("click", () => {
-    if (!isSessionRunning) {
-      // Flush any accumulated passive buffer before starting active session
-      if (passiveEnabled && passiveSecCounter >= 45) {
-        savePassiveSnapshot(passiveSecCounter);
-      }
-      isSessionRunning = true;
-      sessionElapsedSec = 0;
-      activeHRBuffer = [];
-      activeRMSSDBuffer = [];
-      activeCohBuffer = [];
-      rateAmplitudeMap = {};
-      lockedRate = null;
-      lastBreathPhase = "";
-      if (pacingMode === "adaptive") targetRate = 6.2;
-      document.getElementById("adaptiveLockBadge").style.display = "none";
-      document.getElementById("btnSessionToggle").textContent = "Finish & Save Breath";
-      requestWakeLock();
-      updateClockUI();
-    } else {
-      finishActiveSession();
-    }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && (streamSource === "ble" || isSessionRunning)) requestWakeLock();
   });
 
-  function finishActiveSession() {
-    isSessionRunning = false;
-    document.getElementById("btnSessionToggle").textContent = "Start Guided Breath";
-    document.getElementById("breathPhaseText").textContent = "Session Saved · Passive Resumed";
-    document.getElementById("breathDetailText").textContent = "Background HRV tracking continues automatically.";
+  function setBadge(text) {
+    const badge = $("adaptiveLockBadge");
+    badge.style.display = text ? "inline-block" : "none";
+    badge.textContent = text || "";
+  }
 
-    const avgHR = activeHRBuffer.length
-      ? Math.round(activeHRBuffer.reduce((a, b) => a + b, 0) / activeHRBuffer.length)
-      : currentHR;
-    const avgRMSSD = activeRMSSDBuffer.length
-      ? Math.round(activeRMSSDBuffer.reduce((a, b) => a + b, 0) / activeRMSSDBuffer.length)
-      : rmssdScore;
-    const avgCoh = activeCohBuffer.length
-      ? Math.round(activeCohBuffer.reduce((a, b) => a + b, 0) / activeCohBuffer.length)
-      : coherenceScore;
+  function startCalibration(now) {
+    cal = { step: 0, stepStart: now, results: [], done: false };
+    targetRate = CAL_STEPS[0];
+    lockedRate = null;
+  }
+
+  function renderCalBadge(now) {
+    const left = (CAL_STEP_MS - (now - cal.stepStart)) / 1000;
+    const settling = now - cal.stepStart < CAL_SETTLE_MS ? " (settling)" : "";
+    setBadge(`Calibrating ${cal.step + 1}/${CAL_STEPS.length} · ${CAL_STEPS[cal.step].toFixed(1)} br/min${settling} · ${formatMMSS(left)} left in step`);
+  }
+
+  function tickCalibration(now) {
+    if (now - cal.stepStart < CAL_STEP_MS) { renderCalBadge(now); return; }
+    const rate = CAL_STEPS[cal.step];
+    const beats = activeBeats.filter((b) => b.t >= cal.stepStart + CAL_SETTLE_MS && b.t < cal.stepStart + CAL_STEP_MS);
+    const r = rsaAmplitude(beats, rate);
+    cal.results.push({ rate, amp: r ? round1(r.amp) : null });
+    cal.step++;
+    if (cal.step < CAL_STEPS.length) {
+      cal.stepStart = now;
+      targetRate = CAL_STEPS[cal.step];
+      renderCalBadge(now);
+      return;
+    }
+    concludeCalibration(true);
+  }
+
+  function concludeCalibration(complete) {
+    cal.done = true;
+    const valid = cal.results.filter((r) => isNum(r.amp));
+    if (valid.length < (complete ? 3 : 2)) {
+      setBadge(complete ? "Calibration inconclusive — signal quality too low" : "Calibration incomplete — not enough steps finished");
+      return;
+    }
+    const best = valid.reduce((a, b) => (b.amp > a.amp ? b : a));
+    lockedRate = best.rate;
+    targetRate = best.rate;
+    setBadge(complete
+      ? `Resonance: ${best.rate.toFixed(1)} br/min (HR swing ${best.amp} bpm)`
+      : `Partial calibration — best of ${valid.length} tested rates: ${best.rate.toFixed(1)} br/min (not saved)`);
+    if (complete && sessionSource === "ble") {
+      localStorage.setItem(RESONANCE_KEY, JSON.stringify({ rate: best.rate, date: new Date().toISOString(), results: cal.results }));
+    }
+  }
+
+  $("btnSessionToggle").addEventListener("click", () => {
+    if (isSessionRunning) { finishActiveSession(); return; }
+    if (streamSource === "none") {
+      alert("No data stream. Connect a sensor, or turn on the simulation preview.");
+      return;
+    }
+    const now = Date.now();
+    if (passiveWindowStart && now - passiveWindowStart >= MIN_WINDOW_MS) showPassiveMsg(closePassiveWindow().msg);
+    else resetPassiveWindow();
+
+    isSessionRunning = true;
+    sessionStartTs = now;
+    sessionElapsedSec = 0;
+    sessionSource = streamSource;
+    activeBeats = []; activeHR = []; activeCoh = []; activePeakHz = [];
+    lastBreathPhase = "";
+    lockedRate = null;
+    cal = null;
+    setBadge(null);
+    if (pacingMode === "adaptive") {
+      startCalibration(now);
+      if (targetDurationSec > 0 && targetDurationSec < (CAL_STEPS.length * CAL_STEP_MS) / 1000) {
+        showPassiveMsg("Note: full calibration needs 10 min — this session will give a partial result");
+      }
+    } else if (pacingMode === "custom") {
+      targetRate = customRate;
+    }
+    $("btnSessionToggle").textContent = "Finish & Save Breath";
+    requestWakeLock();
+    updateClockUI();
+  });
+
+  function tickSession(now) {
+    sessionElapsedSec = Math.floor((now - sessionStartTs) / 1000);
+    if (sessionElapsedSec >= SPECTRAL_WINDOW_SEC) {
+      const spec = spectralCoherence(tail(activeBeats, (SPECTRAL_WINDOW_SEC + 4) * 1000));
+      if (spec) { activeCoh.push(spec.coherence); activePeakHz.push(spec.peakHz); }
+    }
+    if (cal && !cal.done) tickCalibration(now);
+    updateClockUI();
+    if (targetDurationSec > 0 && sessionElapsedSec >= targetDurationSec) finishActiveSession();
+  }
+
+  function finishActiveSession() {
+    if (!isSessionRunning) return;
+    const now = Date.now();
+    isSessionRunning = false;
+    if (cal && !cal.done) concludeCalibration(false);
+    $("btnSessionToggle").textContent = "Start Guided Breath";
+
+    const stats = rrStats(activeBeats);
+    let cadence = null, cadenceSource = null;
+    if (pacingMode === "unforced") {
+      if (activePeakHz.length) { cadence = round1(median(activePeakHz) * 60); cadenceSource = "measured"; }
+    } else if (pacingMode === "adaptive") {
+      if (lockedRate) { cadence = lockedRate; cadenceSource = "calibrated"; }
+    } else {
+      cadence = round1(targetRate); cadenceSource = "paced";
+    }
 
     const entry = {
-      id: `act-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: `act-${now}-${Math.random().toString(36).slice(2, 6)}`,
       type: "active",
-      timestamp: new Date().toISOString(),
-      context: document.getElementById("contextInput").value.trim() || "Guided Breath",
-      durationSec: Math.max(15, sessionElapsedSec),
-      cadence: parseFloat((lockedRate || targetRate).toFixed(1)),
-      hr: avgHR,
-      rmssd: avgRMSSD,
-      coherence: avgCoh,
-      tension: perceivedTension
+      timestamp: new Date(sessionStartTs).toISOString(),
+      context: $("contextInput").value.trim().slice(0, 80) || "Guided Breath",
+      durationSec: Math.round((now - sessionStartTs) / 1000),
+      cadence,
+      cadenceSource,
+      hr: activeHR.length ? Math.round(mean(activeHR)) : null,
+      rmssd: stats ? round1(stats.rmssd) : null,
+      coherence: activeCoh.length ? Math.round(median(activeCoh)) : null,
+      tension: perceivedTension,
+      quality: activeBeats.length < 10 ? "hr-only" : (stats && stats.artifactRate <= MAX_ARTIFACT_RATE ? "ok" : "low"),
+      artifactRate: stats ? Math.round(stats.artifactRate * 1000) / 1000 : null,
+      sample: false,
+      v: SCHEMA_V
     };
 
-    logs.unshift(entry);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    washoutUntil = now + WASHOUT_MS;
+    resetPassiveWindow();
+    const summary = `RMSSD ${show(entry.rmssd, " ms")} · coherence ${show(entry.coherence, "%")} · cadence ${show(entry.cadence, " br/min")}`;
+    if (sessionSource === "ble") {
+      logs.unshift(entry);
+      persist();
+      refreshAnalyticsIfVisible();
+      $("breathPhaseText").textContent = "Session Saved";
+      $("breathDetailText").textContent = summary;
+    } else {
+      $("breathPhaseText").textContent = "Simulation Finished — Not Saved";
+      $("breathDetailText").textContent = `Preview: ${summary}`;
+    }
+    if (pacingMode === "custom") targetRate = customRate;
     sessionElapsedSec = 0;
     updateClockUI();
   }
 
   /* =========================================================
-     9. CANVAS ANIMATION & 1HZ TELEMETRY TICK
+     10. CANVAS ANIMATION & 1 HZ TICK
      ========================================================= */
-  const canvas = document.getElementById("waveCanvas");
+  const canvas = $("waveCanvas");
   const ctx = canvas.getContext("2d");
   let animTime = 0;
 
   function drawCanvas(dt) {
-    animTime += dt;
-    const w = canvas.width;
-    const h = canvas.height;
+    animTime += Math.min(dt, 0.25);
+    const w = canvas.width, h = canvas.height;
     ctx.clearRect(0, 0, w, h);
-
     const style = getComputedStyle(document.documentElement);
     const inkColor = style.getPropertyValue("--ink").trim();
     const goldColor = style.getPropertyValue("--accent-gold").trim();
@@ -1671,11 +2076,9 @@
 
     ctx.strokeStyle = borderColor;
     ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, h / 2);
-    ctx.lineTo(w, h / 2);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
 
+    const paced = isSessionRunning && pacingMode !== "unforced";
     const cycleSec = 60 / targetRate;
     const phasePos = (animTime % cycleSec) / cycleSec;
     const isInhale = phasePos < 0.42;
@@ -1684,54 +2087,44 @@
       : Math.cos(((phasePos - 0.42) / 0.58) * (Math.PI / 2));
 
     if (isSessionRunning) {
-      const currentPhase = isInhale ? "inhale" : "exhale";
-      if (currentPhase !== lastBreathPhase) {
-        lastBreathPhase = currentPhase;
-        triggerSensoryCue(currentPhase);
-      }
-      if (pacingMode === "unforced") {
-        document.getElementById("breathPhaseText").textContent = "Unforced Natural Flow";
-        document.getElementById("breathDetailText").textContent = "Breathe effortlessly · Press Finish whenever ready";
+      const cohText = isNum(liveCoherence) ? `Coherence ${liveCoherence}%` : "Coherence: needs 64 s of data";
+      if (!paced) {
+        $("breathPhaseText").textContent = "Unforced Natural Flow";
+        $("breathDetailText").textContent = `Breathe effortlessly · cadence is measured · ${cohText}`;
       } else {
-        document.getElementById("breathPhaseText").textContent = isInhale ? "Inhale Smoothly" : "Exhale Slowly";
-        document.getElementById("breathDetailText").textContent = `${targetRate.toFixed(1)} breaths/min · Coherence ${coherenceScore}%`;
-      }
+        const currentPhase = isInhale ? "inhale" : "exhale";
+        if (currentPhase !== lastBreathPhase) { lastBreathPhase = currentPhase; triggerSensoryCue(currentPhase); }
+        $("breathPhaseText").textContent = isInhale ? "Inhale Smoothly" : "Exhale Slowly";
+        $("breathDetailText").textContent = `${targetRate.toFixed(1)} breaths/min · ${cohText}`;
 
-      // Draw Guide Breath Wave only when guided session is running
-      ctx.strokeStyle = goldColor;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      for (let x = 0; x < w; x += 4) {
-        const t = animTime - (w - x) * 0.015;
-        const p = ((t % cycleSec) + cycleSec) % cycleSec / cycleSec;
-        const yNorm = p < 0.42
-          ? Math.sin((p / 0.42) * Math.PI - Math.PI / 2)
-          : Math.sin(((p - 0.42) / 0.58) * Math.PI + Math.PI / 2);
-        const y = h / 2 - yNorm * (h * 0.34);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
+        ctx.strokeStyle = goldColor;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let x = 0; x < w; x += 4) {
+          const t = animTime - (w - x) * 0.015;
+          const p = (((t % cycleSec) + cycleSec) % cycleSec) / cycleSec;
+          const yNorm = p < 0.42 ? Math.sin((p / 0.42) * Math.PI - Math.PI / 2) : Math.sin(((p - 0.42) / 0.58) * Math.PI + Math.PI / 2);
+          const y = h / 2 - yNorm * (h * 0.34);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
 
-      const orbY = h / 2 - (breathWave - 0.5) * (h * 0.62);
-      ctx.fillStyle = goldColor;
-      ctx.beginPath();
-      ctx.arc(w - 28, orbY, 8 + breathWave * 5, 0, Math.PI * 2);
-      ctx.fill();
+        ctx.fillStyle = goldColor;
+        ctx.beginPath();
+        ctx.arc(w - 28, h / 2 - (breathWave - 0.5) * (h * 0.62), 8 + breathWave * 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
-    // Always draw Live HR Oscillation Wave (Passive & Active)
     if (hrHistory.length > 2) {
+      const m = mean(hrHistory);
       ctx.strokeStyle = inkColor;
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       const step = w / Math.max(30, hrHistory.length - 1);
       hrHistory.forEach((val, idx) => {
-        const x = idx * step;
-        const norm = (val - 68) / 14;
-        const y = h / 2 - Math.max(-1, Math.min(1, norm)) * (h * 0.36);
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        const y = h / 2 - Math.max(-1, Math.min(1, (val - m) / 10)) * (h * 0.36);
+        if (idx === 0) ctx.moveTo(idx * step, y); else ctx.lineTo(idx * step, y);
       });
       ctx.stroke();
     }
@@ -1739,365 +2132,405 @@
 
   let lastFrame = performance.now();
   function loop(now) {
-    const dt = (now - lastFrame) / 1000;
+    drawCanvas((now - lastFrame) / 1000);
     lastFrame = now;
-    drawCanvas(dt);
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 
   setInterval(() => {
-    if (isSimulating) {
-      const cycleSec = 60 / targetRate;
-      const phasePos = (animTime % cycleSec) / cycleSec;
-      const rsaWave = Math.sin(phasePos * Math.PI * 2);
-      const jitter = isSessionRunning ? (Math.random() - 0.5) * 1.4 : (Math.random() - 0.5) * 5.2;
-      const amp = isSessionRunning ? 6.5 : 2.8;
-      const simHR = (isSessionRunning ? 66 : 72) + rsaWave * amp + jitter;
-      const simRR = Math.round(60000 / simHR);
-      pushRR(simRR);
-      updateTelemetry(simHR);
-    }
+    const now = Date.now();
+    if (streamSource === "sim") simulateTick();
 
-    if (isSessionRunning) {
-      sessionElapsedSec++;
-      if (pacingMode === "adaptive" && !lockedRate && sessionElapsedSec % 20 === 0 && targetRate > 4.6) {
-        targetRate = Math.max(4.5, parseFloat((targetRate - 0.3).toFixed(1)));
-      }
-      updateClockUI();
-      if (targetDurationSec > 0 && sessionElapsedSec >= targetDurationSec) {
-        finishActiveSession();
-      }
-    } else if (passiveEnabled && (isSimulating || bleDevice)) {
-      passiveSecCounter++;
-      const rem = PASSIVE_INTERVAL_SEC - passiveSecCounter;
-      const cdEl = document.getElementById("passiveCountdown");
-      if (cdEl) cdEl.textContent = formatMMSS(rem);
-      if (passiveSecCounter >= PASSIVE_INTERVAL_SEC) {
-        savePassiveSnapshot(PASSIVE_INTERVAL_SEC);
-      }
-    }
+    const liveStats = rrStats(tail(liveBeats, LIVE_WINDOW_MS));
+    liveRMSSD = liveStats ? Math.round(liveStats.rmssd) : null;
+    const liveSpec = spectralCoherence(tail(liveBeats, (SPECTRAL_WINDOW_SEC + 4) * 1000));
+    liveCoherence = liveSpec ? liveSpec.coherence : null;
+    if (streamSource !== "none" && now - lastPacketTs > 5000) currentHR = null;
+
+    if (isSessionRunning) tickSession(now);
+    else tickPassive(now);
+
+    renderLiveMetrics();
+    renderSensorStatus();
+    renderPassiveStrip(now);
   }, 1000);
 
   /* =========================================================
-     10. DAILY AUTONOMIC SYNTHESIS ENGINE & ANALYTICS
+     11. DAILY SYNTHESIS (INDIVIDUAL BASELINE) & ANALYTICS
      ========================================================= */
-  const dateInput = document.getElementById("summaryDateInput");
-  dateInput.value = new Date().toISOString().slice(0, 10);
+  const dateInput = $("summaryDateInput");
+  dateInput.value = localDateKey(new Date());
   dateInput.addEventListener("change", renderDailySynthesis);
 
+  function groupByDay(list) {
+    const m = new Map();
+    list.forEach((l) => {
+      const k = localDateKey(l.timestamp);
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(l);
+    });
+    return m;
+  }
+
+  function dailyLn(byDay, key) {
+    const d = (byDay.get(key) || []).filter(isRestingPassive);
+    return d.length ? mean(d.map((l) => Math.log(l.rmssd))) : null;
+  }
+
+  function baselineFor(byDay, key) {
+    const vals = [];
+    for (let i = 1; i <= BASELINE_DAYS; i++) {
+      const v = dailyLn(byDay, shiftDateKey(key, -i));
+      if (v !== null) vals.push(v);
+    }
+    if (vals.length < MIN_BASELINE_DAYS) return { ready: false, days: vals.length };
+    const m = mean(vals);
+    const s = Math.max(stdev(vals), 0.05);
+    return { ready: true, days: vals.length, mean: m, sd: s, low: m - 0.5 * s, high: m + 0.5 * s };
+  }
+
+  function classifyDay(byDay, key) {
+    const v = dailyLn(byDay, key);
+    const b = baselineFor(byDay, key);
+    if (v === null || !b.ready) return null;
+    return v < b.low ? "below" : v > b.high ? "above" : "within";
+  }
+
   function renderDailySynthesis() {
-    const targetDate = dateInput.value || new Date().toISOString().slice(0, 10);
-    const dayLogs = logs.filter((l) => l.timestamp.startsWith(targetDate));
+    const key = dateInput.value || localDateKey(new Date());
+    const statsLogs = logs.filter(countsForStats);
+    const byDay = groupByDay(statsLogs);
+    const dayLogs = byDay.get(key) || [];
+    const legacyCount = logs.filter((l) => !countsForStats(l) && localDateKey(l.timestamp) === key).length;
 
-    const badge = document.getElementById("dailyStateBadge");
-    const headline = document.getElementById("dailyHeadline");
-    const narrative = document.getElementById("dailyNarrative");
-    const rxList = document.getElementById("dailyRxList");
+    const badge = $("dailyStateBadge");
+    const headline = $("dailyHeadline");
+    const narrative = $("dailyNarrative");
+    const rxList = $("dailyRxList");
 
-    const passiveCount = dayLogs.filter((l) => l.type === "passive").length;
-    const activeCount = dayLogs.filter((l) => l.type === "active").length;
-    document.getElementById("dayCountTotal").textContent = dayLogs.length;
-    document.getElementById("dayCountBreakdown").textContent = `${passiveCount} passive, ${activeCount} active`;
+    const passiveDay = dayLogs.filter((l) => l.type === "passive");
+    const activeDay = dayLogs.filter((l) => l.type === "active");
+    $("dayCountTotal").textContent = dayLogs.length;
+    $("dayCountBreakdown").textContent = `${passiveDay.length} passive, ${activeDay.length} active${legacyCount ? `, ${legacyCount} legacy excluded` : ""}`;
+
+    const resting = dayLogs.filter(isRestingPassive);
+    const passiveHRs = passiveDay.filter((l) => isNum(l.hr)).map((l) => l.hr);
+    $("dayAvgRMSSD").textContent = resting.length ? Math.round(geoMean(resting.map((l) => l.rmssd))) : "--";
+    $("dayAvgHR").textContent = passiveHRs.length ? Math.round(mean(passiveHRs)) : "--";
+
+    const rx = [];
+    const setBadgeState = (cls, text) => { badge.className = `state-badge ${cls}`; badge.textContent = text; };
 
     if (dayLogs.length === 0) {
-      badge.className = "state-badge state-neutral";
-      badge.textContent = "No Logs For Selected Date";
-      document.getElementById("dayAvgRMSSD").textContent = "--";
-      document.getElementById("dayAvgHR").textContent = "--";
-      headline.textContent = `No passive snapshots or active sessions recorded on ${targetDate}.`;
-      narrative.textContent = "Keep your Garmin/BLE sensor paired in the background while working, or click 'Load Full-Day Sample' below to preview the daily synthesis engine.";
-      rxList.innerHTML = `
-        <li>
-          <strong>1. Enable Background Stream</strong>
-          Connect your Garmin / BLE sensor on the Live Monitor tab; CADENCE will automatically log passive snapshots every 5 minutes without requiring a formal timer.
-        </li>
-      `;
+      setBadgeState("state-neutral", "No Logs For Selected Date");
+      headline.textContent = `No passive snapshots or breathing sessions recorded on ${key}.`;
+      narrative.textContent = legacyCount
+        ? `${legacyCount} entries from v3.0 exist for this date but are excluded, because v3.0 also saved simulated data.`
+        : "Connect a chest strap and keep CADENCE open while working, or load the sample dataset to preview the synthesis.";
+      rx.push({ title: "Start Recording", desc: "Connect a BLE chest strap on the Live Monitor tab. Passive 5-minute snapshots are logged automatically while the app is open." });
+      rxList.innerHTML = renderRx(rx);
       return;
     }
 
-    const avgRMSSD = Math.round(dayLogs.reduce((a, b) => a + b.rmssd, 0) / dayLogs.length);
-    const avgHR = Math.round(dayLogs.reduce((a, b) => a + b.hr, 0) / dayLogs.length);
-    const avgTension = (dayLogs.reduce((a, b) => a + (b.tension || 3), 0) / dayLogs.length).toFixed(1);
+    const todayLn = dailyLn(byDay, key);
+    const b = baselineFor(byDay, key);
+    const todayVal = todayLn !== null ? Math.round(Math.exp(todayLn)) : null;
 
-    document.getElementById("dayAvgRMSSD").textContent = avgRMSSD;
-    document.getElementById("dayAvgHR").textContent = avgHR;
-
-    // Identify lowest RMSSD activity window of the day
-    let lowestEntry = dayLogs[0];
-    let highestEntry = dayLogs[0];
-    dayLogs.forEach((l) => {
-      if (l.rmssd < lowestEntry.rmssd) lowestEntry = l;
-      if (l.rmssd > highestEntry.rmssd) highestEntry = l;
-    });
-
-    const lowTime = new Date(lowestEntry.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    const highTime = new Date(highestEntry.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
-    // Compare against overall 14-day baseline
-    const allAvgRMSSD = logs.length
-      ? Math.round(logs.slice(0, 50).reduce((a, b) => a + b.rmssd, 0) / Math.min(50, logs.length))
-      : avgRMSSD;
-
-    const prescriptions = [];
-
-    if (avgRMSSD < Math.max(42, allAvgRMSSD * 0.85)) {
-      badge.className = "state-badge state-strain";
-      badge.textContent = "Sympathetic Strain Detected";
-      headline.textContent = `Elevated autonomic load across ${dayLogs.length} readings (Mean RMSSD ${avgRMSSD} ms vs. ${allAvgRMSSD} ms baseline).`;
-      narrative.textContent = `Your vagal tone dipped sharpest during "${lowestEntry.context}" around ${lowTime} (${lowestEntry.rmssd} ms, ${lowestEntry.hr} bpm), while subjective tension averaged ${avgTension}/5. Your nervous system spent prolonged time in sympathetic drive.`;
-
-      prescriptions.push({
-        title: "Immediate 4–5 Min Resonance Downshift",
-        desc: `Run an Adaptive Lock session at ~5.2–5.5 br/min before ending your workday to clear residual cortisol and prevent sleep fragmentation.`
-      });
-      if (lowestEntry.context.toLowerCase().includes("meal")) {
-        prescriptions.push({
-          title: "Post-Prandial Vagal Support",
-          desc: `Your sharpest HRV drop occurred after eating (${lowTime}). Take a 10-minute light walk or avoid heavy refined carbs at lunch tomorrow.`
-        });
-      } else {
-        prescriptions.push({
-          title: `Buffer Around "${lowestEntry.context}"`,
-          desc: `Insert a 90-second Unforced Natural breath break right before ${lowestEntry.context} tomorrow to blunt sympathetic spikes.`
-        });
-      }
-      prescriptions.push({
-        title: "Evening Recovery & Caffeine Cutoff",
-        desc: "Halt caffeine intake immediately and prioritize 7.5+ hours of sleep; avoid high-intensity anaerobic training until morning RMSSD rebounds."
-      });
-    } else if (avgRMSSD >= allAvgRMSSD * 1.05 && avgRMSSD >= 52) {
-      badge.className = "state-badge state-optimal";
-      badge.textContent = "High Vagal Reserve · Recovered";
-      headline.textContent = `Strong autonomic resilience today (Mean RMSSD ${avgRMSSD} ms, Mean HR ${avgHR} bpm).`;
-      narrative.textContent = `Across ${passiveCount} passive snapshots and ${activeCount} active sessions, your nervous system maintained healthy parasympathetic balance—peaking during "${highestEntry.context}" at ${highTime} (${highestEntry.rmssd} ms).`;
-
-      prescriptions.push({
-        title: "Optimal Window for Deep Cognitive or Physical Load",
-        desc: "Your autonomic readiness supports high-focus strategic work or higher-intensity training sessions today."
-      });
-      prescriptions.push({
-        title: "Maintain Micro-Recovery Habit",
-        desc: `Keep using brief 2-minute resets around "${lowestEntry.context}" (${lowTime}) where RMSSD dipped mildly to ${lowestEntry.rmssd} ms.`
-      });
+    if (todayLn === null) {
+      setBadgeState("state-neutral", "No Resting Snapshots");
+      headline.textContent = "No clean resting snapshots (Desk / Deep Work or Rest / Break) on this date.";
+      narrative.textContent = "The daily status only uses seated, resting passive windows, because talking, walking, eating and paced breathing change HRV for reasons unrelated to recovery.";
+      rx.push({ title: "Record a Resting Window", desc: "Sit quietly with the strap on and the tag set to Rest / Break for at least 5 minutes — ideally at a similar time each morning." });
+    } else if (!b.ready) {
+      setBadgeState("state-neutral", `Building Baseline (${b.days}/${MIN_BASELINE_DAYS} days)`);
+      headline.textContent = `Resting RMSSD ${todayVal} ms from ${resting.length} resting snapshot${resting.length > 1 ? "s" : ""}.`;
+      narrative.textContent = `A status is shown once resting data exists on at least ${MIN_BASELINE_DAYS} of the previous ${BASELINE_DAYS} days. Absolute RMSSD values differ widely between people, so today is only compared to your own history.`;
+      rx.push({ title: "Keep Building Your Baseline", desc: "Record at least one 5-minute resting snapshot per day, at a consistent time (morning is most reliable)." });
     } else {
-      badge.className = "state-badge state-neutral";
-      badge.textContent = "Balanced / Steady State";
-      headline.textContent = `Steady autonomic baseline across ${dayLogs.length} readings (Mean RMSSD ${avgRMSSD} ms).`;
-      narrative.textContent = `Your physiological load remained within normal bounds today. Highest recovery appeared at ${highTime} (${highestEntry.context}, ${highestEntry.rmssd} ms) and lowest at ${lowTime} (${lowestEntry.context}, ${lowestEntry.rmssd} ms).`;
+      const status = classifyDay(byDay, key);
+      const range = `${Math.round(Math.exp(b.low))}–${Math.round(Math.exp(b.high))} ms`;
+      let streak = 0;
+      for (let i = 0; i < 7; i++) {
+        if (classifyDay(byDay, shiftDateKey(key, -i)) === "below") streak++;
+        else break;
+      }
+      if (status === "below") {
+        setBadgeState("state-strain", "Below Your Normal Range");
+        headline.textContent = `Resting RMSSD ${todayVal} ms — below your normal range (${range}, ${b.days}-day baseline).`;
+        narrative.textContent = `Lower-than-usual resting HRV is a non-specific signal. Common causes: short or poor sleep, alcohol, illness onset, heat or dehydration, hard training in the last 24–48 h, or psychological stress.${streak >= 2 ? ` This is day ${streak} in a row below your range.` : ""}`;
+        rx.push(streak >= 2
+          ? { title: "Multi-Day Downward Trend", desc: "Consider lighter training or workload and prioritise sleep for a few days. If it persists together with feeling unwell, check in with a clinician." }
+          : { title: "Single Low Day", desc: "Usually no action needed. Check the obvious factors (sleep, alcohol, late heavy meal, starting illness) and see whether tomorrow rebounds — decide on trends, not one reading." });
+      } else if (status === "above") {
+        setBadgeState("state-optimal", "Above Your Normal Range");
+        headline.textContent = `Resting RMSSD ${todayVal} ms — above your normal range (${range}, ${b.days}-day baseline).`;
+        narrative.textContent = "Usually reflects good recovery. In heavily trained athletes, unusually high values after a hard training block can occasionally accompany fatigue, so judge alongside how you feel.";
+        rx.push({ title: "Good Day for Demanding Work or Training", desc: "Nothing in today's data argues against a normal or harder day." });
+      } else {
+        setBadgeState("state-neutral", "Within Your Normal Range");
+        headline.textContent = `Resting RMSSD ${todayVal} ms — within your normal range (${range}, ${b.days}-day baseline).`;
+        narrative.textContent = "Today's resting HRV is consistent with your recent days. No change is indicated by the data.";
+        rx.push({ title: "Continue Your Routine", desc: "Day-to-day variation inside this band is normal noise." });
+      }
+    }
 
-      prescriptions.push({
-        title: activeCount === 0 ? "Add One 3-Min Active Resonance Session" : "Sustain Current Cadence",
-        desc: activeCount === 0
-          ? "All of today's logs were passive background snapshots. Adding one 3-minute guided breath session will actively train baroreflex sensitivity."
-          : `Your active breathing lifted coherence to ${highestEntry.coherence}%. Repeat a short session before sleep to consolidate recovery.`
-      });
-      prescriptions.push({
-        title: `Watch "${lowestEntry.context}" Load`,
-        desc: `Monitor whether "${lowestEntry.context}" consistently marks your daily low point over the next 3 days.`
+    // Context observations (all passive with valid RMSSD)
+    const ctxMap = new Map();
+    passiveDay.filter((l) => isNum(l.rmssd) && l.rmssd > 0).forEach((l) => {
+      if (!ctxMap.has(l.context)) ctxMap.set(l.context, []);
+      ctxMap.get(l.context).push(l.rmssd);
+    });
+    if (ctxMap.size >= 2) {
+      const ctxStats = [...ctxMap.entries()].map(([c, v]) => ({ c, n: v.length, g: Math.round(geoMean(v)) })).sort((a, b) => a.g - b.g);
+      const low = ctxStats[0], high = ctxStats[ctxStats.length - 1];
+      const why = CONFOUNDED_CONTEXTS[low.c];
+      rx.push({
+        title: `Lowest Context: ${low.c}`,
+        desc: `~${low.g} ms (${low.n} snapshot${low.n > 1 ? "s" : ""}) vs. ~${high.g} ms during ${high.c}. ${why
+          ? `Expected: ${why}, so this dip is not necessarily stress.`
+          : "Check over several days whether this context is consistently your lowest before changing anything."}`
       });
     }
 
-    rxList.innerHTML = prescriptions.map((p) => `
-      <li>
-        <strong>${p.title}</strong>
-        ${p.desc}
-      </li>
-    `).join("");
+    const activeValid = activeDay.filter((l) => isNum(l.rmssd));
+    if (activeDay.length) {
+      const cohs = activeDay.filter((l) => isNum(l.coherence)).map((l) => l.coherence);
+      rx.push({
+        title: `Breathing Sessions: ${activeDay.length}`,
+        desc: `Median coherence ${cohs.length ? Math.round(median(cohs)) + "%" : "--"}${activeValid.length ? `, RMSSD during sessions ~${Math.round(geoMean(activeValid.map((l) => l.rmssd)))} ms` : ""}. Sessions show your response to paced breathing and are deliberately not used for the daily status.`
+      });
+    } else {
+      rx.push({ title: "Optional: A Short Breathing Session", desc: "A 5–10 minute slow-breathing session can help you feel calmer. Run one full Adaptive session to find your personal resonance rate." });
+    }
+
+    rxList.innerHTML = renderRx(rx);
+  }
+
+  const renderRx = (items) => items.map((p) => `<li><strong>${escapeHTML(p.title)}</strong>${escapeHTML(p.desc)}</li>`).join("");
+
+  function renderKPIs() {
+    const statsLogs = logs.filter(countsForStats);
+    const byDay = groupByDay(statsLogs);
+    const today = localDateKey(new Date());
+    const b = baselineFor(byDay, shiftDateKey(today, 1)); // includes today
+
+    $("statBaselineRMSSD").textContent = b.ready ? Math.round(Math.exp(b.mean)) : "--";
+    $("statBaselineStatus").textContent = b.ready
+      ? `Resting passive · ${b.days} of last 14 days · normal ${Math.round(Math.exp(b.low))}–${Math.round(Math.exp(b.high))} ms`
+      : `Needs resting data on ${MIN_BASELINE_DAYS} days (${b.days}/${MIN_BASELINE_DAYS})`;
+
+    // Paired lift: each good session vs. the closest resting snapshot that ended ≤90 min before it
+    const restingOk = statsLogs.filter((p) => isRestingPassive(p) && p.quality === "ok");
+    const lifts = [];
+    statsLogs.filter((a) => a.type === "active" && a.quality === "ok" && isNum(a.rmssd)).forEach((a) => {
+      const ta = new Date(a.timestamp).getTime();
+      let best = null, bestGap = Infinity;
+      restingOk.forEach((p) => {
+        const gap = ta - (new Date(p.timestamp).getTime() + p.durationSec * 1000);
+        if (gap >= 0 && gap <= PAIR_WINDOW_MS && gap < bestGap) { best = p; bestGap = gap; }
+      });
+      if (best) lifts.push(((a.rmssd - best.rmssd) / best.rmssd) * 100);
+    });
+    if (lifts.length) {
+      const lift = Math.round(median(lifts));
+      $("statResonanceLift").textContent = (lift >= 0 ? "+" : "") + lift;
+      $("statLiftStatus").textContent = `Median of ${lifts.length} session${lifts.length > 1 ? "s" : ""} vs. resting snapshot ≤90 min before`;
+    } else {
+      $("statResonanceLift").textContent = "--";
+      $("statLiftStatus").textContent = "Needs a session preceded by a resting snapshot (≤90 min)";
+    }
+
+    let res = null;
+    try { res = JSON.parse(localStorage.getItem(RESONANCE_KEY) || "null"); } catch (_) {}
+    if (res && isNum(res.rate)) {
+      $("statSweetSpot").textContent = res.rate.toFixed(1);
+      $("statSweetStatus").textContent = `From full calibration on ${new Date(res.date).toLocaleDateString()}`;
+    } else {
+      $("statSweetSpot").textContent = "--";
+      $("statSweetStatus").textContent = "Run one full 10-min Adaptive session with a sensor";
+    }
+
+    const legacy = logs.length - statsLogs.length;
+    $("statTotalSessions").textContent = logs.length;
+    $("statTotalStatus").textContent = legacy ? `${legacy} legacy v3.0 entries excluded from stats` : "Passive snapshots + active sessions";
   }
 
   function renderAnalytics() {
-    document.getElementById("printDateLine").textContent =
-      `Generated on ${new Date().toLocaleDateString("en-US", { dateStyle: "full" })} · Total Logs: ${logs.length}`;
-
-    document.getElementById("statTotalSessions").textContent = logs.length;
-
-    if (logs.length > 0) {
-      const recent = logs.slice(0, 60);
-      const avgRMSSD = Math.round(recent.reduce((a, b) => a + b.rmssd, 0) / recent.length);
-      document.getElementById("statBaselineRMSSD").textContent = avgRMSSD;
-
-      const passiveLogs = logs.filter((l) => l.type === "passive");
-      const activeLogs = logs.filter((l) => l.type === "active");
-      if (passiveLogs.length > 0 && activeLogs.length > 0) {
-        const pAvg = passiveLogs.reduce((a, b) => a + b.rmssd, 0) / passiveLogs.length;
-        const aAvg = activeLogs.reduce((a, b) => a + b.rmssd, 0) / activeLogs.length;
-        const lift = Math.round(((aAvg - pAvg) / Math.max(1, pAvg)) * 100);
-        document.getElementById("statResonanceLift").textContent = (lift >= 0 ? "+" : "") + lift;
-      } else {
-        document.getElementById("statResonanceLift").textContent = "--";
-      }
-
-      if (activeLogs.length > 0) {
-        let best = activeLogs[0];
-        activeLogs.forEach((s) => {
-          if (s.coherence > best.coherence) best = s;
-        });
-        document.getElementById("statSweetSpot").textContent = best.cadence.toFixed(1);
-      }
-    }
-
+    $("printDateLine").textContent = `Generated on ${new Date().toLocaleDateString(undefined, { dateStyle: "full" })} · Total Logs: ${logs.length}`;
+    renderKPIs();
     renderDailySynthesis();
     renderTrendSVG();
     renderLedgerTable();
   }
 
   function renderTrendSVG() {
-    const container = document.getElementById("trendChartContainer");
-    const data = [...logs].slice(0, 20).reverse();
+    const container = $("trendChartContainer");
+    const data = logs.filter((l) => countsForStats(l) && isNum(l.rmssd)).slice(0, 30).reverse();
     if (data.length < 2) {
-      container.innerHTML = `<p style="font-size:0.8rem; color:var(--ink-muted); padding:14px 0;">Record at least 2 passive snapshots or sessions (or click "Load Full-Day Sample") to visualize your trajectory.</p>`;
+      container.innerHTML = `<p style="font-size:0.8rem; color:var(--ink-muted); padding:14px 0;">Record at least 2 readings with valid RMSSD (or load the sample) to visualize your trajectory.</p>`;
       return;
     }
-
-    const w = 780;
-    const h = 180;
-    const pad = 28;
-    const maxR = Math.max(95, ...data.map((d) => d.rmssd));
-    const ptsRMSSD = data.map((d, i) => {
-      const x = pad + (i / (data.length - 1)) * (w - pad * 2);
-      const y = h - pad - (d.rmssd / maxR) * (h - pad * 2);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    }).join(" ");
-
-    const ptsCoh = data.map((d, i) => {
-      const x = pad + (i / (data.length - 1)) * (w - pad * 2);
-      const y = h - pad - (d.coherence / 100) * (h - pad * 2);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    }).join(" ");
+    const w = 780, h = 180, pad = 28;
+    const maxR = Math.max(60, ...data.map((d) => d.rmssd)) * 1.1;
+    const xAt = (i) => pad + (i / (data.length - 1)) * (w - pad * 2);
+    const yR = (v) => h - pad - (v / maxR) * (h - pad * 2);
+    const yC = (v) => h - pad - (v / 100) * (h - pad * 2);
+    const ptsRMSSD = data.map((d, i) => `${xAt(i).toFixed(1)},${yR(d.rmssd).toFixed(1)}`).join(" ");
+    const ptsCoh = data.map((d, i) => (isNum(d.coherence) ? `${xAt(i).toFixed(1)},${yC(d.coherence).toFixed(1)}` : null)).filter(Boolean).join(" ");
 
     container.innerHTML = `
       <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:180px; display:block;">
         <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="var(--border)" stroke-width="1"/>
-        <polyline fill="none" stroke="var(--accent-gold)" stroke-width="2.2" stroke-dasharray="4 3" points="${ptsCoh}" />
+        ${ptsCoh ? `<polyline fill="none" stroke="var(--accent-gold)" stroke-width="2.2" stroke-dasharray="4 3" points="${ptsCoh}" />` : ""}
         <polyline fill="none" stroke="var(--ink)" stroke-width="2.6" points="${ptsRMSSD}" />
-        ${data.map((d, i) => {
-          const x = pad + (i / (data.length - 1)) * (w - pad * 2);
-          const y = h - pad - (d.rmssd / maxR) * (h - pad * 2);
-          const fill = d.type === "active" ? "var(--peak)" : "var(--ink)";
-          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${fill}" />`;
-        }).join("")}
+        ${data.map((d, i) => `<circle cx="${xAt(i).toFixed(1)}" cy="${yR(d.rmssd).toFixed(1)}" r="4" fill="${d.type === "active" ? "var(--peak)" : "var(--ink)"}"><title>${escapeHTML(new Date(d.timestamp).toLocaleString())} · ${escapeHTML(d.context)} · ${d.rmssd} ms</title></circle>`).join("")}
       </svg>
       <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.74rem; color:var(--ink-muted); margin-top:4px;">
-        <span><strong>● Dark Dot:</strong> Passive Snapshot</span>
-        <span style="color:var(--peak);"><strong>● Green Dot:</strong> Active Guided Session</span>
+        <span><strong>● Dark Dot:</strong> Passive Snapshot (RMSSD)</span>
+        <span style="color:var(--peak);"><strong>● Green Dot:</strong> Breathing Session (RMSSD)</span>
         <span style="color:var(--accent-gold);"><strong>--- Dashed:</strong> Coherence (%)</span>
+        <span>Last ${data.length} readings, evenly spaced (not to time scale)</span>
       </div>
     `;
   }
 
   function renderLedgerTable() {
-    const tbody = document.getElementById("ledgerBody");
+    const tbody = $("ledgerBody");
     if (logs.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" style="color:var(--ink-muted);">No telemetry logged yet.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" style="color:var(--ink-muted);">No telemetry logged yet.</td></tr>`;
       return;
     }
     tbody.innerHTML = logs.slice(0, 50).map((s) => {
-      const dt = new Date(s.timestamp).toLocaleString([], {
-        month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
-      });
-      const badge = s.type === "active"
-        ? `<span class="type-pill type-active">Active (${s.cadence} br/m)</span>`
-        : `<span class="type-pill type-passive">Passive Auto</span>`;
+      const dt = new Date(s.timestamp).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+      let badge = s.type === "active"
+        ? `<span class="type-pill type-active">Active${isNum(s.cadence) ? ` (${s.cadence} br/m${s.cadenceSource === "measured" ? ", measured" : ""})` : ""}</span>`
+        : `<span class="type-pill type-passive">Passive</span>`;
+      if (s.sample) badge += ` <span class="type-pill type-passive">Sample</span>`;
+      if (!countsForStats(s)) badge += ` <span class="type-pill type-passive" title="v3.0 entry — may be simulated; excluded from stats">Legacy</span>`;
       const durText = s.durationSec >= 60 ? `${Math.round(s.durationSec / 60)}m` : `${s.durationSec}s`;
+      const quality = s.quality === "ok" ? `OK${isNum(s.artifactRate) ? ` · ${Math.round(s.artifactRate * 100)}% art.` : ""}` : (s.quality || "--");
       return `
         <tr>
-          <td>${dt}</td>
+          <td>${escapeHTML(dt)}</td>
           <td>${badge}</td>
-          <td><strong>${s.context}</strong></td>
+          <td><strong>${escapeHTML(s.context)}</strong></td>
           <td>${durText}</td>
-          <td>${s.hr} bpm</td>
-          <td><strong>${s.rmssd} ms</strong></td>
-          <td>${s.coherence}%</td>
-        </tr>
-      `;
+          <td>${show(s.hr, " bpm")}</td>
+          <td><strong>${show(s.rmssd, " ms")}</strong></td>
+          <td>${show(s.coherence, "%")}</td>
+          <td>${escapeHTML(quality)}</td>
+        </tr>`;
     }).join("");
   }
 
-  // Full-day mixed passive + active sample dataset
-  document.getElementById("btnLoadSample").addEventListener("click", () => {
-    const today = dateInput.value || new Date().toISOString().slice(0, 10);
-    const timeline = [
-      { time: "08:30:00", type: "active", context: "Morning Baseline", dur: 240, cad: 5.4, hr: 63, rmssd: 68, coh: 86, ten: 2 },
-      { time: "10:15:00", type: "passive", context: "Desk / Deep Work", dur: 300, cad: 0, hr: 72, rmssd: 51, coh: 48, ten: 3 },
-      { time: "11:45:00", type: "passive", context: "Meeting / Calls", dur: 300, cad: 0, hr: 79, rmssd: 38, coh: 34, ten: 4 },
-      { time: "13:10:00", type: "passive", context: "Post-Meal / Digestion", dur: 300, cad: 0, hr: 82, rmssd: 34, coh: 31, ten: 3 },
-      { time: "14:00:00", type: "active", context: "Focus Reset", dur: 180, cad: 5.2, hr: 67, rmssd: 61, coh: 84, ten: 4 },
-      { time: "16:20:00", type: "passive", context: "Desk / Deep Work", dur: 300, cad: 0, hr: 74, rmssd: 46, coh: 44, ten: 3 },
-      { time: "17:45:00", type: "active", context: "High-Stress Decompress", dur: 300, cad: 5.2, hr: 64, rmssd: 66, coh: 89, ten: 4 }
-    ];
+  // Sample dataset: 7 prior days of resting snapshots + one full mixed day
+  $("btnLoadSample").addEventListener("click", () => {
+    const today = dateInput.value || localDateKey(new Date());
+    const priorMeans = [56, 53, 58, 54, 57, 52, 55];
+    const items = [];
+    priorMeans.forEach((m, i) => {
+      const day = shiftDateKey(today, -(i + 1));
+      [["09:30:00", "Rest / Break", 0], ["10:30:00", "Desk / Deep Work", -3], ["14:30:00", "Desk / Deep Work", -5], ["15:30:00", "Rest / Break", 2]]
+        .forEach(([time, context, off], j) => items.push({
+          day, time, type: "passive", context, dur: 300, cad: null, src: null, hr: 70 - Math.round(off / 2), rmssd: m + off, coh: 40 + j * 3, ten: null, idx: `${i}-${j}`
+        }));
+    });
+    [
+      { time: "08:30:00", type: "active", context: "Morning Baseline", dur: 600, cad: 5.5, src: "calibrated", hr: 63, rmssd: 68, coh: 82, ten: 2 },
+      { time: "09:40:00", type: "passive", context: "Rest / Break", dur: 300, hr: 71, rmssd: 49, coh: 41 },
+      { time: "10:15:00", type: "passive", context: "Desk / Deep Work", dur: 300, hr: 72, rmssd: 47, coh: 38 },
+      { time: "11:45:00", type: "passive", context: "Meeting / Calls", dur: 300, hr: 79, rmssd: 38, coh: 30 },
+      { time: "13:10:00", type: "passive", context: "Post-Meal / Digestion", dur: 300, hr: 82, rmssd: 34, coh: 29 },
+      { time: "13:50:00", type: "passive", context: "Rest / Break", dur: 300, hr: 76, rmssd: 44, coh: 37 },
+      { time: "14:00:00", type: "active", context: "Focus Reset", dur: 300, cad: 5.5, src: "paced", hr: 67, rmssd: 61, coh: 79, ten: 4 },
+      { time: "16:20:00", type: "passive", context: "Desk / Deep Work", dur: 300, hr: 74, rmssd: 45, coh: 36 }
+    ].forEach((it, k) => items.push({ day: today, idx: `t-${k}`, cad: null, src: null, ten: null, ...it }));
 
-    const generated = timeline.map((item, idx) => ({
-      id: `sample-${today}-${idx}`,
-      type: item.type,
-      timestamp: `${today}T${item.time}`,
-      context: item.context,
-      durationSec: item.dur,
-      cadence: item.cad,
-      hr: item.hr,
-      rmssd: item.rmssd,
-      coherence: item.coh,
-      tension: item.ten
+    const generated = items.map((it) => ({
+      id: `sample-${it.day}-${it.idx}`,
+      type: it.type,
+      timestamp: new Date(`${it.day}T${it.time}`).toISOString(), // parsed as local time
+      context: it.context,
+      durationSec: it.dur,
+      cadence: it.cad,
+      cadenceSource: it.src,
+      hr: it.hr,
+      rmssd: it.rmssd,
+      coherence: it.coh,
+      tension: it.ten,
+      quality: "ok",
+      artifactRate: 0.01,
+      sample: true,
+      v: SCHEMA_V
     }));
-
     mergeLogLists(generated);
     renderAnalytics();
   });
 
-  // Cross-Device Sync Phrase
+  $("btnRemoveSample").addEventListener("click", () => {
+    const n = logs.filter((l) => l.sample).length;
+    if (!n) { alert("No sample entries to remove."); return; }
+    logs = logs.filter((l) => !l.sample);
+    persist();
+    renderAnalytics();
+  });
+
+  $("btnRemoveLegacy").addEventListener("click", () => {
+    const n = logs.filter((l) => !countsForStats(l)).length;
+    if (!n) { alert("No legacy v3.0 entries found."); return; }
+    if (!confirm(`Delete ${n} legacy v3.0 entries? They may contain simulated data. Export a JSON backup first if unsure.`)) return;
+    logs = logs.filter(countsForStats);
+    persist();
+    renderAnalytics();
+  });
+
+  /* =========================================================
+     12. CROSS-DEVICE SYNC, IMPORT/EXPORT
+     ========================================================= */
   function mergeLogLists(incoming) {
     const map = new Map();
     logs.forEach((s) => map.set(s.id, s));
-    incoming.forEach((s) => {
-      if (s && s.id && s.timestamp) map.set(s.id, s);
-    });
+    incoming.map(sanitizeEntry).filter(Boolean).forEach((s) => map.set(s.id, s));
     logs = Array.from(map.values()).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    persist();
   }
 
-  document.getElementById("btnCopySyncKey").addEventListener("click", async () => {
-    const compact = logs.slice(0, 70).map((s) => [
-      s.id, s.type, s.timestamp, s.context, s.durationSec, s.cadence, s.hr, s.rmssd, s.coherence, s.tension
-    ]);
-    const encoded = "CADENCE3:" + btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
+  const SYNC_FIELDS = ["id", "type", "timestamp", "context", "durationSec", "cadence", "hr", "rmssd", "coherence", "tension", "quality", "artifactRate", "cadenceSource", "v", "sample"];
+  const SYNC_FIELDS_V3 = SYNC_FIELDS.slice(0, 10);
+
+  $("btnCopySyncKey").addEventListener("click", async () => {
+    const since = Date.now() - 72 * 3600 * 1000;
+    const subset = logs.filter((l) => new Date(l.timestamp).getTime() >= since);
+    const compact = subset.map((l) => SYNC_FIELDS.map((f) => l[f]));
+    const encoded = "CADENCE4:" + btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
     try {
       await navigator.clipboard.writeText(encoded);
-      alert("Sync Phrase copied! Paste it on your phone or laptop under Daily Synthesis & Vault -> Paste Sync Phrase.");
+      alert(`Sync Phrase copied (${subset.length} entries from the last 72 h). For full history use Export Backup (.json).`);
     } catch (_) {
       prompt("Copy your Sync Phrase manually:", encoded);
     }
   });
 
-  document.getElementById("btnOpenPasteSync").addEventListener("click", () => {
-    const area = document.getElementById("syncPasteArea");
+  $("btnOpenPasteSync").addEventListener("click", () => {
+    const area = $("syncPasteArea");
     area.style.display = area.style.display === "none" ? "block" : "none";
   });
 
-  document.getElementById("btnMergeSyncPhrase").addEventListener("click", () => {
-    const raw = document.getElementById("syncPhraseInput").value.trim();
-    if (!raw.startsWith("CADENCE3:")) {
-      alert("Invalid Sync Phrase. Must start with CADENCE3:");
-      return;
-    }
+  $("btnMergeSyncPhrase").addEventListener("click", () => {
+    const raw = $("syncPhraseInput").value.trim();
+    const fields = raw.startsWith("CADENCE4:") ? SYNC_FIELDS : raw.startsWith("CADENCE3:") ? SYNC_FIELDS_V3 : null;
+    if (!fields) { alert("Invalid Sync Phrase. Must start with CADENCE4: (or CADENCE3: from v3.0)."); return; }
     try {
       const parsed = JSON.parse(decodeURIComponent(escape(atob(raw.slice(9)))));
-      const restored = parsed.map((arr) => ({
-        id: arr[0],
-        type: arr[1],
-        timestamp: arr[2],
-        context: arr[3],
-        durationSec: arr[4],
-        cadence: arr[5],
-        hr: arr[6],
-        rmssd: arr[7],
-        coherence: arr[8],
-        tension: arr[9]
-      }));
+      if (!Array.isArray(parsed)) throw new Error("bad");
+      const restored = parsed.filter(Array.isArray).map((arr) => Object.fromEntries(fields.map((f, i) => [f, arr[i]])));
+      const before = logs.length;
       mergeLogLists(restored);
       renderAnalytics();
-      document.getElementById("syncPhraseInput").value = "";
-      document.getElementById("syncPasteArea").style.display = "none";
-      alert(`Merged successfully. Total unique records: ${logs.length}`);
+      $("syncPhraseInput").value = "";
+      $("syncPasteArea").style.display = "none";
+      alert(`Merged successfully. ${logs.length - before} new records · total ${logs.length}.`);
     } catch (_) {
       alert("Could not decode Sync Phrase. Ensure the full text was copied.");
     }
@@ -2110,44 +2543,51 @@
     a.href = url;
     a.download = filename;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  document.getElementById("btnExportJSON").addEventListener("click", () => {
-    downloadFile(`cadence-vault-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(logs, null, 2), "application/json");
+  $("btnExportJSON").addEventListener("click", () => {
+    downloadFile(`cadence-vault-${localDateKey(new Date())}.json`, JSON.stringify(logs, null, 2), "application/json");
   });
 
-  document.getElementById("inputImportJSON").addEventListener("change", (e) => {
+  $("inputImportJSON").addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
         const data = JSON.parse(reader.result);
-        if (Array.isArray(data)) {
-          mergeLogLists(data);
-          renderAnalytics();
-          alert(`Imported and merged ${data.length} records.`);
-        }
+        if (!Array.isArray(data)) throw new Error("bad");
+        const before = logs.length;
+        mergeLogLists(data);
+        renderAnalytics();
+        alert(`Imported ${logs.length - before} new records (invalid rows skipped).`);
       } catch (_) {
         alert("Invalid JSON vault file.");
       }
+      e.target.value = "";
     };
     reader.readAsText(file);
   });
 
-  document.getElementById("btnExportCSV").addEventListener("click", () => {
-    const header = "id,type,timestamp,context,duration_sec,cadence_br_min,hr_bpm,rmssd_ms,coherence_pct,perceived_tension\n";
-    const rows = logs.map((s) =>
-      `${s.id},${s.type},${s.timestamp},"${s.context}",${s.durationSec},${s.cadence},${s.hr},${s.rmssd},${s.coherence},${s.tension}`
-    ).join("\n");
-    downloadFile(`cadence-telemetry-${new Date().toISOString().slice(0, 10)}.csv`, header + rows, "text/csv");
+  const csvCell = (v) => {
+    if (v === null || v === undefined) return "";
+    let s = String(v);
+    if (typeof v === "string" && /^[=+\-@]/.test(s)) s = "'" + s; // spreadsheet formula injection guard
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+
+  $("btnExportCSV").addEventListener("click", () => {
+    const cols = ["id", "type", "timestamp", "context", "durationSec", "cadence", "cadenceSource", "hr", "rmssd", "coherence", "tension", "quality", "artifactRate", "sample", "v"];
+    const header = "id,type,timestamp_utc,context,duration_sec,cadence_br_min,cadence_source,hr_bpm,rmssd_ms,coherence_pct,perceived_tension,quality,artifact_rate,sample,schema_v\n";
+    const rows = logs.map((s) => cols.map((c) => csvCell(s[c])).join(",")).join("\n");
+    downloadFile(`cadence-telemetry-${localDateKey(new Date())}.csv`, header + rows, "text/csv");
   });
 
-  document.getElementById("btnPrintPDF").addEventListener("click", () => window.print());
+  $("btnPrintPDF").addEventListener("click", () => window.print());
 
-  document.getElementById("btnClearLogs").addEventListener("click", () => {
-    if (confirm("Delete all passive snapshots and active sessions on this device?")) {
+  $("btnClearLogs").addEventListener("click", () => {
+    if (confirm("Delete all passive snapshots and active sessions on this device? This cannot be undone.")) {
       logs = [];
       localStorage.removeItem(STORAGE_KEY);
       renderAnalytics();
@@ -2155,107 +2595,111 @@
   });
 
   /* =========================================================
-     11. LIVE EUROPE PMC / PUBMED LITERATURE FEED
+     13. LIVE EUROPE PMC LITERATURE FEED
      ========================================================= */
   const FALLBACK_PAPERS = [
     {
       title: "Heart Rate Variability Biofeedback: How and Why Does It Work?",
       journal: "Frontiers in Psychology · Lehrer & Gevirtz",
       year: "2014",
-      abstract: "Comprehensive review of baroreflex gain, respiratory sinus arrhythmia, and resonance frequency breathing (~4.5–6.5 breaths/min) for autonomic regulation.",
+      abstract: "Review of baroreflex gain, respiratory sinus arrhythmia and resonance-frequency breathing as mechanisms behind HRV biofeedback.",
       url: "https://doi.org/10.3389/fpsyg.2014.00756"
     },
     {
-      title: "Ambulatory Heart Rate Variability Monitoring in Daily Work and Recovery",
-      journal: "Psychophysiology · Kim et al.",
-      year: "2021",
-      abstract: "Demonstrates how passive 5-minute ambulatory RMSSD windows capture cognitive workload, meeting stress, and post-prandial autonomic shifts.",
-      url: "https://pubmed.ncbi.nlm.nih.gov/?term=ambulatory+heart+rate+variability+workplace+stress"
+      title: "An Overview of Heart Rate Variability Metrics and Norms",
+      journal: "Frontiers in Public Health · Shaffer & Ginsberg",
+      year: "2017",
+      abstract: "Explains time- and frequency-domain HRV metrics, recording-length requirements and why norms vary by age and context.",
+      url: "https://doi.org/10.3389/fpubh.2017.00258"
     },
     {
       title: "Heart Rate Variability and Cardiac Vagal Tone in Psychophysiological Research",
       journal: "Frontiers in Psychology · Laborde et al.",
       year: "2017",
-      abstract: "Methodological standards for short-term RMSSD measurement, circadian control, and post-prandial autonomic reactivity.",
+      abstract: "Methodological recommendations for experiment planning, artifact handling, data analysis and reporting of vagally mediated HRV such as RMSSD.",
       url: "https://doi.org/10.3389/fpsyg.2017.00213"
     },
     {
-      title: "Characteristics of Resonance Frequency Breathing in Cardiorespiratory Coupling",
+      title: "Characteristics of Resonance in Heart Rate Variability Stimulated by Biofeedback",
       journal: "Applied Psychophysiology and Biofeedback · Vaschillo et al.",
       year: "2006",
-      abstract: "Establishes individual differences in cardiovascular resonance frequency and peak-to-trough heart rate oscillation amplitude.",
-      url: "https://pubmed.ncbi.nlm.nih.gov/?term=Vaschillo+resonance+frequency+breathing"
+      abstract: "Describes individual resonance frequency and the peak-to-trough heart-rate oscillation used to identify it.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/?term=Vaschillo+characteristics+of+resonance+heart+rate+variability+biofeedback"
+    },
+    {
+      title: "Training Adaptation and Heart Rate Variability in Elite Endurance Athletes",
+      journal: "Sports Medicine · Plews et al.",
+      year: "2013",
+      abstract: "Argues for rolling averages of ln(RMSSD) and individual smallest-worthwhile-change bands rather than single readings or absolute thresholds.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/?term=Plews+training+adaptation+heart+rate+variability+elite+endurance+athletes"
     }
   ];
 
-  async function loadLiterature(forceRefresh = false) {
-    const topic = document.getElementById("litTopicSelect").value;
-    const statusEl = document.getElementById("litStatusText");
+  const stripTags = (s) => String(s || "").replace(/<[^>]+>/g, "");
 
+  async function loadLiterature(forceRefresh = false) {
+    const topic = $("litTopicSelect").value;
+    const statusEl = $("litStatusText");
     const queries = {
       all: '("heart rate variability biofeedback" OR "resonance frequency breathing")',
       biofeedback: '("heart rate variability biofeedback" AND "vagal")',
-      resonance: '("resonance frequency breathing" OR "slow paced breathing" AND "baroreflex")',
+      resonance: '("resonance frequency breathing" OR ("slow paced breathing" AND "baroreflex"))',
       workplace: '("heart rate variability" AND ("workplace stress" OR "ambulatory"))'
     };
 
-    const cache = JSON.parse(localStorage.getItem(LIT_CACHE_KEY) || "{}");
+    let cache = {};
+    try { cache = JSON.parse(localStorage.getItem(LIT_CACHE_KEY) || "{}"); } catch (_) {}
     if (!forceRefresh && cache[topic] && cache[topic].length > 0) {
       renderLiteratureCards(cache[topic]);
-      statusEl.textContent = "Showing cached peer-reviewed literature (tap Refresh Feed for latest PubMed updates).";
+      statusEl.textContent = "Showing cached literature (tap Refresh Feed for the newest Europe PMC results).";
       return;
     }
 
-    statusEl.textContent = "Fetching latest peer-reviewed studies from Europe PMC / PubMed...";
+    statusEl.textContent = "Fetching newest studies from Europe PMC…";
     try {
-      const q = encodeURIComponent(queries[topic]);
-      const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&resultType=core&pageSize=6&sort_date:y%20desc&format=json`;
+      const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(queries[topic])}&resultType=core&pageSize=6&sort=${encodeURIComponent("P_PDATE_D desc")}&format=json`;
       const res = await fetch(url);
       if (!res.ok) throw new Error("Network error");
       const json = await res.json();
       const results = (json.resultList?.result || []).map((item) => ({
-        title: item.title || "Untitled Study",
-        journal: `${item.journalTitle || "Peer-Reviewed Journal"} · ${item.authorString ? item.authorString.split(",")[0] + " et al." : ""}`,
-        year: item.pubYear || "Recent",
-        abstract: item.abstractText
-          ? item.abstractText.replace(/<[^>]+>/g, "").slice(0, 210) + "..."
-          : "Open access abstract available via Europe PMC / PubMed link.",
-        url: item.doi ? `https://doi.org/${item.doi}` : `https://europepmc.org/article/MED/${item.pmid}`
+        title: stripTags(item.title) || "Untitled Study",
+        journal: `${item.journalInfo?.journal?.title || item.journalTitle || "Journal"}${item.authorString ? " · " + item.authorString.split(",")[0] + " et al." : ""}`,
+        year: item.pubYear || "",
+        abstract: item.abstractText ? stripTags(item.abstractText).slice(0, 210) + "…" : "Abstract available via Europe PMC.",
+        url: item.doi ? `https://doi.org/${item.doi}` : `https://europepmc.org/article/${item.source || "MED"}/${item.id || item.pmid}`
       }));
-
-      if (results.length > 0) {
-        cache[topic] = results;
-        localStorage.setItem(LIT_CACHE_KEY, JSON.stringify(cache));
-        renderLiteratureCards(results);
-        statusEl.textContent = `Live feed updated (${results.length} peer-reviewed publications cached offline).`;
-      } else {
-        throw new Error("Empty");
-      }
+      if (!results.length) throw new Error("Empty");
+      cache[topic] = results;
+      localStorage.setItem(LIT_CACHE_KEY, JSON.stringify(cache));
+      renderLiteratureCards(results);
+      statusEl.textContent = `Live feed updated — ${results.length} newest publications (cached offline).`;
     } catch (_) {
       renderLiteratureCards(cache[topic] || FALLBACK_PAPERS);
-      statusEl.textContent = "Offline mode active — displaying cached & foundational HRV research.";
+      statusEl.textContent = "Offline — displaying cached & foundational HRV research.";
     }
   }
 
   function renderLiteratureCards(list) {
-    document.getElementById("litGrid").innerHTML = list.map((p) => `
+    $("litGrid").innerHTML = list.map((p) => {
+      const safeUrl = /^https:\/\//.test(p.url) ? p.url : "#";
+      return `
       <article class="lit-card">
         <div>
-          <div class="lit-meta">${p.year} · ${p.journal}</div>
-          <h4 class="lit-title">${p.title}</h4>
-          <p class="lit-abstract" style="margin-top:6px;">${p.abstract}</p>
+          <div class="lit-meta">${escapeHTML(p.year)} · ${escapeHTML(p.journal)}</div>
+          <h4 class="lit-title">${escapeHTML(p.title)}</h4>
+          <p class="lit-abstract" style="margin-top:6px;">${escapeHTML(p.abstract)}</p>
         </div>
-        <div>
-          <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Read Paper ↗</a>
-        </div>
-      </article>
-    `).join("");
+        <div><a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Read Paper ↗</a></div>
+      </article>`;
+    }).join("");
   }
 
-  document.getElementById("btnRefreshLit").addEventListener("click", () => loadLiterature(true));
-  document.getElementById("litTopicSelect").addEventListener("change", () => loadLiterature(false));
+  $("btnRefreshLit").addEventListener("click", () => loadLiterature(true));
+  $("litTopicSelect").addEventListener("change", () => loadLiterature(false));
 
   updateClockUI();
+  renderSensorStatus();
+  renderPassiveStrip(Date.now());
 })();
 </script>
 </body>
