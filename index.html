@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F6F4EF;
@@ -21,7 +21,7 @@
       --ink: #1E1D1B;
       --ink-muted: #5C5852;
       --ink-soft: #8A847A;
-      --border: #DFD9CE;
+      --border: #E3DDD2;
       --accent: #2C3E35;
       --accent-gold: #9C7C44;
       --accent-soft: #E6ECE8;
@@ -29,20 +29,20 @@
       --peak-bg: #E5F1EB;
       --warn: #9E5A2B;
       --warn-bg: #F7ECE3;
-      --font-serif: "Times New Roman", Times, Georgia, serif;
-      --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-      --radius: 14px;
-      --shadow: 0 6px 24px rgba(30, 29, 27, 0.05);
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius: 18px;
+      --shadow: 0 1px 2px rgba(30, 29, 27, 0.04), 0 8px 24px rgba(30, 29, 27, 0.05);
     }
 
     [data-theme="dark"] {
       --bg: #151413;
       --surface: #1F1E1C;
-      --surface-alt: #282623;
+      --surface-alt: #2A2825;
       --ink: #F2EFE9;
       --ink-muted: #B4AEA3;
-      --ink-soft: #7E786E;
-      --border: #33302B;
+      --ink-soft: #8A847A;
+      --border: #34312C;
       --accent: #8FB8A2;
       --accent-gold: #CFA968;
       --accent-soft: #222E28;
@@ -53,249 +53,125 @@
       --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: var(--font-sans);
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+      line-height: 1.5;
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .serif { font-family: var(--font-serif); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .muted { color: var(--ink-muted); }
+    .small { font-size: 0.76rem; }
 
-    .serif {
-      font-family: var(--font-serif);
-      letter-spacing: -0.01em;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header */
+    /* ---------- Header ---------- */
     header {
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
       position: sticky;
       top: 0;
       z-index: 40;
+      padding-top: env(safe-area-inset-top);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid var(--border);
     }
-
     .header-inner {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 20px;
       max-width: 1120px;
       margin: 0 auto;
+      padding: 10px 20px;
+      min-height: 62px;
     }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0; }
+    .brand h1 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1; }
+    .brand small { display: block; font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-gold); margin-top: 3px; }
 
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .brand h1 {
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-    }
-
-    .brand span {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent-gold);
-    }
-
-    nav.tabs {
-      display: flex;
-      gap: 6px;
-      background: var(--surface-alt);
-      padding: 4px;
-      border-radius: 10px;
-      overflow-x: auto;
-    }
-
+    nav.top-tabs { display: flex; gap: 4px; background: var(--surface-alt); padding: 4px; border-radius: 12px; }
     .tab-btn {
-      font-family: var(--font-sans);
       font-size: 0.82rem;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border: none;
-      border-radius: 8px;
+      border-radius: 9px;
       background: transparent;
       color: var(--ink-muted);
-      cursor: pointer;
       white-space: nowrap;
       min-height: 38px;
-      transition: all 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
+    .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+    .tab-btn svg { width: 22px; height: 22px; display: none; }
 
-    .tab-btn.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .rec-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 999px;
+      background: var(--surface-alt); color: var(--ink-muted);
+      font-size: 0.7rem; font-weight: 600; white-space: nowrap;
     }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .rec-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-soft); }
+    .rec-chip.on { color: var(--peak); background: var(--peak-bg); }
+    .rec-chip.on i { background: var(--peak); animation: pulseAnim 2s infinite; }
+    .icon-btn {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
     }
+    .icon-btn svg { width: 18px; height: 18px; }
 
+    .bottom-nav { display: none; }
+
+    /* ---------- Buttons ---------- */
     .btn {
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 44px;
+      font-size: 0.82rem; font-weight: 600;
+      padding: 10px 16px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; white-space: nowrap;
       transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease;
     }
-
-    .btn:active {
-      transform: scale(0.98);
+    .btn:active, .pill:active, .chip-btn:active, .toggle:active { transform: scale(0.97); }
+    a.btn { text-decoration: none; }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    [data-theme="dark"] .btn-accent { color: #141413; }
+    .btn-sm { padding: 6px 12px; font-size: 0.76rem; min-height: 38px; border-radius: 10px; }
+    .btn-block { width: 100%; min-height: 54px; font-size: 0.98rem; border-radius: 14px; }
+    .btn svg { width: 16px; height: 16px; }
+    .chip-btn {
+      font-size: 0.72rem; font-weight: 600;
+      padding: 6px 12px; min-height: 32px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--ink-muted); white-space: nowrap;
     }
-
-    .btn-primary {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--accent);
-    }
-
-    [data-theme="dark"] .btn-accent {
-      color: #141413;
-    }
-
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.76rem;
-      min-height: 36px;
-    }
+    .chip-btn:disabled { opacity: 0.45; cursor: default; }
 
     .info-tip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink-muted);
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-left: 5px;
-      vertical-align: middle;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; flex-shrink: 0;
+      border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--ink-muted);
+      font-size: 0.64rem; font-weight: 700; margin-left: 4px; vertical-align: middle;
+      position: relative;
     }
+    .info-tip::after { content: ""; position: absolute; inset: -10px; }
+    .info-tip:hover { border-color: var(--accent-gold); color: var(--ink); }
 
-    .info-tip:hover {
-      border-color: var(--accent-gold);
-      color: var(--ink);
-    }
-
-    /* Continuous Background Telemetry Strip */
-    .passive-strip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-top: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .passive-status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pulse-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--peak);
-      box-shadow: 0 0 0 4px var(--peak-bg);
-      animation: pulseAnim 2s infinite;
-    }
-
-    .pulse-dot.paused {
-      background: var(--ink-soft);
-      box-shadow: none;
-      animation: none;
-    }
-
-    @keyframes pulseAnim {
-      0% { transform: scale(0.95); opacity: 0.85; }
-      50% { transform: scale(1.15); opacity: 1; }
-      100% { transform: scale(0.95); opacity: 0.85; }
-    }
-
-    .passive-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Views */
-    .view {
-      display: none;
-      margin-top: 20px;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    .practice-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 880px) {
-      .practice-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    /* ---------- Cards ---------- */
+    .view { display: none; margin-top: 20px; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -303,441 +179,260 @@
       padding: 20px;
       box-shadow: var(--shadow);
     }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .card-title { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; line-height: 1.25; display: flex; align-items: center; gap: 2px; }
+    .card-sub { font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
+    .eyebrow { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-gold); }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 
-    .card-title {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+    /* ---------- Monitor ---------- */
+    .monitor-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
 
-    .card-sub {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-    }
+    .stream-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .stream-status { display: flex; align-items: flex-start; gap: 8px; font-size: 0.76rem; color: var(--ink-muted); min-width: 0; line-height: 1.4; }
+    .stream-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-gold); margin-top: 5px; flex-shrink: 0; }
 
-    /* Visualizer */
     .visualizer-box {
-      position: relative;
-      border-radius: 12px;
+      border-radius: 14px;
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      padding: 12px 12px 16px;
+      display: flex; flex-direction: column; align-items: center;
     }
-
-    canvas#waveCanvas {
-      width: 100%;
-      height: 210px;
-      display: block;
-    }
-
-    .breath-prompt {
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    .breath-phase {
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .breath-detail {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
+    canvas#waveCanvas { width: 100%; height: 190px; display: block; transition: height 0.3s ease; }
+    .breath-prompt { text-align: center; margin-top: 6px; }
+    .breath-phase { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+    .breath-detail { font-size: 0.78rem; font-weight: 500; color: var(--ink-muted); margin-top: 2px; }
     .badge-lock {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      background: var(--peak-bg);
-      color: var(--peak);
+      display: inline-block; margin-top: 8px; padding: 4px 12px;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+      background: var(--peak-bg); color: var(--peak);
     }
 
-    /* Metrics Row */
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
+    .metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .metric-tile { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+    .metric-label { font-size: 0.66rem; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; white-space: nowrap; }
+    .metric-val { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; line-height: 1.15; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .metric-unit { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 500; color: var(--ink-soft); }
+    .session-cta { margin-top: 14px; }
 
-    @media (max-width: 560px) {
-      .metrics-row {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+    .passive-top { display: flex; align-items: center; gap: 12px; }
+    .pulse-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: var(--peak); box-shadow: 0 0 0 4px var(--peak-bg); animation: pulseAnim 2s infinite; }
+    .pulse-dot.paused { background: var(--ink-soft); box-shadow: none; animation: none; }
+    @keyframes pulseAnim { 0%, 100% { transform: scale(0.95); opacity: 0.85; } 50% { transform: scale(1.15); opacity: 1; } }
+    .passive-title { font-size: 0.86rem; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
+    .passive-sub { font-size: 0.74rem; color: var(--ink-muted); line-height: 1.4; margin-top: 2px; }
+    .passive-controls { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-top: 14px; }
 
-    .metric-tile {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .metric-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .metric-val {
-      font-family: var(--font-serif);
-      font-size: 1.55rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .metric-unit {
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--ink-soft);
-    }
-
-    /* Form Controls */
-    .control-group {
-      margin-bottom: 14px;
-    }
-
-    .control-label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .control-group { margin-bottom: 18px; }
+    .control-group:last-child { margin-bottom: 0; }
+    .control-label { display: flex; align-items: center; font-size: 0.78rem; font-weight: 600; margin-bottom: 8px; }
+    .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; background: var(--surface-alt); padding: 4px; border-radius: 12px; }
     .pill {
-      font-family: var(--font-sans);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink-muted);
-      cursor: pointer;
-      min-height: 38px;
+      font-size: 0.78rem; font-weight: 600;
+      padding: 6px 4px; min-height: 40px;
+      border-radius: 9px; border: none;
+      background: transparent; color: var(--ink-muted);
+      white-space: nowrap; transition: background 0.15s ease, color 0.15s ease;
     }
+    .pill.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); }
+    [data-theme="dark"] .pill.active { background: var(--ink); color: var(--bg); }
+    .seg-hint { font-size: 0.74rem; color: var(--ink-muted); margin-top: 8px; line-height: 1.45; }
+    .tension .pill { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; line-height: 1.1; }
+    .tension .pill b { font-size: 1rem; }
+    .tension .pill small { font-size: 0.6rem; font-weight: 500; margin-top: 2px; }
 
-    .pill.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
+    .toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .toggle {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; min-height: 48px;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--bg); font-size: 0.8rem; font-weight: 600; text-align: left;
     }
+    .switch { width: 36px; height: 22px; border-radius: 999px; background: var(--border); position: relative; flex-shrink: 0; transition: background 0.2s ease; }
+    .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); transition: transform 0.2s ease; }
+    .toggle.active .switch { background: var(--accent); }
+    .toggle.active .switch::after { transform: translateX(14px); }
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-    }
-
+    input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
     select, input[type="date"], input[type="text"], textarea {
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      width: 100%;
-      min-height: 40px;
+      font-size: 0.86rem; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--ink);
+      width: 100%; min-height: 44px;
+    }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%238A847A'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center; background-size: 18px; }
+
+    /* ---------- Synthesis & analytics ---------- */
+    .synthesis-card { background: var(--surface); border: 1px solid var(--accent-gold); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow); }
+    .syn-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .syn-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .syn-controls input[type="date"] { width: auto; min-height: 38px; padding: 6px 10px; }
+    .state-badge { display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .state-optimal { background: var(--peak-bg); color: var(--peak); }
+    .state-strain { background: var(--warn-bg); color: var(--warn); }
+    .state-neutral { background: var(--surface-alt); color: var(--ink); }
+    .synthesis-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
+    .syn-headline { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+    .syn-narrative { font-size: 0.84rem; color: var(--ink-muted); }
+    .day-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+    .day-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .day-stat .k { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
+    .day-stat .v { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .day-stat .v small { font-family: var(--font-sans); font-size: 0.66rem; font-weight: 500; color: var(--ink-soft); }
+    .rx-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .rx-list li { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--accent-gold); border-radius: 10px; padding: 10px 14px; font-size: 0.8rem; color: var(--ink-muted); line-height: 1.5; }
+    .rx-list li strong { display: block; font-size: 0.84rem; color: var(--ink); margin-bottom: 2px; }
+
+    .analytics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .kpi { padding: 16px; }
+    .kpi .metric-val { font-size: 1.7rem; margin: 4px 0 2px; }
+    .kpi-note { font-size: 0.72rem; color: var(--ink-muted); line-height: 1.4; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .vault-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .mb { margin-bottom: 18px; }
+
+    .type-pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
+    .type-passive { background: var(--surface-alt); color: var(--ink-muted); }
+    .type-active { background: var(--peak-bg); color: var(--peak); }
+
+    .ledger { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { font-weight: 700; color: var(--ink-muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+    td { font-variant-numeric: tabular-nums; }
+
+    /* ---------- Science ---------- */
+    .insight-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .insight-box { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--bg); }
+    .insight-box h4 { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .insight-box p { font-size: 0.8rem; color: var(--ink-muted); }
+    .lit-controls { display: flex; gap: 8px; max-width: 100%; }
+    .chart-legend { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 0.72rem; color: var(--ink-muted); margin-top: 8px; }
+    .chart-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .chart-legend i.dash { width: 14px; height: 0; border-radius: 0; border-top: 2px dashed var(--accent-gold); }
+    .lit-controls select { width: auto; min-height: 38px; }
+    .lit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    .lit-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: var(--bg); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .lit-meta { font-size: 0.7rem; font-weight: 600; color: var(--accent-gold); }
+    .lit-title { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700; line-height: 1.3; }
+    .lit-abstract { font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* ---------- Modal ---------- */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 19, 18, 0.5); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.15s ease; }
+    .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; max-width: 520px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
+    .modal-card h3 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; margin-bottom: 8px; line-height: 1.25; }
+    .modal-card p { font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 16px; line-height: 1.6; }
+    .sheet-grip { display: none; }
+
+    /* ---------- Tablet ---------- */
+    @media (max-width: 880px) {
+      .monitor-grid { grid-template-columns: 1fr; gap: 14px; }
+      .stack { gap: 14px; }
+      .synthesis-grid { grid-template-columns: 1fr; gap: 16px; }
+      .analytics-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .insight-list, .lit-grid { grid-template-columns: 1fr; }
+      body.in-session #passiveCard, body.in-session #settingsCard { display: none; }
+      body.in-session canvas#waveCanvas { height: clamp(220px, 36vh, 340px); }
+      body.in-session .breath-phase { font-size: 2rem; }
     }
 
-    /* Daily Synthesis Banner */
-    .synthesis-card {
-      background: var(--surface);
-      border: 1px solid var(--accent-gold);
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .synthesis-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .state-badge {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .state-optimal {
-      background: var(--peak-bg);
-      color: var(--peak);
-    }
-
-    .state-strain {
-      background: var(--warn-bg);
-      color: var(--warn);
-    }
-
-    .state-neutral {
-      background: var(--surface-alt);
-      color: var(--ink);
-    }
-
-    .synthesis-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 18px;
-    }
-
-    @media (max-width: 780px) {
-      .synthesis-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .rx-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .rx-list li {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.82rem;
-    }
-
-    .rx-list li strong {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-
-    /* Analytics Grid */
-    .analytics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 820px) {
-      .analytics-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .insight-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
+    /* ---------- Phone ---------- */
     @media (max-width: 760px) {
-      .insight-list {
-        grid-template-columns: 1fr;
+      body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+      .container { padding: 0 14px; }
+      .header-inner { padding: 8px 14px; min-height: 56px; }
+      .brand img { width: 28px; height: 28px; }
+      .brand h1 { font-size: 1.2rem; }
+      .brand small { display: none; }
+      nav.top-tabs { display: none; }
+      .bottom-nav {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        -webkit-backdrop-filter: saturate(1.4) blur(16px);
+        backdrop-filter: saturate(1.4) blur(16px);
+        border-top: 1px solid var(--border);
       }
-    }
+      .bottom-nav .tab-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; min-height: 54px; font-size: 0.66rem; border-radius: 14px; color: var(--ink-soft); }
+      .bottom-nav .tab-btn svg { display: block; }
+      .bottom-nav .tab-btn.active { background: var(--surface-alt); color: var(--ink); box-shadow: none; }
 
-    .insight-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      background: var(--bg);
-    }
+      .view { margin-top: 14px; }
+      .card, .synthesis-card { padding: 16px; border-radius: 16px; }
+      .card-title { font-size: 1.15rem; }
+      .section-head { margin-bottom: 12px; }
 
-    .insight-box h4 {
-      font-family: var(--font-serif);
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+      canvas#waveCanvas { height: 150px; }
+      .breath-phase { font-size: 1.3rem; }
+      .metrics-row { gap: 6px; }
+      .metric-tile { padding: 9px 4px; text-align: center; }
+      .metrics-row .metric-label { justify-content: center; font-size: 0.58rem; letter-spacing: 0.03em; }
+      .metrics-row .metric-label .info-tip { width: 15px; height: 15px; font-size: 0.56rem; margin-left: 3px; }
+      .metrics-row .metric-val { font-size: 1.3rem; }
+      .metrics-row .metric-unit { display: block; font-size: 0.6rem; line-height: 1.1; }
 
-    .insight-box p {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-    }
+      .passive-controls { grid-template-columns: 1fr 1fr; }
+      .passive-controls select { grid-column: 1 / -1; }
+      .pill { font-size: 0.74rem; }
 
-    .type-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.7rem;
-      font-weight: 700;
-    }
+      .syn-headline { font-size: 1.1rem; }
+      .day-stat { padding: 8px 10px; }
+      .day-stat .v { font-size: 1.2rem; }
+      .kpi { padding: 13px; }
+      .kpi .metric-val { font-size: 1.4rem; }
+      .kpi-note { font-size: 0.68rem; }
+      .btn-row .btn { flex: 1 1 auto; }
 
-    .type-passive {
-      background: var(--surface-alt);
-      color: var(--ink-muted);
-    }
+      /* inputs ≥16px so iOS doesn't zoom on focus */
+      select, input[type="text"], input[type="date"], textarea { font-size: 16px; }
 
-    .type-active {
-      background: var(--peak-bg);
-      color: var(--peak);
-    }
+      .lit-controls { width: 100%; }
+      .lit-controls select { flex: 1; width: auto; min-width: 0; }
+      .section-head > div { min-width: 0; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-card { border-radius: 22px 22px 0 0; max-width: none; max-height: 82vh; padding: 10px 20px calc(20px + env(safe-area-inset-bottom)); animation: sheetUp 0.22s ease; }
+      .sheet-grip { display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--border); margin: 4px auto 14px; }
+      .modal-card .btn { width: 100%; min-height: 48px; }
     }
+    @keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      font-weight: 700;
-      color: var(--ink-muted);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    /* Science Feed */
-    .lit-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    @media (max-width: 760px) {
-      .lit-grid {
-        grid-template-columns: 1fr;
+    /* Ledger becomes cards on small screens */
+    @media (max-width: 640px) {
+      .ledger thead { display: none; }
+      .ledger table, .ledger tbody { display: block; }
+      .ledger tr {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 10px;
+        padding: 12px; margin-bottom: 8px;
+        border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
       }
+      .ledger td { border: none; padding: 0; font-size: 0.8rem; min-width: 0; }
+      .ledger td[data-label]::before { content: attr(data-label); display: block; font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+      .ledger td.c-ctx { grid-column: 1 / 3; grid-row: 1; font-size: 0.9rem; }
+      .ledger td.c-time { grid-column: 3; grid-row: 1; text-align: right; color: var(--ink-muted); font-size: 0.7rem; }
+      .ledger td.c-mode { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 4px; flex-wrap: wrap; }
+      .ledger td.c-empty { grid-column: 1 / -1; }
     }
 
-    .lit-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .lit-meta {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent-gold);
-    }
-
-    .lit-title {
-      font-family: var(--font-serif);
-      font-size: 1.06rem;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .lit-abstract {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 19, 18, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 500px;
-      width: 100%;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .modal-card p {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
+    @media (max-width: 380px) {
+      .rec-chip span { display: none; }
+      .rec-chip { padding: 8px; }
+      .tension .pill small { display: none; }
     }
 
     @media print {
-      header, .passive-strip, #view-practice, #view-science, .no-print {
-        display: none !important;
-      }
-      body {
-        background: #FFFFFF !important;
-        color: #111111 !important;
-        padding: 0 !important;
-      }
-      #view-analytics {
-        display: block !important;
-        margin-top: 0 !important;
-      }
-      .card, .synthesis-card {
-        box-shadow: none !important;
-        border: 1px solid #CCCCCC !important;
-        break-inside: avoid;
-      }
-      .print-banner {
-        display: block !important;
-        margin-bottom: 16px;
-        border-bottom: 2px solid #111111;
-        padding-bottom: 10px;
-      }
+      header, .bottom-nav, #view-practice, #view-science, .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #111111 !important; padding: 0 !important; }
+      #view-analytics { display: block !important; margin-top: 0 !important; }
+      .card, .synthesis-card { box-shadow: none !important; border: 1px solid #CCCCCC !important; break-inside: avoid; }
+      .print-banner { display: block !important; margin-bottom: 16px; border-bottom: 2px solid #111111; padding-bottom: 10px; }
     }
-
-    .print-banner {
-      display: none;
-    }
+    .print-banner { display: none; }
   </style>
 </head>
 <body>
@@ -745,75 +440,62 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <h1>CADENCE</h1>
-      <span>Passive & Active HRV</span>
+      <img src="./icon.svg" alt="" />
+      <div>
+        <h1>CADENCE</h1>
+        <small>Passive &amp; Active HRV</small>
+      </div>
     </div>
 
-    <nav class="tabs" aria-label="Primary Navigation">
+    <nav class="tabs top-tabs" aria-label="Primary navigation">
       <button class="tab-btn active" data-tab="practice">Live Monitor</button>
-      <button class="tab-btn" data-tab="analytics">Daily Synthesis & Vault</button>
-      <button class="tab-btn" data-tab="science">Science & Literature</button>
+      <button class="tab-btn" data-tab="analytics">Daily Synthesis</button>
+      <button class="tab-btn" data-tab="science">Science</button>
     </nav>
 
     <div class="header-actions">
-      <button id="btnInstallPWA" class="btn btn-sm" style="display:none;">Install App</button>
-      <button id="btnTheme" class="btn btn-sm">Theme</button>
-      <button id="btnConnectBLE" class="btn btn-accent btn-sm">Connect Garmin / BLE</button>
+      <span id="headerRecChip" class="rec-chip" title="Passive recording status"><i></i><span>Idle</span></span>
+      <button id="btnInstallPWA" class="btn btn-sm" style="display:none;">Install</button>
+      <button id="btnTheme" class="icon-btn" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button id="btnConnectBLE" class="btn btn-accent btn-sm">Connect</button>
     </div>
   </div>
 </header>
 
+<nav class="bottom-nav" aria-label="Primary navigation">
+  <button class="tab-btn active" data-tab="practice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+    Monitor
+  </button>
+  <button class="tab-btn" data-tab="analytics">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M8 17h6"/></svg>
+    Daily
+  </button>
+  <button class="tab-btn" data-tab="science">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13v4H6a2 2 0 0 1-2-2zM9 7h6"/></svg>
+    Science
+  </button>
+</nav>
+
 <main class="container">
 
-  <!-- Continuous Background Telemetry Strip (Works Outside Formal Sessions!) -->
-  <section class="passive-strip" aria-label="Background Autonomic Monitor">
-    <div class="passive-status">
-      <div id="passiveDot" class="pulse-dot paused"></div>
-      <div>
-        <div style="font-size:0.86rem; font-weight:700;">
-          Passive Background Recording: <span id="passiveStateLabel" style="color:var(--ink-soft);">Waiting for Sensor</span>
-          <button class="info-tip" data-term="passive" aria-label="Explain Passive Recording">?</button>
-        </div>
-        <div style="font-size:0.75rem; color:var(--ink-muted);" id="passiveSubtext">
-          Snapshots are recorded only from a connected BLE sensor. Simulation is never saved.
-        </div>
-      </div>
-    </div>
-
-    <div class="passive-controls">
-      <select id="passiveTagSelect" style="width:auto; min-height:36px; font-size:0.78rem;" title="Current Background Activity">
-        <option value="Desk / Deep Work">Activity: Desk / Deep Work</option>
-        <option value="Meeting / Calls">Activity: Meeting / Calls</option>
-        <option value="Post-Meal / Digestion">Activity: Post-Meal / Digestion</option>
-        <option value="Rest / Break">Activity: Rest / Break</option>
-        <option value="Commute / Walk">Activity: Commute / Light Walk</option>
-      </select>
-      <button id="btnCaptureSnapshotNow" class="btn btn-sm">Capture Snapshot Now</button>
-      <button id="btnTogglePassive" class="btn btn-sm">Pause Auto-Log</button>
-    </div>
-  </section>
-
-  <!-- VIEW 1: LIVE MONITOR & FLEXIBLE BREATHING -->
+  <!-- VIEW 1: LIVE MONITOR -->
   <section id="view-practice" class="view active">
-    <div class="practice-grid">
+    <div class="monitor-grid">
 
-      <!-- Left: Live Resonance Canvas & Telemetry -->
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
-          <div>
-            <h2 class="card-title">Live Autonomic Stream</h2>
-            <p class="card-sub" id="sensorStatusText">Simulation preview — NOT saved. Connect a chest strap (Polar H10, HRM-Pro) to record.</p>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button id="btnSimToggle" class="btn btn-sm">Sim: On</button>
-            <button id="btnSessionToggle" class="btn btn-primary">Start Guided Breath</button>
-          </div>
+        <div class="stream-head">
+          <h2 class="card-title">Live Stream</h2>
+          <button id="btnSimToggle" class="chip-btn">Sim: On</button>
         </div>
+        <p class="stream-status" id="sensorStatusText">Simulation preview — NOT saved.</p>
 
-        <div class="visualizer-box">
-          <canvas id="waveCanvas" width="640" height="210"></canvas>
+        <div class="visualizer-box" style="margin-top:12px;">
+          <canvas id="waveCanvas"></canvas>
           <div class="breath-prompt">
-            <div class="breath-phase" id="breathPhaseText">Live Monitor</div>
+            <div class="breath-phase" id="breathPhaseText">Ready</div>
             <div class="breath-detail" id="breathDetailText">Passive snapshots are logged automatically while a real sensor is connected</div>
             <div id="adaptiveLockBadge" class="badge-lock" style="display:none;"></div>
           </div>
@@ -825,230 +507,234 @@
             <div class="metric-val"><span id="valHR">--</span> <span class="metric-unit">bpm</span></div>
           </div>
           <div class="metric-tile">
-            <div class="metric-label">
-              Live RMSSD
-              <button class="info-tip" data-term="rmssd">?</button>
-            </div>
+            <div class="metric-label">RMSSD<button class="info-tip" data-term="rmssd" aria-label="About RMSSD">?</button></div>
             <div class="metric-val"><span id="valRMSSD">--</span> <span class="metric-unit">ms</span></div>
           </div>
           <div class="metric-tile">
-            <div class="metric-label">
-              Coherence
-              <button class="info-tip" data-term="coherence">?</button>
-            </div>
+            <div class="metric-label">Coherence<button class="info-tip" data-term="coherence" aria-label="About coherence">?</button></div>
             <div class="metric-val"><span id="valCoherence">--</span> <span class="metric-unit">%</span></div>
           </div>
           <div class="metric-tile">
-            <div class="metric-label" id="timerTileLabel">Session Clock</div>
+            <div class="metric-label" id="timerTileLabel">Clock</div>
             <div class="metric-val"><span id="valTimer">00:00</span> <span class="metric-unit" id="timerTileUnit">open</span></div>
           </div>
         </div>
+
+        <button id="btnSessionToggle" class="btn btn-primary btn-block session-cta">Start Guided Breath</button>
       </div>
 
-      <!-- Right: Flexible Protocol Controls -->
-      <div class="card">
-        <h2 class="card-title">Flexible Session Options</h2>
-        <p class="card-sub">Practice as long as you like. Coherence needs ≥64 s; resonance calibration needs 10 min.</p>
-
-        <div class="control-group">
-          <label class="control-label">
-            Session Duration Style
-            <button class="info-tip" data-term="openended">?</button>
-          </label>
-          <div class="pill-row" id="durationPills">
-            <button class="pill active" data-sec="0">Open-Ended (Stopwatch)</button>
-            <button class="pill" data-sec="120">2 Min Quick</button>
-            <button class="pill" data-sec="300">5 Min</button>
-            <button class="pill" data-sec="600">10 Min</button>
+      <div class="stack">
+        <!-- Passive recording -->
+        <section class="card" id="passiveCard" aria-label="Background autonomic monitor">
+          <div class="passive-top">
+            <div id="passiveDot" class="pulse-dot paused"></div>
+            <div style="min-width:0;">
+              <div class="passive-title">
+                Passive Recording
+                <span id="passiveStateLabel" style="color:var(--ink-soft);">Waiting for Sensor</span>
+                <button class="info-tip" data-term="passive" aria-label="About passive recording">?</button>
+              </div>
+              <div class="passive-sub" id="passiveSubtext">Snapshots are recorded only from a connected BLE sensor. Simulation is never saved.</div>
+            </div>
           </div>
-        </div>
-
-        <div class="control-group">
-          <label class="control-label">
-            Breathing Cadence Mode
-            <button class="info-tip" data-term="pacing">?</button>
-          </label>
-          <div class="pill-row" id="pacingModePills">
-            <button class="pill active" data-mode="adaptive">Adaptive (Calibrate 10 min)</button>
-            <button class="pill" data-mode="unforced">Unforced Natural</button>
-            <button class="pill" data-mode="custom">Custom Rate</button>
+          <div class="passive-controls">
+            <select id="passiveTagSelect" aria-label="Current activity">
+              <option value="Desk / Deep Work">Desk / Deep Work</option>
+              <option value="Meeting / Calls">Meeting / Calls</option>
+              <option value="Post-Meal / Digestion">Post-Meal / Digestion</option>
+              <option value="Rest / Break">Rest / Break</option>
+              <option value="Commute / Walk">Commute / Light Walk</option>
+            </select>
+            <button id="btnCaptureSnapshotNow" class="btn btn-sm">Save Now</button>
+            <button id="btnTogglePassive" class="btn btn-sm">Pause</button>
           </div>
-        </div>
+        </section>
 
-        <div class="control-group" id="customRateBox" style="display:none;">
-          <label class="control-label">
-            Target Cadence: <strong id="rateLabel">5.5</strong> breaths/min
-            <button class="info-tip" data-term="resonance">?</button>
-          </label>
-          <input type="range" id="rateSlider" min="4.5" max="7.0" step="0.1" value="5.5" />
-        </div>
-
-        <div class="control-group">
-          <label class="control-label">
-            Context / Activity Label
-            <button class="info-tip" data-term="context">?</button>
-          </label>
-          <input type="text" id="contextInput" list="contextSuggestions" value="Focus Reset" placeholder="Type any label (e.g., After Coffee, Before Sleep, Deep Work)" />
-          <datalist id="contextSuggestions">
-            <option value="Morning Baseline" />
-            <option value="Focus Reset" />
-            <option value="Post-Meal Recovery" />
-            <option value="High-Stress Decompress" />
-            <option value="Pre-Sleep Downshift" />
-          </datalist>
-        </div>
-
-        <div class="control-group">
-          <label class="control-label">
-            Subjective State / Tension (1–5)
-            <button class="info-tip" data-term="tension">?</button>
-          </label>
-          <div class="pill-row" id="tensionPills">
-            <button class="pill" data-val="1">1 · Calm</button>
-            <button class="pill" data-val="2">2 · Ease</button>
-            <button class="pill active" data-val="3">3 · Neutral</button>
-            <button class="pill" data-val="4">4 · Tense</button>
-            <button class="pill" data-val="5">5 · Drained</button>
+        <!-- Session settings -->
+        <section class="card" id="settingsCard">
+          <div class="section-head" style="margin-bottom:16px;">
+            <div>
+              <h2 class="card-title">Session Settings</h2>
+              <p class="card-sub">Coherence needs ≥64 s · calibration needs 10 min</p>
+            </div>
           </div>
-        </div>
 
-        <div class="control-group">
-          <label class="control-label">Eyes-Closed Sensory Cues (Audio & Android Haptics, paced modes only)</label>
-          <div class="pill-row">
-            <button id="btnAudioCue" class="pill active">Singing Bowl: ON</button>
-            <button id="btnHapticCue" class="pill active">Haptic Pulse: ON</button>
+          <div class="control-group">
+            <label class="control-label">Duration<button class="info-tip" data-term="openended" aria-label="About duration">?</button></label>
+            <div class="seg" id="durationPills">
+              <button class="pill active" data-sec="0">Open</button>
+              <button class="pill" data-sec="120">2 min</button>
+              <button class="pill" data-sec="300">5 min</button>
+              <button class="pill" data-sec="600">10 min</button>
+            </div>
           </div>
-        </div>
+
+          <div class="control-group">
+            <label class="control-label">Breathing Pace<button class="info-tip" data-term="pacing" aria-label="About pacing">?</button></label>
+            <div class="seg" id="pacingModePills">
+              <button class="pill active" data-mode="adaptive">Adaptive</button>
+              <button class="pill" data-mode="unforced">Natural</button>
+              <button class="pill" data-mode="custom">Custom</button>
+            </div>
+            <p class="seg-hint" id="pacingHint">Finds your resonance rate: 6.5 → 4.5 br/min, 2 min per step (10 min).</p>
+            <div id="customRateBox" style="display:none; margin-top:10px;">
+              <label class="control-label" style="justify-content:space-between;">
+                <span>Target <strong id="rateLabel">5.5</strong> breaths/min</span>
+                <button class="info-tip" data-term="resonance" aria-label="About resonance">?</button>
+              </label>
+              <input type="range" id="rateSlider" min="4.5" max="7.0" step="0.1" value="5.5" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="contextInput">Label<button class="info-tip" data-term="context" aria-label="About labels">?</button></label>
+            <input type="text" id="contextInput" list="contextSuggestions" value="Focus Reset" placeholder="e.g. After Coffee, Before Sleep" />
+            <datalist id="contextSuggestions">
+              <option value="Morning Baseline" />
+              <option value="Focus Reset" />
+              <option value="Post-Meal Recovery" />
+              <option value="High-Stress Decompress" />
+              <option value="Pre-Sleep Downshift" />
+            </datalist>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">How do you feel?<button class="info-tip" data-term="tension" aria-label="About tension">?</button></label>
+            <div class="seg tension" id="tensionPills">
+              <button class="pill" data-val="1"><b>1</b><small>Calm</small></button>
+              <button class="pill" data-val="2"><b>2</b><small>Easy</small></button>
+              <button class="pill active" data-val="3"><b>3</b><small>Neutral</small></button>
+              <button class="pill" data-val="4"><b>4</b><small>Tense</small></button>
+              <button class="pill" data-val="5"><b>5</b><small>Drained</small></button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Eyes-closed cues (paced modes)</label>
+            <div class="toggle-row">
+              <button id="btnAudioCue" class="toggle active" aria-pressed="true">Singing bowl <span class="switch"></span></button>
+              <button id="btnHapticCue" class="toggle active" aria-pressed="true">Vibration <span class="switch"></span></button>
+            </div>
+          </div>
+        </section>
       </div>
 
     </div>
   </section>
 
-  <!-- VIEW 2: DAILY SYNTHESIS, ANALYTICS & VAULT -->
+  <!-- VIEW 2: DAILY SYNTHESIS -->
   <section id="view-analytics" class="view">
     <div class="print-banner">
       <h1 class="serif" style="font-size:1.6rem;">CADENCE — Daily Autonomic Synthesis & HRV Report</h1>
       <p style="font-size:0.8rem; color:#555;" id="printDateLine"></p>
     </div>
 
-    <!-- DAILY AUTONOMIC SYNTHESIS ENGINE -->
     <div class="synthesis-card">
-      <div class="synthesis-header">
+      <div class="syn-head">
         <div>
-          <h2 class="card-title" style="margin-bottom:2px;">Daily Autonomic Synthesis <button class="info-tip" data-term="baseline" aria-label="How the status is calculated">?</button></h2>
-          <p style="font-size:0.78rem; color:var(--ink-muted);">Status compares resting passive snapshots with your own 14-day baseline. Wellness indicator only — not a medical diagnosis.</p>
+          <h2 class="card-title">Daily Synthesis<button class="info-tip" data-term="baseline" aria-label="How the status is calculated">?</button></h2>
+          <p class="card-sub">Resting snapshots vs. your own 14-day baseline · not a diagnosis</p>
         </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <input type="date" id="summaryDateInput" style="width:auto; min-height:38px;" />
-          <span id="dailyStateBadge" class="state-badge state-neutral">Awaiting Today's Data</span>
+        <div class="syn-controls">
+          <input type="date" id="summaryDateInput" aria-label="Date" />
+          <span id="dailyStateBadge" class="state-badge state-neutral">Awaiting Data</span>
         </div>
       </div>
 
       <div class="synthesis-grid">
         <div>
-          <h4 class="serif" style="font-size:1.12rem; margin-bottom:6px;" id="dailyHeadline">No readings recorded for this date yet.</h4>
-          <p style="font-size:0.83rem; color:var(--ink-muted); margin-bottom:12px;" id="dailyNarrative">
-            Connect a chest strap for passive tracking, or load the sample dataset to preview the synthesis.
-          </p>
-          <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.78rem;">
-            <span><strong>Total Readings:</strong> <span id="dayCountTotal">0</span> (<span id="dayCountBreakdown">0 passive, 0 active</span>)</span>
-            <span><strong>Resting RMSSD:</strong> <span id="dayAvgRMSSD">--</span> ms</span>
-            <span><strong>Passive Avg HR:</strong> <span id="dayAvgHR">--</span> bpm</span>
+          <h3 class="syn-headline" id="dailyHeadline">No readings recorded for this date yet.</h3>
+          <p class="syn-narrative" id="dailyNarrative">Connect a chest strap for passive tracking, or load the sample dataset to preview the synthesis.</p>
+          <div class="day-stats">
+            <div class="day-stat"><div class="k">Readings</div><div class="v" id="dayCountTotal">0</div></div>
+            <div class="day-stat"><div class="k">Resting RMSSD</div><div class="v"><span id="dayAvgRMSSD">--</span> <small>ms</small></div></div>
+            <div class="day-stat"><div class="k">Passive HR</div><div class="v"><span id="dayAvgHR">--</span> <small>bpm</small></div></div>
           </div>
+          <p class="small muted" style="margin-top:8px;" id="dayCountBreakdown">0 passive, 0 active</p>
         </div>
-
         <div>
-          <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-gold); margin-bottom:8px;">
-            Observations
-          </div>
+          <div class="eyebrow">Observations</div>
           <ul class="rx-list" id="dailyRxList">
-            <li>
-              <strong>Start Passive or Spot Tracking</strong>
-              Keep the monitor open with a BLE chest strap connected while working.
-            </li>
+            <li><strong>Start Recording</strong>Keep the monitor open with a BLE chest strap connected while working.</li>
           </ul>
         </div>
       </div>
     </div>
 
-    <!-- 4 Longitudinal KPI Tiles -->
     <div class="analytics-grid">
-      <div class="card">
-        <div class="metric-label">14-Day Baseline RMSSD</div>
+      <div class="card kpi">
+        <div class="metric-label">14-Day Baseline</div>
         <div class="metric-val"><span id="statBaselineRMSSD">--</span> <span class="metric-unit">ms</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);" id="statBaselineStatus">Resting passive snapshots only</div>
+        <div class="kpi-note" id="statBaselineStatus">Resting passive snapshots only</div>
       </div>
-      <div class="card">
-        <div class="metric-label">Paired Breathing Lift</div>
+      <div class="card kpi">
+        <div class="metric-label">Breathing Lift</div>
         <div class="metric-val"><span id="statResonanceLift">--</span> <span class="metric-unit">%</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);" id="statLiftStatus">Session RMSSD vs. resting snapshot just before</div>
+        <div class="kpi-note" id="statLiftStatus">Session vs. resting snapshot just before</div>
       </div>
-      <div class="card">
-        <div class="metric-label">Personal Resonance Rate</div>
+      <div class="card kpi">
+        <div class="metric-label">Resonance Rate</div>
         <div class="metric-val"><span id="statSweetSpot">--</span> <span class="metric-unit">br/min</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);" id="statSweetStatus">From a full Adaptive calibration</div>
+        <div class="kpi-note" id="statSweetStatus">From a full Adaptive calibration</div>
       </div>
-      <div class="card">
-        <div class="metric-label">Total Stored Logs</div>
+      <div class="card kpi">
+        <div class="metric-label">Stored Logs</div>
         <div class="metric-val"><span id="statTotalSessions">0</span> <span class="metric-unit">entries</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);" id="statTotalStatus">Passive snapshots + active sessions</div>
+        <div class="kpi-note" id="statTotalStatus">Passive snapshots + active sessions</div>
       </div>
     </div>
 
-    <!-- Trend Chart -->
-    <div class="card" style="margin-bottom:20px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+    <div class="card mb">
+      <div class="section-head">
         <div>
-          <h3 class="card-title">Autonomic Trajectory (Passive & Active)</h3>
-          <p class="card-sub" style="margin-bottom:0;">Tracks every background snapshot and breathing session chronologically.</p>
+          <h3 class="card-title">Trajectory</h3>
+          <p class="card-sub">Every snapshot and session, oldest to newest</p>
         </div>
-        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btnLoadSample" class="btn btn-sm">Load Sample (8 days)</button>
+        <div class="btn-row no-print">
+          <button id="btnLoadSample" class="btn btn-sm">Load Sample</button>
           <button id="btnRemoveSample" class="btn btn-sm">Remove Sample</button>
-          <button id="btnPrintPDF" class="btn btn-primary btn-sm">Print / Save PDF Report</button>
+          <button id="btnPrintPDF" class="btn btn-primary btn-sm">Print / PDF</button>
         </div>
       </div>
       <div id="trendChartContainer" style="width:100%; overflow-x:auto;"></div>
     </div>
 
-    <!-- Cross-Device Sync & Vault -->
-    <div class="card no-print" style="margin-bottom:20px;">
-      <h3 class="card-title">Cross-Device Sync & Data Vault (Phone ↔ Laptop)</h3>
-      <p class="card-sub">Merge all passive and active logs across devices with zero cloud account.</p>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+    <div class="card mb no-print">
+      <div class="section-head">
+        <div>
+          <h3 class="card-title">Sync &amp; Backup</h3>
+          <p class="card-sub">Move logs between phone and laptop — no cloud account</p>
+        </div>
+      </div>
+      <div class="vault-grid">
         <button id="btnCopySyncKey" class="btn btn-accent btn-sm">Copy Sync Phrase</button>
         <button id="btnOpenPasteSync" class="btn btn-sm">Paste Sync Phrase</button>
-        <button id="btnExportJSON" class="btn btn-sm">Export Backup (.json)</button>
+        <button id="btnExportJSON" class="btn btn-sm">Export .json</button>
         <label class="btn btn-sm" style="cursor:pointer;">
-          Import (.json)
+          Import .json
           <input type="file" id="inputImportJSON" accept=".json" style="display:none;" />
         </label>
-        <button id="btnExportCSV" class="btn btn-sm">Export Raw (.csv)</button>
+        <button id="btnExportCSV" class="btn btn-sm">Export .csv</button>
       </div>
-      <div id="syncPasteArea" style="display:none; margin-top:10px;">
-        <textarea id="syncPhraseInput" rows="2" placeholder="Paste CADENCE:... sync phrase from your other device here"></textarea>
-        <button id="btnMergeSyncPhrase" class="btn btn-primary btn-sm" style="margin-top:8px;">Merge Logs</button>
+      <div id="syncPasteArea" style="display:none; margin-top:12px;">
+        <textarea id="syncPhraseInput" rows="3" placeholder="Paste the CADENCE4:… phrase from your other device"></textarea>
+        <button id="btnMergeSyncPhrase" class="btn btn-primary btn-sm" style="margin-top:8px; width:100%;">Merge Logs</button>
       </div>
     </div>
 
-    <!-- Unified Session & Snapshot Ledger -->
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 class="card-title">Unified Telemetry Ledger</h3>
-        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;"><button id="btnRemoveLegacy" class="btn btn-sm">Remove Legacy v3.0</button><button id="btnClearLogs" class="btn btn-sm">Clear All</button></div>
+      <div class="section-head">
+        <h3 class="card-title">Ledger</h3>
+        <div class="btn-row no-print">
+          <button id="btnRemoveLegacy" class="btn btn-sm">Remove Legacy v3.0</button>
+          <button id="btnClearLogs" class="btn btn-sm">Clear All</button>
+        </div>
       </div>
-      <div style="overflow-x:auto;">
+      <div class="ledger">
         <table>
           <thead>
             <tr>
-              <th>Time</th>
-              <th>Mode</th>
-              <th>Activity / Context</th>
-              <th>Duration</th>
-              <th>HR</th>
-              <th>RMSSD</th>
-              <th>Coherence</th>
-              <th>Quality</th>
+              <th>Time</th><th>Mode</th><th>Activity / Context</th><th>Duration</th><th>HR</th><th>RMSSD</th><th>Coherence</th><th>Quality</th>
             </tr>
           </thead>
           <tbody id="ledgerBody"></tbody>
@@ -1057,45 +743,45 @@
     </div>
   </section>
 
-  <!-- VIEW 3: SCIENCE & LIVE LITERATURE -->
+  <!-- VIEW 3: SCIENCE -->
   <section id="view-science" class="view">
-    <div class="card" style="margin-bottom:20px;">
-      <h2 class="card-title">Why Passive + Active HRV Tracking Outperforms Static Apps</h2>
-      <p class="card-sub">Combining continuous background autonomic sampling with adaptive resonance training.</p>
-      <div class="insight-list" style="margin-bottom:0;">
+    <div class="card mb">
+      <h2 class="card-title">How CADENCE Measures</h2>
+      <p class="card-sub" style="margin-bottom:14px;">Continuous background sampling plus resonance-breathing training.</p>
+      <div class="insight-list">
         <div class="insight-box">
-          <h4>1. Continuous Background Context</h4>
+          <h4>1. Background Context</h4>
           <p>Breathing sessions show how you respond to paced breathing. Passive 5-minute snapshots show your state during the day — but only seated, resting windows are comparable day to day; talking, walking and digestion lower HRV mechanically.</p>
         </div>
         <div class="insight-box">
           <h4>2. Individual Resonance Frequency</h4>
-          <p>Research by Lehrer & Vaschillo shows optimal baroreflex resonance lies between <strong>~4.5 and 6.5 breaths/min</strong>. Adaptive mode runs a simplified 5-step, 10-minute calibration and picks the rate with the largest heart-rate swing per breath.</p>
+          <p>Research by Lehrer &amp; Vaschillo places resonance between <strong>~4.5 and 6.5 breaths/min</strong>. Adaptive mode runs a simplified 5-step, 10-minute calibration and picks the rate with the largest heart-rate swing per breath.</p>
         </div>
         <div class="insight-box">
-          <h4>3. Sensor Guidance (Garmin & BLE)</h4>
+          <h4>3. Sensor Guidance</h4>
           <p>Chest straps (<strong>Garmin HRM-Pro, Polar H10, Coospo</strong>) stream true beat-to-beat RR intervals and are required for HRV. Most watches with <em>Broadcast Heart Rate</em> send heart rate only — CADENCE then shows HR but no RMSSD or coherence.</p>
         </div>
         <div class="insight-box">
-          <h4>4. Cross-Platform Architecture</h4>
-          <p><strong>Android & Desktop:</strong> Chrome, Edge, or Brave over HTTPS supports Web Bluetooth, Screen Wake Lock, and Haptics. <strong>iOS:</strong> Open your GitHub Pages URL inside the free <em>Bluefy</em> browser for BLE pairing. Recording pauses when the screen locks or the tab is hidden.</p>
+          <h4>4. Browser Support</h4>
+          <p><strong>Android &amp; Desktop:</strong> Chrome, Edge or Brave over HTTPS. <strong>iOS:</strong> open the URL in the free <em>Bluefy</em> browser. Recording pauses when the screen locks or the tab is hidden.</p>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div class="section-head">
         <div>
-          <h3 class="card-title">Live HRV & Breathwork Literature Feed</h3>
-          <p class="card-sub" id="litStatusText" style="margin-bottom:0;">Newest results from the Europe PMC REST API (with offline cache).</p>
+          <h3 class="card-title">Literature Feed</h3>
+          <p class="card-sub" id="litStatusText">Newest results from Europe PMC (with offline cache).</p>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <select id="litTopicSelect" style="width:auto; min-height:36px;">
-            <option value="all">All HRV & Resonance Topics</option>
-            <option value="biofeedback">HRV Biofeedback & Vagal Tone</option>
+        <div class="lit-controls">
+          <select id="litTopicSelect" aria-label="Topic">
+            <option value="all">All HRV &amp; Resonance</option>
+            <option value="biofeedback">HRV Biofeedback &amp; Vagal Tone</option>
             <option value="resonance">Resonance Frequency Breathing</option>
-            <option value="workplace">Workplace Stress & Recovery</option>
+            <option value="workplace">Workplace Stress &amp; Recovery</option>
           </select>
-          <button id="btnRefreshLit" class="btn btn-sm">Refresh Feed</button>
+          <button id="btnRefreshLit" class="btn btn-sm">Refresh</button>
         </div>
       </div>
       <div class="lit-grid" id="litGrid"></div>
@@ -1104,12 +790,12 @@
 
 </main>
 
-<!-- Footnote Explanation Modal -->
 <div class="modal-backdrop" id="infoModal">
-  <div class="modal-card">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheet-grip"></div>
     <h3 id="modalTitle">Term Explanation</h3>
     <p id="modalBody"></p>
-    <button id="btnCloseModal" class="btn btn-primary btn-sm">Understood</button>
+    <button id="btnCloseModal" class="btn btn-primary btn-sm">Got it</button>
   </div>
 </div>
 
@@ -1354,10 +1040,10 @@
      ========================================================= */
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-      btn.classList.add("active");
       const target = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      window.scrollTo({ top: 0, behavior: "instant" });
       $(`view-${target}`).classList.add("active");
       if (target === "analytics") renderAnalytics();
       if (target === "science") loadLiterature();
@@ -1377,6 +1063,7 @@
     });
   });
   $("btnCloseModal").addEventListener("click", () => modal.classList.remove("open"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
   modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
   const analyticsVisible = () => $("view-analytics").classList.contains("active");
@@ -1638,7 +1325,7 @@
       resetPassiveWindow();
       $("btnSimToggle").disabled = true;
       $("btnSimToggle").textContent = "Sim: Off";
-      $("btnConnectBLE").textContent = "Sensor Live";
+      $("btnConnectBLE").textContent = "Connected";
       requestWakeLock();
     } catch (err) {
       console.warn("BLE cancelled or failed:", err);
@@ -1652,7 +1339,7 @@
     resetStreamBuffers();
     $("btnSimToggle").disabled = false;
     $("btnSimToggle").textContent = "Sim: Off";
-    $("btnConnectBLE").textContent = "Connect Garmin / BLE";
+    $("btnConnectBLE").textContent = "Connect";
   }
 
   $("btnSimToggle").addEventListener("click", () => {
@@ -1789,6 +1476,9 @@
     if (passiveMsg && now < passiveMsgUntil) sub = `${passiveMsg} · ${sub}`;
 
     dot.classList.toggle("paused", paused);
+    const chip = $("headerRecChip");
+    chip.classList.toggle("on", !paused);
+    chip.querySelector("span").textContent = isSessionRunning ? "Session" : (paused ? (streamSource === "sim" ? "Preview" : "Idle") : "Rec");
     label.textContent = state;
     label.style.color = color;
     $("passiveSubtext").textContent = sub;
@@ -1809,7 +1499,7 @@
   $("btnTogglePassive").addEventListener("click", (e) => {
     passiveEnabled = !passiveEnabled;
     if (!passiveEnabled) resetPassiveWindow();
-    e.target.textContent = passiveEnabled ? "Pause Auto-Log" : "Resume Auto-Log";
+    e.currentTarget.textContent = passiveEnabled ? "Pause" : "Resume";
     renderPassiveStrip(Date.now());
   });
 
@@ -1855,6 +1545,11 @@
     });
   });
 
+  const PACING_HINTS = {
+    adaptive: "Finds your resonance rate: 6.5 → 4.5 br/min, 2 min per step (10 min).",
+    unforced: "No prompts — breathe naturally. Your breathing rate is measured, not assumed.",
+    custom: "Fixed pace with inhale/exhale prompts."
+  };
   document.querySelectorAll("#pacingModePills .pill").forEach((pill) => {
     pill.addEventListener("click", () => {
       if (isSessionRunning) return;
@@ -1863,6 +1558,7 @@
       pacingMode = pill.dataset.mode;
       $("customRateBox").style.display = pacingMode === "custom" ? "block" : "none";
       targetRate = pacingMode === "custom" ? customRate : (pacingMode === "adaptive" ? CAL_STEPS[0] : 6.0);
+      $("pacingHint").textContent = PACING_HINTS[pacingMode];
     });
   });
 
@@ -1882,21 +1578,21 @@
 
   $("btnAudioCue").addEventListener("click", (e) => {
     audioEnabled = !audioEnabled;
-    e.target.classList.toggle("active", audioEnabled);
-    e.target.textContent = `Singing Bowl: ${audioEnabled ? "ON" : "OFF"}`;
+    e.currentTarget.classList.toggle("active", audioEnabled);
+    e.currentTarget.setAttribute("aria-pressed", String(audioEnabled));
   });
 
   $("btnHapticCue").addEventListener("click", (e) => {
     hapticEnabled = !hapticEnabled;
-    e.target.classList.toggle("active", hapticEnabled);
-    e.target.textContent = `Haptic Pulse: ${hapticEnabled ? "ON" : "OFF"}`;
+    e.currentTarget.classList.toggle("active", hapticEnabled);
+    e.currentTarget.setAttribute("aria-pressed", String(hapticEnabled));
   });
 
   function updateClockUI() {
     const valEl = $("valTimer"), unitEl = $("timerTileUnit"), labelEl = $("timerTileLabel");
     if (!isSessionRunning) {
-      if (targetDurationSec === 0) { labelEl.textContent = "Session Clock"; valEl.textContent = "00:00"; unitEl.textContent = "open"; }
-      else { labelEl.textContent = "Target Time"; valEl.textContent = formatMMSS(targetDurationSec); unitEl.textContent = "min"; }
+      if (targetDurationSec === 0) { labelEl.textContent = "Clock"; valEl.textContent = "00:00"; unitEl.textContent = "open"; }
+      else { labelEl.textContent = "Target"; valEl.textContent = formatMMSS(targetDurationSec); unitEl.textContent = "min"; }
       return;
     }
     if (targetDurationSec === 0) { labelEl.textContent = "Elapsed"; valEl.textContent = formatMMSS(sessionElapsedSec); unitEl.textContent = "free"; }
@@ -1989,7 +1685,9 @@
     } else if (pacingMode === "custom") {
       targetRate = customRate;
     }
-    $("btnSessionToggle").textContent = "Finish & Save Breath";
+    $("btnSessionToggle").textContent = "Finish & Save";
+    document.body.classList.add("in-session");
+    window.scrollTo({ top: 0, behavior: "smooth" });
     requestWakeLock();
     updateClockUI();
   });
@@ -2011,6 +1709,7 @@
     isSessionRunning = false;
     if (cal && !cal.done) concludeCalibration(false);
     $("btnSessionToggle").textContent = "Start Guided Breath";
+    document.body.classList.remove("in-session");
 
     const stats = rrStats(activeBeats);
     let cadence = null, cadenceSource = null;
@@ -2067,16 +1766,27 @@
 
   function drawCanvas(dt) {
     animTime += Math.min(dt, 0.25);
-    const w = canvas.width, h = canvas.height;
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const style = getComputedStyle(document.documentElement);
     const inkColor = style.getPropertyValue("--ink").trim();
     const goldColor = style.getPropertyValue("--accent-gold").trim();
     const borderColor = style.getPropertyValue("--border").trim();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
 
     ctx.strokeStyle = borderColor;
     ctx.lineWidth = 1;
+    ctx.setLineDash([3, 5]);
     ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+    ctx.setLineDash([]);
 
     const paced = isSessionRunning && pacingMode !== "unforced";
     const cycleSec = 60 / targetRate;
@@ -2085,48 +1795,73 @@
     const breathWave = isInhale
       ? Math.sin((phasePos / 0.42) * (Math.PI / 2))
       : Math.cos(((phasePos - 0.42) / 0.58) * (Math.PI / 2));
+    const plotW = w - 40; // leave room for the breath orb on the right
 
     if (isSessionRunning) {
       const cohText = isNum(liveCoherence) ? `Coherence ${liveCoherence}%` : "Coherence: needs 64 s of data";
       if (!paced) {
-        $("breathPhaseText").textContent = "Unforced Natural Flow";
-        $("breathDetailText").textContent = `Breathe effortlessly · cadence is measured · ${cohText}`;
+        $("breathPhaseText").textContent = "Natural Flow";
+        $("breathDetailText").textContent = `Breathe effortlessly · ${cohText}`;
       } else {
         const currentPhase = isInhale ? "inhale" : "exhale";
         if (currentPhase !== lastBreathPhase) { lastBreathPhase = currentPhase; triggerSensoryCue(currentPhase); }
-        $("breathPhaseText").textContent = isInhale ? "Inhale Smoothly" : "Exhale Slowly";
+        $("breathPhaseText").textContent = isInhale ? "Inhale" : "Exhale";
         $("breathDetailText").textContent = `${targetRate.toFixed(1)} breaths/min · ${cohText}`;
 
+        // guide wave scrolls in from the right; 30 s across the plot
+        const secPerPx = 30 / plotW;
         ctx.strokeStyle = goldColor;
-        ctx.lineWidth = 2.2;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        for (let x = 0; x < w; x += 4) {
-          const t = animTime - (w - x) * 0.015;
+        for (let x = 0; x <= plotW; x += 3) {
+          const t = animTime - (plotW - x) * secPerPx;
           const p = (((t % cycleSec) + cycleSec) % cycleSec) / cycleSec;
           const yNorm = p < 0.42 ? Math.sin((p / 0.42) * Math.PI - Math.PI / 2) : Math.sin(((p - 0.42) / 0.58) * Math.PI + Math.PI / 2);
-          const y = h / 2 - yNorm * (h * 0.34);
+          const y = h / 2 - yNorm * (h * 0.32);
           if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
+        ctx.globalAlpha = 1;
 
+        const orbY = h / 2 - (breathWave * 2 - 1) * (h * 0.32);
         ctx.fillStyle = goldColor;
-        ctx.beginPath();
-        ctx.arc(w - 28, h / 2 - (breathWave - 0.5) * (h * 0.62), 8 + breathWave * 5, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = 0.18;
+        ctx.beginPath(); ctx.arc(w - 18, orbY, 16 + breathWave * 4, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.arc(w - 18, orbY, 7 + breathWave * 3, 0, Math.PI * 2); ctx.fill();
       }
     }
 
-    if (hrHistory.length > 2) {
-      const m = mean(hrHistory);
+    // Instantaneous heart rate, beat by beat, last 30 s
+    const now = Date.now();
+    const recent = liveBeats.filter((b) => b.t >= now - 30000);
+    const okFlags = flagBeats(recent);
+    const beats = recent.filter((_, i) => okFlags[i]); // draw only beats that pass the artifact filter
+    if (beats.length > 3) {
+      const hrs = beats.map((b) => 60000 / b.rr);
+      const m = mean(hrs);
+      const span = Math.max(6, ...hrs.map((v) => Math.abs(v - m))) * 1.15;
       ctx.strokeStyle = inkColor;
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      const step = w / Math.max(30, hrHistory.length - 1);
-      hrHistory.forEach((val, idx) => {
-        const y = h / 2 - Math.max(-1, Math.min(1, (val - m) / 10)) * (h * 0.36);
-        if (idx === 0) ctx.moveTo(idx * step, y); else ctx.lineTo(idx * step, y);
+      let prevSeg = null;
+      beats.forEach((b, i) => {
+        const x = plotW - ((now - b.t) / 30000) * plotW;
+        const y = h / 2 - ((hrs[i] - m) / span) * (h * 0.4);
+        if (i === 0 || b.seg !== prevSeg) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        prevSeg = b.seg;
       });
       ctx.stroke();
+      const last = beats[beats.length - 1];
+      const ly = h / 2 - ((hrs[hrs.length - 1] - m) / span) * (h * 0.4);
+      ctx.fillStyle = inkColor;
+      ctx.beginPath(); ctx.arc(plotW - ((now - last.t) / 30000) * plotW, ly, 3.5, 0, Math.PI * 2); ctx.fill();
+    } else if (!isSessionRunning) {
+      ctx.fillStyle = style.getPropertyValue("--ink-soft").trim();
+      ctx.font = "500 12px Poppins, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(streamSource === "none" ? "No stream" : "Waiting for beats…", w / 2, h / 2 - 8);
     }
   }
 
@@ -2371,7 +2106,7 @@
       container.innerHTML = `<p style="font-size:0.8rem; color:var(--ink-muted); padding:14px 0;">Record at least 2 readings with valid RMSSD (or load the sample) to visualize your trajectory.</p>`;
       return;
     }
-    const w = 780, h = 180, pad = 28;
+    const w = Math.max(300, Math.round(container.clientWidth || 780)), h = w < 500 ? 160 : 190, pad = 14;
     const maxR = Math.max(60, ...data.map((d) => d.rmssd)) * 1.1;
     const xAt = (i) => pad + (i / (data.length - 1)) * (w - pad * 2);
     const yR = (v) => h - pad - (v / maxR) * (h - pad * 2);
@@ -2380,17 +2115,17 @@
     const ptsCoh = data.map((d, i) => (isNum(d.coherence) ? `${xAt(i).toFixed(1)},${yC(d.coherence).toFixed(1)}` : null)).filter(Boolean).join(" ");
 
     container.innerHTML = `
-      <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:180px; display:block;">
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
         <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="var(--border)" stroke-width="1"/>
         ${ptsCoh ? `<polyline fill="none" stroke="var(--accent-gold)" stroke-width="2.2" stroke-dasharray="4 3" points="${ptsCoh}" />` : ""}
         <polyline fill="none" stroke="var(--ink)" stroke-width="2.6" points="${ptsRMSSD}" />
         ${data.map((d, i) => `<circle cx="${xAt(i).toFixed(1)}" cy="${yR(d.rmssd).toFixed(1)}" r="4" fill="${d.type === "active" ? "var(--peak)" : "var(--ink)"}"><title>${escapeHTML(new Date(d.timestamp).toLocaleString())} · ${escapeHTML(d.context)} · ${d.rmssd} ms</title></circle>`).join("")}
       </svg>
-      <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.74rem; color:var(--ink-muted); margin-top:4px;">
-        <span><strong>● Dark Dot:</strong> Passive Snapshot (RMSSD)</span>
-        <span style="color:var(--peak);"><strong>● Green Dot:</strong> Breathing Session (RMSSD)</span>
-        <span style="color:var(--accent-gold);"><strong>--- Dashed:</strong> Coherence (%)</span>
-        <span>Last ${data.length} readings, evenly spaced (not to time scale)</span>
+      <div class="chart-legend">
+        <span><i style="background:var(--ink)"></i>Passive RMSSD</span>
+        <span><i style="background:var(--peak)"></i>Session RMSSD</span>
+        <span><i class="dash"></i>Coherence %</span>
+        <span>Last ${data.length} readings, evenly spaced</span>
       </div>
     `;
   }
@@ -2398,7 +2133,7 @@
   function renderLedgerTable() {
     const tbody = $("ledgerBody");
     if (logs.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8" style="color:var(--ink-muted);">No telemetry logged yet.</td></tr>`;
+      tbody.innerHTML = `<tr><td class="c-empty" colspan="8" style="color:var(--ink-muted);">No telemetry logged yet.</td></tr>`;
       return;
     }
     tbody.innerHTML = logs.slice(0, 50).map((s) => {
@@ -2412,14 +2147,14 @@
       const quality = s.quality === "ok" ? `OK${isNum(s.artifactRate) ? ` · ${Math.round(s.artifactRate * 100)}% art.` : ""}` : (s.quality || "--");
       return `
         <tr>
-          <td>${escapeHTML(dt)}</td>
-          <td>${badge}</td>
-          <td><strong>${escapeHTML(s.context)}</strong></td>
-          <td>${durText}</td>
-          <td>${show(s.hr, " bpm")}</td>
-          <td><strong>${show(s.rmssd, " ms")}</strong></td>
-          <td>${show(s.coherence, "%")}</td>
-          <td>${escapeHTML(quality)}</td>
+          <td class="c-time">${escapeHTML(dt)}</td>
+          <td class="c-mode">${badge}</td>
+          <td class="c-ctx"><strong>${escapeHTML(s.context)}</strong></td>
+          <td data-label="Duration">${durText}</td>
+          <td data-label="HR">${show(s.hr, " bpm")}</td>
+          <td data-label="RMSSD"><strong>${show(s.rmssd, " ms")}</strong></td>
+          <td data-label="Coherence">${show(s.coherence, "%")}</td>
+          <td data-label="Quality">${escapeHTML(quality)}</td>
         </tr>`;
     }).join("");
   }
