@@ -1,7 +1,7 @@
 {
-  "name": "CADENCE \u2014 Cardiorespiratory Resonance & Autonomic Telemetry",
+  "name": "CADENCE \u2014 Passive & Active Autonomic Telemetry",
   "short_name": "CADENCE",
-  "description": "Precision HRV biofeedback, adaptive resonance pacing, 8-hour workday spot-checks, and cross-device autonomic telemetry.",
+  "description": "Continuous passive HRV monitoring, flexible breathing sessions, and daily autonomic synthesis.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

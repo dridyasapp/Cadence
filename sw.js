@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cadence-hrv-v2.5';
+const CACHE_NAME = 'cadence-hrv-v3.0';
 const ASSETS = [
   './',
   './index.html',
@@ -26,7 +26,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // Network-first for live Europe PMC literature API, cache-first for app shell
   if (url.hostname.includes('ebi.ac.uk')) {
     event.respondWith(
       fetch(event.request).catch(() => caches.match(event.request))

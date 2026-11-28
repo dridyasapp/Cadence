@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1E1D1B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>CADENCE — Cardiorespiratory Resonance & Autonomic Telemetry</title>
+  <title>CADENCE — Passive & Active Autonomic Telemetry</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -66,7 +66,7 @@
       color: var(--ink);
       line-height: 1.55;
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -203,7 +203,6 @@
       min-height: 36px;
     }
 
-    /* Info Footnote Trigger (?) */
     .info-tip {
       display: inline-flex;
       align-items: center;
@@ -226,82 +225,56 @@
       color: var(--ink);
     }
 
-    /* Shift Bar */
-    .shift-bar {
+    /* Continuous Background Telemetry Strip */
+    .passive-strip {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 18px;
       margin-top: 18px;
       box-shadow: var(--shadow);
-    }
-
-    .shift-header {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
+      gap: 14px;
+    }
+
+    .passive-status {
+      display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
     }
 
-    .shift-title {
-      font-family: var(--font-serif);
-      font-size: 1.08rem;
-      font-weight: 700;
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--peak);
+      box-shadow: 0 0 0 4px var(--peak-bg);
+      animation: pulseAnim 2s infinite;
     }
 
-    .shift-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+    .pulse-dot.paused {
+      background: var(--ink-soft);
+      box-shadow: none;
+      animation: none;
     }
 
-    @media (max-width: 760px) {
-      .shift-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    @keyframes pulseAnim {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      50% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.85; }
     }
 
-    .checkpoint-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: var(--bg);
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .checkpoint-card.active-cp {
-      border-color: var(--accent-gold);
-      background: var(--surface);
-    }
-
-    .checkpoint-card.done-cp {
-      border-color: var(--peak);
-      background: var(--peak-bg);
-    }
-
-    .cp-top {
+    .passive-controls {
       display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--ink-muted);
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .cp-name {
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .cp-meta {
-      font-size: 0.72rem;
-      color: var(--ink-soft);
-    }
-
-    /* Main Grid */
+    /* Views */
     .view {
       display: none;
       margin-top: 20px;
@@ -344,7 +317,7 @@
       margin-bottom: 16px;
     }
 
-    /* Pacer Canvas & Visualizer */
+    /* Visualizer */
     .visualizer-box {
       position: relative;
       border-radius: 12px;
@@ -392,7 +365,7 @@
       color: var(--peak);
     }
 
-    /* Live Metrics Row */
+    /* Metrics Row */
     .metrics-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -478,7 +451,7 @@
       accent-color: var(--accent);
     }
 
-    select, input[type="time"], input[type="text"], textarea {
+    select, input[type="date"], input[type="text"], textarea {
       font-family: var(--font-sans);
       font-size: 0.84rem;
       padding: 9px 12px;
@@ -490,7 +463,87 @@
       min-height: 40px;
     }
 
-    /* Analytics & Ledger */
+    /* Daily Synthesis Banner */
+    .synthesis-card {
+      background: var(--surface);
+      border: 1px solid var(--accent-gold);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .synthesis-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .state-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .state-optimal {
+      background: var(--peak-bg);
+      color: var(--peak);
+    }
+
+    .state-strain {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .state-neutral {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .synthesis-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .synthesis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rx-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rx-list li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+    }
+
+    .rx-list li strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    /* Analytics Grid */
     .analytics-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -534,6 +587,24 @@
     .insight-box p {
       font-size: 0.8rem;
       color: var(--ink-muted);
+    }
+
+    .type-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .type-passive {
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+
+    .type-active {
+      background: var(--peak-bg);
+      color: var(--peak);
     }
 
     table {
@@ -599,7 +670,7 @@
       color: var(--ink-muted);
     }
 
-    /* Modal / Footnote Popover */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -638,9 +709,8 @@
       margin-bottom: 14px;
     }
 
-    /* Print / 1-Page Clinical Report */
     @media print {
-      header, .shift-bar, #view-practice, #view-science, .no-print {
+      header, .passive-strip, #view-practice, #view-science, .no-print {
         display: none !important;
       }
       body {
@@ -652,7 +722,7 @@
         display: block !important;
         margin-top: 0 !important;
       }
-      .card {
+      .card, .synthesis-card {
         box-shadow: none !important;
         border: 1px solid #CCCCCC !important;
         break-inside: avoid;
@@ -676,18 +746,18 @@
   <div class="header-inner">
     <div class="brand">
       <h1>CADENCE</h1>
-      <span>Autonomic Telemetry</span>
+      <span>Passive & Active HRV</span>
     </div>
 
     <nav class="tabs" aria-label="Primary Navigation">
-      <button class="tab-btn active" data-tab="practice">Practice</button>
-      <button class="tab-btn" data-tab="analytics">Analytics & Vault</button>
+      <button class="tab-btn active" data-tab="practice">Live Monitor</button>
+      <button class="tab-btn" data-tab="analytics">Daily Synthesis & Vault</button>
       <button class="tab-btn" data-tab="science">Science & Literature</button>
     </nav>
 
     <div class="header-actions">
       <button id="btnInstallPWA" class="btn btn-sm" style="display:none;">Install App</button>
-      <button id="btnTheme" class="btn btn-sm" title="Toggle Theme">Theme</button>
+      <button id="btnTheme" class="btn btn-sm">Theme</button>
       <button id="btnConnectBLE" class="btn btn-accent btn-sm">Connect Garmin / BLE</button>
     </div>
   </div>
@@ -695,29 +765,35 @@
 
 <main class="container">
 
-  <!-- 8-Hour Workday Spot-Check Bar -->
-  <section class="shift-bar" aria-label="8-Hour Workday Protocol">
-    <div class="shift-header">
+  <!-- Continuous Background Telemetry Strip (Works Outside Formal Sessions!) -->
+  <section class="passive-strip" aria-label="Background Autonomic Monitor">
+    <div class="passive-status">
+      <div id="passiveDot" class="pulse-dot"></div>
       <div>
-        <div class="shift-title">
-          8-Hour Workday Spot-Checks
-          <button class="info-tip" data-term="shift" aria-label="Explain 8-Hour Spot-Checks">?</button>
+        <div style="font-size:0.86rem; font-weight:700;">
+          Passive Background Recording: <span id="passiveStateLabel" style="color:var(--peak);">Active</span>
+          <button class="info-tip" data-term="passive" aria-label="Explain Passive Recording">?</button>
         </div>
-        <div style="font-size:0.76rem; color:var(--ink-muted);">
-          Only 3–5 min per checkpoint. No need to stream Bluetooth for 8 hours.
+        <div style="font-size:0.75rem; color:var(--ink-muted);" id="passiveSubtext">
+          Continuously measuring HRV in the background outside sessions · Next auto-snapshot in <strong id="passiveCountdown">05:00</strong>
         </div>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-        <label style="font-size:0.76rem; font-weight:600; color:var(--ink-muted);">Shift Start:</label>
-        <input type="time" id="shiftStartInput" value="09:00" style="width:110px; min-height:36px; padding:4px 8px;" />
-        <button id="btnEnableReminders" class="btn btn-sm">Notify</button>
-        <button id="btnExportICS" class="btn btn-sm">Calendar (.ics)</button>
       </div>
     </div>
-    <div class="shift-grid" id="shiftGrid"></div>
+
+    <div class="passive-controls">
+      <select id="passiveTagSelect" style="width:auto; min-height:36px; font-size:0.78rem;" title="Current Background Activity">
+        <option value="Desk / Deep Work">Activity: Desk / Deep Work</option>
+        <option value="Meeting / Calls">Activity: Meeting / Calls</option>
+        <option value="Post-Meal / Digestion">Activity: Post-Meal / Digestion</option>
+        <option value="Rest / Break">Activity: Rest / Break</option>
+        <option value="Commute / Walk">Activity: Commute / Light Walk</option>
+      </select>
+      <button id="btnCaptureSnapshotNow" class="btn btn-sm">Capture Snapshot Now</button>
+      <button id="btnTogglePassive" class="btn btn-sm">Pause Auto-Log</button>
+    </div>
   </section>
 
-  <!-- VIEW 1: PRACTICE -->
+  <!-- VIEW 1: LIVE MONITOR & FLEXIBLE BREATHING -->
   <section id="view-practice" class="view active">
     <div class="practice-grid">
 
@@ -725,20 +801,20 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
           <div>
-            <h2 class="card-title">Cardiorespiratory Resonance</h2>
-            <p class="card-sub" id="sensorStatusText">Sensor: Simulation Mode (Ready for Garmin / BLE Strap)</p>
+            <h2 class="card-title">Live Autonomic Stream</h2>
+            <p class="card-sub" id="sensorStatusText">Stream: Simulation Mode (Pair Garmin / BLE anytime without stopping)</p>
           </div>
           <div style="display:flex; gap:8px;">
-            <button id="btnSimToggle" class="btn btn-sm">Sim: Active</button>
-            <button id="btnSessionToggle" class="btn btn-primary">Start Session</button>
+            <button id="btnSimToggle" class="btn btn-sm">Sim: Live</button>
+            <button id="btnSessionToggle" class="btn btn-primary">Start Guided Breath</button>
           </div>
         </div>
 
         <div class="visualizer-box">
           <canvas id="waveCanvas" width="640" height="210"></canvas>
           <div class="breath-prompt">
-            <div class="breath-phase" id="breathPhaseText">Ready to Begin</div>
-            <div class="breath-detail" id="breathDetailText">Select duration & pacing mode, then press Start Session</div>
+            <div class="breath-phase" id="breathPhaseText">Passive Monitoring Active</div>
+            <div class="breath-detail" id="breathDetailText">Your HRV is tracked continuously even without starting a formal session</div>
             <div id="adaptiveLockBadge" class="badge-lock" style="display:none;"></div>
           </div>
         </div>
@@ -750,7 +826,7 @@
           </div>
           <div class="metric-tile">
             <div class="metric-label">
-              RMSSD
+              Live RMSSD
               <button class="info-tip" data-term="rmssd">?</button>
             </div>
             <div class="metric-val"><span id="valRMSSD">54</span> <span class="metric-unit">ms</span></div>
@@ -763,25 +839,38 @@
             <div class="metric-val"><span id="valCoherence">62</span> <span class="metric-unit">%</span></div>
           </div>
           <div class="metric-tile">
-            <div class="metric-label">Remaining</div>
-            <div class="metric-val"><span id="valTimer">03:00</span> <span class="metric-unit">min</span></div>
+            <div class="metric-label" id="timerTileLabel">Session Clock</div>
+            <div class="metric-val"><span id="valTimer">00:00</span> <span class="metric-unit" id="timerTileUnit">open</span></div>
           </div>
         </div>
       </div>
 
-      <!-- Right: Protocol Controls -->
+      <!-- Right: Flexible Protocol Controls -->
       <div class="card">
-        <h2 class="card-title">Protocol Configuration</h2>
-        <p class="card-sub">Tailor cadence, sensory cues, and biological context.</p>
+        <h2 class="card-title">Flexible Session Options</h2>
+        <p class="card-sub">No rigid rules—practice for 1 minute or 30 minutes, or let passive mode track automatically.</p>
 
         <div class="control-group">
           <label class="control-label">
-            Pacing Mode
+            Session Duration Style
+            <button class="info-tip" data-term="openended">?</button>
+          </label>
+          <div class="pill-row" id="durationPills">
+            <button class="pill active" data-sec="0">Open-Ended (Stopwatch)</button>
+            <button class="pill" data-sec="120">2 Min Quick</button>
+            <button class="pill" data-sec="300">5 Min</button>
+            <button class="pill" data-sec="600">10 Min</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">
+            Breathing Cadence Mode
             <button class="info-tip" data-term="pacing">?</button>
           </label>
           <div class="pill-row" id="pacingModePills">
             <button class="pill active" data-mode="adaptive">Adaptive Lock (Auto)</button>
-            <button class="pill" data-mode="unforced">Unforced Flow</button>
+            <button class="pill" data-mode="unforced">Unforced Natural</button>
             <button class="pill" data-mode="custom">Custom Rate</button>
           </div>
         </div>
@@ -795,39 +884,31 @@
         </div>
 
         <div class="control-group">
-          <label class="control-label">Spot-Check Duration</label>
-          <div class="pill-row" id="durationPills">
-            <button class="pill active" data-sec="180">3 Min (Spot)</button>
-            <button class="pill" data-sec="300">5 Min (Standard)</button>
-            <button class="pill" data-sec="600">10 Min (Deep)</button>
-          </div>
-        </div>
-
-        <div class="control-group">
           <label class="control-label">
-            Session Context
+            Context / Activity Label
             <button class="info-tip" data-term="context">?</button>
           </label>
-          <select id="contextSelect">
-            <option value="Shift Start">Shift Start (Morning Baseline)</option>
-            <option value="Midday Reset">Midday Reset (Cognitive Load)</option>
-            <option value="Post-Meal">Post-Meal (Metabolic Load)</option>
-            <option value="Pre-Performance">Pre-Meeting / High Focus</option>
-            <option value="Shift Off">Shift Off / Pre-Sleep Recovery</option>
-          </select>
+          <input type="text" id="contextInput" list="contextSuggestions" value="Focus Reset" placeholder="Type any label (e.g., After Coffee, Before Sleep, Deep Work)" />
+          <datalist id="contextSuggestions">
+            <option value="Morning Baseline" />
+            <option value="Focus Reset" />
+            <option value="Post-Meal Recovery" />
+            <option value="High-Stress Decompress" />
+            <option value="Pre-Sleep Downshift" />
+          </datalist>
         </div>
 
         <div class="control-group">
           <label class="control-label">
-            Pre-Session Perceived Tension (1–5)
+            Subjective State / Tension (1–5)
             <button class="info-tip" data-term="tension">?</button>
           </label>
           <div class="pill-row" id="tensionPills">
             <button class="pill" data-val="1">1 · Calm</button>
-            <button class="pill" data-val="2">2 · Mild</button>
+            <button class="pill" data-val="2">2 · Ease</button>
             <button class="pill active" data-val="3">3 · Neutral</button>
             <button class="pill" data-val="4">4 · Tense</button>
-            <button class="pill" data-val="5">5 · High</button>
+            <button class="pill" data-val="5">5 · Drained</button>
           </div>
         </div>
 
@@ -843,23 +924,64 @@
     </div>
   </section>
 
-  <!-- VIEW 2: ANALYTICS & CROSS-DEVICE VAULT -->
+  <!-- VIEW 2: DAILY SYNTHESIS, ANALYTICS & VAULT -->
   <section id="view-analytics" class="view">
     <div class="print-banner">
-      <h1 class="serif" style="font-size:1.6rem;">CADENCE — Autonomic & HRV Readiness Report</h1>
+      <h1 class="serif" style="font-size:1.6rem;">CADENCE — Daily Autonomic Synthesis & HRV Report</h1>
       <p style="font-size:0.8rem; color:#555;" id="printDateLine"></p>
     </div>
 
+    <!-- DAILY AUTONOMIC SYNTHESIS ENGINE -->
+    <div class="synthesis-card">
+      <div class="synthesis-header">
+        <div>
+          <h2 class="card-title" style="margin-bottom:2px;">Daily Autonomic Synthesis & Prescription</h2>
+          <p style="font-size:0.78rem; color:var(--ink-muted);">Combines all passive background snapshots + active breathing sessions for the selected date.</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <input type="date" id="summaryDateInput" style="width:auto; min-height:38px;" />
+          <span id="dailyStateBadge" class="state-badge state-neutral">Awaiting Today's Data</span>
+        </div>
+      </div>
+
+      <div class="synthesis-grid">
+        <div>
+          <h4 class="serif" style="font-size:1.12rem; margin-bottom:6px;" id="dailyHeadline">No readings recorded for this date yet.</h4>
+          <p style="font-size:0.83rem; color:var(--ink-muted); margin-bottom:12px;" id="dailyNarrative">
+            Connect your Garmin/BLE sensor for background passive tracking, capture a quick snapshot, or load the sample full-day dataset to inspect how CADENCE synthesizes your day.
+          </p>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.78rem;">
+            <span><strong>Total Readings:</strong> <span id="dayCountTotal">0</span> (<span id="dayCountBreakdown">0 passive, 0 active</span>)</span>
+            <span><strong>Day Avg RMSSD:</strong> <span id="dayAvgRMSSD">--</span> ms</span>
+            <span><strong>Day Avg HR:</strong> <span id="dayAvgHR">--</span> bpm</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-gold); margin-bottom:8px;">
+            Actionable Recommendations For You
+          </div>
+          <ul class="rx-list" id="dailyRxList">
+            <li>
+              <strong>Start Passive or Spot Tracking</strong>
+              Keep the monitor tab open with your Garmin/BLE strap connected while working, or run a 2-minute breath reset to generate personalized physiological advice.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Longitudinal KPI Tiles -->
     <div class="analytics-grid">
       <div class="card">
         <div class="metric-label">14-Day Baseline RMSSD</div>
         <div class="metric-val"><span id="statBaselineRMSSD">--</span> <span class="metric-unit">ms</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);" id="statBaselineStatus">Record sessions to establish baseline</div>
+        <div style="font-size:0.74rem; color:var(--ink-muted);" id="statBaselineStatus">Established across passive & active logs</div>
       </div>
       <div class="card">
-        <div class="metric-label">Mean Coherence</div>
-        <div class="metric-val"><span id="statMeanCoherence">--</span> <span class="metric-unit">%</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);">Target resonance threshold: ≥ 75%</div>
+        <div class="metric-label">Active vs. Passive Lift</div>
+        <div class="metric-val"><span id="statResonanceLift">--</span> <span class="metric-unit">%</span></div>
+        <div style="font-size:0.74rem; color:var(--ink-muted);">HRV boost during guided breathing vs. desk work</div>
       </div>
       <div class="card">
         <div class="metric-label">Personal Sweet-Spot</div>
@@ -867,43 +989,31 @@
         <div style="font-size:0.74rem; color:var(--ink-muted);">Highest RSA amplitude cadence</div>
       </div>
       <div class="card">
-        <div class="metric-label">Recorded Sessions</div>
-        <div class="metric-val"><span id="statTotalSessions">0</span> <span class="metric-unit">logs</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);">Stored locally + Cross-Device Sync</div>
+        <div class="metric-label">Total Stored Logs</div>
+        <div class="metric-val"><span id="statTotalSessions">0</span> <span class="metric-unit">entries</span></div>
+        <div style="font-size:0.74rem; color:var(--ink-muted);">Passive snapshots + active sessions</div>
       </div>
     </div>
 
-    <!-- 14-Day Trend SVG Chart -->
+    <!-- Trend Chart -->
     <div class="card" style="margin-bottom:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
         <div>
-          <h3 class="card-title">Autonomic Trend (RMSSD & Coherence)</h3>
-          <p class="card-sub" style="margin-bottom:0;"> Longitudinal view across your recent workday checkpoints.</p>
+          <h3 class="card-title">Autonomic Trajectory (Passive & Active)</h3>
+          <p class="card-sub" style="margin-bottom:0;">Tracks every background snapshot and breathing session chronologically.</p>
         </div>
         <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btnLoadSample" class="btn btn-sm">Load 14-Day Sample</button>
+          <button id="btnLoadSample" class="btn btn-sm">Load Full-Day Sample</button>
           <button id="btnPrintPDF" class="btn btn-primary btn-sm">Print / Save PDF Report</button>
         </div>
       </div>
       <div id="trendChartContainer" style="width:100%; overflow-x:auto;"></div>
     </div>
 
-    <!-- Derived Insights -->
-    <div class="insight-list">
-      <div class="insight-box">
-        <h4>Context & Workday Impact</h4>
-        <p id="insightContextText">Complete spot-checks across different times of day to reveal which workday phase suppresses vagal tone.</p>
-      </div>
-      <div class="insight-box">
-        <h4>Autonomic Recovery Velocity</h4>
-        <p id="insightRecoveryText">Compares your pre-session Perceived Tension against post-session coherence stabilization.</p>
-      </div>
-    </div>
-
     <!-- Cross-Device Sync & Vault -->
     <div class="card no-print" style="margin-bottom:20px;">
       <h3 class="card-title">Cross-Device Sync & Data Vault (Phone ↔ Laptop)</h3>
-      <p class="card-sub">Transfer or merge logs across devices with zero cloud account. Duplicate timestamps are automatically deduplicated.</p>
+      <p class="card-sub">Merge all passive and active logs across devices with zero cloud account.</p>
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
         <button id="btnCopySyncKey" class="btn btn-accent btn-sm">Copy Sync Phrase</button>
         <button id="btnOpenPasteSync" class="btn btn-sm">Paste Sync Phrase</button>
@@ -920,23 +1030,23 @@
       </div>
     </div>
 
-    <!-- Session Ledger -->
+    <!-- Unified Session & Snapshot Ledger -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 class="card-title">Session Ledger</h3>
-        <button id="btnClearLogs" class="btn btn-sm no-print">Clear Logs</button>
+        <h3 class="card-title">Unified Telemetry Ledger</h3>
+        <button id="btnClearLogs" class="btn btn-sm no-print">Clear All</button>
       </div>
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
-              <th>Date & Time</th>
-              <th>Context</th>
+              <th>Time</th>
+              <th>Mode</th>
+              <th>Activity / Context</th>
               <th>Duration</th>
-              <th>Cadence</th>
+              <th>HR</th>
               <th>RMSSD</th>
               <th>Coherence</th>
-              <th>Tension</th>
             </tr>
           </thead>
           <tbody id="ledgerBody"></tbody>
@@ -948,29 +1058,28 @@
   <!-- VIEW 3: SCIENCE & LIVE LITERATURE -->
   <section id="view-science" class="view">
     <div class="card" style="margin-bottom:20px;">
-      <h2 class="card-title">Physiological Architecture: Why Adaptive Resonance Matters</h2>
-      <p class="card-sub">Grounded in baroreflex resonance and Respiratory Sinus Arrhythmia (RSA) literature.</p>
+      <h2 class="card-title">Why Passive + Active HRV Tracking Outperforms Static Apps</h2>
+      <p class="card-sub">Combining continuous background autonomic sampling with adaptive resonance training.</p>
       <div class="insight-list" style="margin-bottom:0;">
         <div class="insight-box">
-          <h4>1. The Individual Resonance Frequency</h4>
-          <p>Research by Lehrer, Vaschillo, and Gevirtz demonstrates that each adult possesses a unique cardiovascular resonance frequency—typically between <strong>4.5 and 6.5 breaths/min</strong>—determined by blood volume and baroreflex delay. Rigid 5-5 timers miss individual resonance peaks.</p>
+          <h4>1. Continuous Background Context</h4>
+          <p>Formal 5-minute breathing sessions only show how well you recover when trying. Passive 5-minute snapshots during real desk work, meetings, and digestion reveal true sympathetic load throughout the day.</p>
         </div>
         <div class="insight-box">
-          <h4>2. Heart-to-Brain Afferent Signaling</h4>
-          <p>Approximately 80% of vagus nerve fibers are afferent, carrying mechanical and baroreceptor signals upward from the heart to the amygdala and prefrontal cortex. Smooth sinusoidal HRV oscillations stabilize cortical attention within 3–5 minutes.</p>
+          <h4>2. Individual Resonance Frequency</h4>
+          <p>Research by Lehrer & Vaschillo shows optimal baroreflex resonance lies between <strong>4.5 and 6.5 breaths/min</strong> depending on blood volume and vascular tone. Adaptive Lock finds your natural peak without rigid timers.</p>
         </div>
         <div class="insight-box">
-          <h4>3. Hardware Guidance (Garmin & BLE)</h4>
-          <p>For clinical-grade RR-interval precision, pair a chest strap (<strong>Garmin HRM-Pro, Polar H10, Coospo</strong>). Wrist optical sensors on Garmin watches work well when <em>Broadcast Heart Rate</em> is enabled, though wrist motion can filter beat-to-beat micro-variability.</p>
+          <h4>3. Sensor Guidance (Garmin & BLE)</h4>
+          <p>Chest straps (<strong>Garmin HRM-Pro, Polar H10, Coospo</strong>) stream true beat-to-beat RR-intervals. Garmin watches with <em>Broadcast Heart Rate</em> enabled work seamlessly for continuous passive HR/HRV tracking.</p>
         </div>
         <div class="insight-box">
-          <h4>4. Cross-Platform Compatibility</h4>
-          <p><strong>Android & Desktop:</strong> Use Chrome, Edge, or Brave over HTTPS (GitHub Pages) for native Web Bluetooth, Screen Wake Lock, and Haptic feedback. <strong>iOS (iPhone/iPad):</strong> Open this URL inside the free <em>Bluefy</em> browser for BLE sensor pairing.</p>
+          <h4>4. Cross-Platform Architecture</h4>
+          <p><strong>Android & Desktop:</strong> Chrome, Edge, or Brave over HTTPS supports Web Bluetooth, Screen Wake Lock, and Haptics. <strong>iOS:</strong> Open your GitHub Pages URL inside the free <em>Bluefy</em> browser for BLE pairing.</p>
         </div>
       </div>
     </div>
 
-    <!-- Live Europe PMC / PubMed Literature Feed -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
@@ -987,7 +1096,6 @@
           <button id="btnRefreshLit" class="btn btn-sm">Refresh Feed</button>
         </div>
       </div>
-
       <div class="lit-grid" id="litGrid"></div>
     </div>
   </section>
@@ -1009,70 +1117,82 @@
      1. PLAIN-ENGLISH FOOTNOTE DICTIONARY
      ========================================================= */
   const FOOTNOTES = {
-    shift: {
-      title: "8-Hour Workday Spot-Checks",
-      body: "Instead of draining your watch and phone battery with an 8-hour continuous Bluetooth stream, CADENCE schedules four brief 3–5 minute checkpoints across your workday (Shift Start, Midday Reset, Post-Lunch Check, and Shift Off). This captures how work stress and meals affect your nervous system in under 15 total minutes per day."
+    passive: {
+      title: "Passive Background Recording (Outside Sessions)",
+      body: "You do NOT need to start a formal breathing session to record HRV. Whenever your Garmin/BLE sensor (or live stream) is active, CADENCE automatically saves a silent 5-minute autonomic snapshot in the background tagged with your current activity (e.g., Deep Work, Meeting, Post-Meal)."
+    },
+    openended: {
+      title: "Flexible & Open-Ended Session Duration",
+      body: "Choose 'Open-Ended (Stopwatch)' to breathe for as short as 30 seconds or as long as 30 minutes without being forced into a rigid countdown. Press 'Finish & Save' whenever you feel ready."
     },
     rmssd: {
       title: "RMSSD (Root Mean Square of Successive Differences)",
-      body: "RMSSD (measured in milliseconds) is the gold-standard short-term metric for parasympathetic (vagus nerve) recovery. Higher values indicate greater autonomic adaptability and lower physiological stress. Compare your score against your own 14-day baseline rather than population averages."
+      body: "RMSSD (in milliseconds) reflects parasympathetic (vagus nerve) recovery. Higher scores mean stronger nervous system resilience. Compare your readings against your own 14-day baseline."
     },
     coherence: {
       title: "Cardiorespiratory Coherence (%)",
-      body: "Coherence measures how smoothly your heart rate rises during inhalation and falls during exhalation (Respiratory Sinus Arrhythmia). Scores of 75% or higher indicate strong synchronization between breathing rhythm, blood pressure baroreflex, and vagal tone."
+      body: "Measures how smoothly your heart rate oscillates in harmony with breathing. During passive desk work, coherence naturally sits around 35–55%; during slow resonance breathing, it climbs above 75%."
     },
     pacing: {
-      title: "Pacing Mode (Adaptive Lock vs. Unforced Flow)",
-      body: "• Adaptive Lock (Auto): Starts at 6.2 breaths/min and gently slows down while measuring your heart's peak-to-trough wave amplitude, locking onto your personal resonance rate.\n• Unforced Flow: Removes rigid countdown timers so you breathe naturally without air hunger.\n• Custom Rate: Lets you manually set a fixed cadence between 4.5 and 7.0 breaths/min."
+      title: "Breathing Cadence Mode",
+      body: "• Adaptive Lock (Auto): Gently calibrates from 6.2 br/min downward and locks onto the exact rate that maximizes your heart wave amplitude.\n• Unforced Natural: Hides rigid breath prompts so you breathe comfortably without air hunger.\n• Custom Rate: Fixed pace between 4.5 and 7.0 breaths/min."
     },
     resonance: {
       title: "Resonance Frequency (br/min)",
-      body: "Every person has an optimal breathing speed—usually between 4.5 and 6.5 breaths per minute—where heart rate oscillations reach maximum amplitude. Breathing at your personal resonance rate stimulates the baroreflex and calms the nervous system fastest."
+      body: "Every individual has a personal cardiovascular resonance speed (typically 4.5–6.5 breaths/min) where baroreflex feedback and vagal tone peak."
     },
     context: {
-      title: "Session Context",
-      body: "Tagging when you take a reading (e.g., Post-Meal vs. Shift Start) allows CADENCE Analytics to isolate lifestyle triggers—showing whether heavy lunches, afternoon meetings, or late caffeine suppress your HRV."
+      title: "Flexible Context / Activity Label",
+      body: "Type any custom label or pick a suggestion. CADENCE groups your daily readings by context to diagnose what drains or restores your energy across the day."
     },
     tension: {
-      title: "Perceived Tension (1–5)",
-      body: "Your subjective stress rating before starting a session. Comparing your initial tension against your post-session coherence reveals your Autonomic Recovery Velocity—how many minutes your nervous system needs to downshift under pressure."
+      title: "Subjective State / Tension (1–5)",
+      body: "Rate how tense or drained you feel right now. CADENCE pairs subjective tension with objective RMSSD to detect hidden physiological fatigue."
     }
   };
 
   /* =========================================================
      2. STATE & STORAGE
      ========================================================= */
-  const STORAGE_KEY = "cadence_sessions_v25";
-  const LIT_CACHE_KEY = "cadence_lit_cache_v25";
-  const THEME_KEY = "cadence_theme_v25";
+  const STORAGE_KEY = "cadence_logs_v30";
+  const LIT_CACHE_KEY = "cadence_lit_cache_v30";
+  const THEME_KEY = "cadence_theme_v30";
 
-  let sessions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  let logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
   let bleDevice = null;
   let bleCharacteristic = null;
   let isSimulating = true;
-  let isRunning = false;
+  let isSessionRunning = false;
 
-  // Session runtime telemetry
+  // Passive background recording state (runs outside sessions!)
+  let passiveEnabled = true;
+  let passiveSecCounter = 0;
+  const PASSIVE_INTERVAL_SEC = 300; // Auto-snapshot every 5 minutes outside sessions
+  let passiveHRBuffer = [];
+  let passiveRMSSDBuffer = [];
+  let passiveCohBuffer = [];
+
+  // Active session state
   let pacingMode = "adaptive";
-  let targetRate = 5.5; // breaths per min
-  let sessionDurationSec = 180;
-  let remainingSec = 180;
-  let elapsedSec = 0;
+  let targetRate = 5.5;
+  let targetDurationSec = 0; // 0 = open-ended stopwatch
+  let sessionElapsedSec = 0;
   let perceivedTension = 3;
   let audioEnabled = true;
   let hapticEnabled = true;
   let wakeLock = null;
 
-  // Real-time physiological buffers
+  // Live telemetry buffers
   let currentHR = 68;
   let rrIntervals = [880, 895, 870, 905, 885];
   let hrHistory = [];
-  let coherenceScore = 62;
-  let rmssdScore = 54;
-  let coherenceSamples = [];
-  let rmssdSamples = [];
+  let coherenceScore = 54;
+  let rmssdScore = 52;
+  let activeHRBuffer = [];
+  let activeRMSSDBuffer = [];
+  let activeCohBuffer = [];
 
-  // Adaptive RSA amplitude tracker
+  // Adaptive RSA tracker
   let rateAmplitudeMap = {};
   let lockedRate = null;
   let lastBreathPhase = "";
@@ -1141,85 +1261,61 @@
   });
 
   /* =========================================================
-     5. 8-HOUR WORKDAY CHECKPOINTS & CALENDAR EXPORT
+     5. PASSIVE BACKGROUND RECORDING (OUTSIDE SESSIONS)
      ========================================================= */
-  function addHoursToTime(timeStr, addHrs) {
-    const [h, m] = timeStr.split(":").map(Number);
-    const totalMins = (h * 60 + m + Math.round(addHrs * 60)) % 1440;
-    const hh = String(Math.floor(totalMins / 60)).padStart(2, "0");
-    const mm = String(totalMins % 60).padStart(2, "0");
-    return `${hh}:${mm}`;
+  function savePassiveSnapshot(durationSecOverride = null) {
+    const avgHR = passiveHRBuffer.length
+      ? Math.round(passiveHRBuffer.reduce((a, b) => a + b, 0) / passiveHRBuffer.length)
+      : currentHR;
+    const avgRMSSD = passiveRMSSDBuffer.length
+      ? Math.round(passiveRMSSDBuffer.reduce((a, b) => a + b, 0) / passiveRMSSDBuffer.length)
+      : rmssdScore;
+    const avgCoh = passiveCohBuffer.length
+      ? Math.round(passiveCohBuffer.reduce((a, b) => a + b, 0) / passiveCohBuffer.length)
+      : coherenceScore;
+
+    const entry = {
+      id: `pas-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      type: "passive",
+      timestamp: new Date().toISOString(),
+      context: document.getElementById("passiveTagSelect").value,
+      durationSec: durationSecOverride || Math.max(30, passiveSecCounter),
+      cadence: 0,
+      hr: avgHR,
+      rmssd: avgRMSSD,
+      coherence: avgCoh,
+      tension: perceivedTension
+    };
+
+    logs.unshift(entry);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    passiveSecCounter = 0;
+    passiveHRBuffer = [];
+    passiveRMSSDBuffer = [];
+    passiveCohBuffer = [];
   }
 
-  function renderShiftGrid() {
-    const start = document.getElementById("shiftStartInput").value || "09:00";
-    const checkpoints = [
-      { offset: 0, name: "Shift Start", context: "Shift Start", dur: 180, label: "3m Baseline" },
-      { offset: 3, name: "Midday Reset", context: "Midday Reset", dur: 180, label: "3m Decompress" },
-      { offset: 5.5, name: "Post-Lunch Check", context: "Post-Meal", dur: 180, label: "3m Metabolic" },
-      { offset: 8, name: "Shift Off", context: "Shift Off", dur: 300, label: "5m Recovery" }
-    ];
-
-    const todayStr = new Date().toISOString().slice(0, 10);
-    const todayContexts = new Set(
-      sessions.filter((s) => s.timestamp.startsWith(todayStr)).map((s) => s.context)
-    );
-
-    const grid = document.getElementById("shiftGrid");
-    grid.innerHTML = "";
-    checkpoints.forEach((cp) => {
-      const t = addHoursToTime(start, cp.offset);
-      const isDone = todayContexts.has(cp.context);
-      const div = document.createElement("div");
-      div.className = `checkpoint-card ${isDone ? "done-cp" : ""}`;
-      div.innerHTML = `
-        <div class="cp-top"><span>${t}</span><span>${isDone ? "Logged ✓" : cp.label}</span></div>
-        <div class="cp-name">${cp.name}</div>
-        <div class="cp-meta">Tap to load protocol</div>
-      `;
-      div.onclick = () => {
-        document.getElementById("contextSelect").value = cp.context;
-        setDuration(cp.dur);
-        document.querySelectorAll(".checkpoint-card").forEach((c) => c.classList.remove("active-cp"));
-        div.classList.add("active-cp");
-      };
-      grid.appendChild(div);
-    });
-  }
-
-  document.getElementById("shiftStartInput").addEventListener("change", renderShiftGrid);
-
-  document.getElementById("btnEnableReminders").addEventListener("click", async () => {
-    if (!("Notification" in window)) {
-      alert("Browser notifications are not supported on this device. Use Calendar (.ics) export instead.");
-      return;
-    }
-    const perm = await Notification.requestPermission();
-    if (perm === "granted") {
-      new Notification("CADENCE Reminders Active", {
-        body: "You will be reminded at your 8-hour workday HRV spot-check checkpoints."
-      });
-    }
+  document.getElementById("btnCaptureSnapshotNow").addEventListener("click", () => {
+    savePassiveSnapshot(Math.max(30, passiveSecCounter));
+    const sub = document.getElementById("passiveSubtext");
+    sub.innerHTML = `<strong style="color:var(--peak);">Snapshot saved!</strong> (${currentHR} bpm · RMSSD ${rmssdScore} ms) · Next auto-snapshot in <strong id="passiveCountdown">05:00</strong>`;
   });
 
-  document.getElementById("btnExportICS").addEventListener("click", () => {
-    const start = document.getElementById("shiftStartInput").value || "09:00";
-    const offsets = [
-      { h: 0, title: "CADENCE: Shift Start HRV Spot-Check (3 min)" },
-      { h: 3, title: "CADENCE: Midday Reset HRV Spot-Check (3 min)" },
-      { h: 5.5, title: "CADENCE: Post-Lunch Autonomic Check (3 min)" },
-      { h: 8, title: "CADENCE: Shift Off Recovery Resonance (5 min)" }
-    ];
-    const now = new Date();
-    const ymd = now.toISOString().slice(0, 10).replace(/-/g, "");
-    let ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//CADENCE HRV//EN\r\n";
-    offsets.forEach((o, i) => {
-      const t = addHoursToTime(start, o.h).replace(":", "") + "00";
-      const tEnd = addHoursToTime(start, o.h + 0.08).replace(":", "") + "00";
-      ics += `BEGIN:VEVENT\r\nUID:cadence-${ymd}-${i}@cadence.app\r\nDTSTAMP:${ymd}T000000Z\r\nDTSTART:${ymd}T${t}\r\nDTEND:${ymd}T${tEnd}\r\nSUMMARY:${o.title}\r\nRRULE:FREQ=DAILY\r\nEND:VEVENT\r\n`;
-    });
-    ics += "END:VCALENDAR";
-    downloadFile("cadence-workday-checkpoints.ics", ics, "text/calendar");
+  document.getElementById("btnTogglePassive").addEventListener("click", (e) => {
+    passiveEnabled = !passiveEnabled;
+    const dot = document.getElementById("passiveDot");
+    const label = document.getElementById("passiveStateLabel");
+    if (passiveEnabled) {
+      dot.classList.remove("paused");
+      label.textContent = "Active";
+      label.style.color = "var(--peak)";
+      e.target.textContent = "Pause Auto-Log";
+    } else {
+      dot.classList.add("paused");
+      label.textContent = "Paused";
+      label.style.color = "var(--ink-soft)";
+      e.target.textContent = "Resume Auto-Log";
+    }
   });
 
   /* =========================================================
@@ -1242,17 +1338,18 @@
 
       isSimulating = false;
       document.getElementById("btnSimToggle").textContent = "Sim: Off";
-      document.getElementById("sensorStatusText").textContent = `Connected: ${bleDevice.name || "BLE Heart Rate Sensor"}`;
+      document.getElementById("sensorStatusText").textContent = `Connected: ${bleDevice.name || "Garmin / BLE Sensor"} (Streaming Passive & Active HRV)`;
       document.getElementById("btnConnectBLE").textContent = "Garmin / BLE Live";
+      requestWakeLock();
 
       bleDevice.addEventListener("gattserverdisconnected", () => {
         document.getElementById("sensorStatusText").textContent = "Sensor disconnected — switched to Simulation";
         document.getElementById("btnConnectBLE").textContent = "Connect Garmin / BLE";
         isSimulating = true;
-        document.getElementById("btnSimToggle").textContent = "Sim: Active";
+        document.getElementById("btnSimToggle").textContent = "Sim: Live";
       });
     } catch (err) {
-      console.warn("BLE connection cancelled or failed:", err);
+      console.warn("BLE cancelled or failed:", err);
     }
   });
 
@@ -1265,7 +1362,7 @@
     const hr = is16Bit ? data.getUint16(offset, true) : data.getUint8(offset);
     offset += is16Bit ? 2 : 1;
 
-    if (flags & 0x08) offset += 2; // energy expended
+    if (flags & 0x08) offset += 2;
 
     if (hasRR) {
       while (offset + 1 < data.byteLength) {
@@ -1282,10 +1379,10 @@
 
   document.getElementById("btnSimToggle").addEventListener("click", () => {
     isSimulating = !isSimulating;
-    document.getElementById("btnSimToggle").textContent = isSimulating ? "Sim: Active" : "Sim: Paused";
+    document.getElementById("btnSimToggle").textContent = isSimulating ? "Sim: Live" : "Sim: Paused";
     document.getElementById("sensorStatusText").textContent = isSimulating
-      ? "Sensor: Simulation Mode (Ready for Garmin / BLE Strap)"
-      : "Sensor: Paused";
+      ? "Stream: Simulation Mode (Pair Garmin / BLE anytime without stopping)"
+      : "Stream: Paused";
   });
 
   function pushRR(ms) {
@@ -1312,7 +1409,6 @@
 
     rmssdScore = computeRMSSD();
 
-    // Calculate sinusoidal coherence from peak-to-trough RSA smoothness
     if (hrHistory.length >= 10) {
       const recent = hrHistory.slice(-24);
       const maxH = Math.max(...recent);
@@ -1328,14 +1424,13 @@
       const ampFactor = Math.min(1, amp / 12);
       coherenceScore = Math.min(99, Math.max(18, Math.round((smoothness * 0.65 + ampFactor * 0.35) * 100)));
 
-      // Adaptive Resonance Lock tracking
-      if (isRunning && pacingMode === "adaptive" && !lockedRate) {
+      if (isSessionRunning && pacingMode === "adaptive" && !lockedRate) {
         const bucket = targetRate.toFixed(1);
         if (!rateAmplitudeMap[bucket]) rateAmplitudeMap[bucket] = [];
         rateAmplitudeMap[bucket].push(amp * smoothness);
 
         const buckets = Object.keys(rateAmplitudeMap);
-        if (elapsedSec >= 75 && buckets.length >= 3) {
+        if (sessionElapsedSec >= 60 && buckets.length >= 3) {
           let bestRate = targetRate;
           let bestScore = -1;
           buckets.forEach((r) => {
@@ -1359,14 +1454,19 @@
     document.getElementById("valRMSSD").textContent = rmssdScore;
     document.getElementById("valCoherence").textContent = coherenceScore;
 
-    if (isRunning) {
-      coherenceSamples.push(coherenceScore);
-      rmssdSamples.push(rmssdScore);
+    if (isSessionRunning) {
+      activeHRBuffer.push(currentHR);
+      activeRMSSDBuffer.push(rmssdScore);
+      activeCohBuffer.push(coherenceScore);
+    } else if (passiveEnabled) {
+      passiveHRBuffer.push(currentHR);
+      passiveRMSSDBuffer.push(rmssdScore);
+      passiveCohBuffer.push(coherenceScore);
     }
   }
 
   /* =========================================================
-     7. EYES-CLOSED AUDIO (WEB AUDIO) & ANDROID HAPTICS
+     7. EYES-CLOSED AUDIO & HAPTICS
      ========================================================= */
   let audioCtx = null;
 
@@ -1380,7 +1480,7 @@
       if (audioCtx.state === "suspended") audioCtx.resume();
 
       const now = audioCtx.currentTime;
-      const baseFreq = phase === "inhale" ? 256 : 192; // C4 -> G3
+      const baseFreq = phase === "inhale" ? 256 : 192;
       const freqs = coherenceScore >= 75 ? [baseFreq, baseFreq * 1.5] : [baseFreq];
 
       freqs.forEach((f) => {
@@ -1400,8 +1500,18 @@
   }
 
   /* =========================================================
-     8. PACER CONTROLS, WAKE LOCK & SESSION LIFECYCLE
+     8. FLEXIBLE SESSION CONTROLS & LIFECYCLE
      ========================================================= */
+  document.querySelectorAll("#durationPills .pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      if (isSessionRunning) return;
+      document.querySelectorAll("#durationPills .pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      targetDurationSec = parseInt(pill.dataset.sec, 10);
+      updateClockUI();
+    });
+  });
+
   document.querySelectorAll("#pacingModePills .pill").forEach((pill) => {
     pill.addEventListener("click", () => {
       document.querySelectorAll("#pacingModePills .pill").forEach((p) => p.classList.remove("active"));
@@ -1418,21 +1528,6 @@
   document.getElementById("rateSlider").addEventListener("input", (e) => {
     targetRate = parseFloat(e.target.value);
     document.getElementById("rateLabel").textContent = targetRate.toFixed(1);
-  });
-
-  function setDuration(sec) {
-    sessionDurationSec = sec;
-    remainingSec = sec;
-    document.querySelectorAll("#durationPills .pill").forEach((p) => {
-      p.classList.toggle("active", parseInt(p.dataset.sec, 10) === sec);
-    });
-    updateTimerDisplay();
-  }
-
-  document.querySelectorAll("#durationPills .pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      if (!isRunning) setDuration(parseInt(pill.dataset.sec, 10));
-    });
   });
 
   document.querySelectorAll("#tensionPills .pill").forEach((pill) => {
@@ -1455,80 +1550,109 @@
     e.target.textContent = `Haptic Pulse: ${hapticEnabled ? "ON" : "OFF"}`;
   });
 
-  function updateTimerDisplay() {
-    const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
-    const s = String(remainingSec % 60).padStart(2, "0");
-    document.getElementById("valTimer").textContent = `${m}:${s}`;
+  function formatMMSS(sec) {
+    const s = Math.max(0, sec);
+    const m = String(Math.floor(s / 60)).padStart(2, "0");
+    const rem = String(s % 60).padStart(2, "0");
+    return `${m}:${rem}`;
+  }
+
+  function updateClockUI() {
+    const valEl = document.getElementById("valTimer");
+    const unitEl = document.getElementById("timerTileUnit");
+    const labelEl = document.getElementById("timerTileLabel");
+
+    if (!isSessionRunning) {
+      if (targetDurationSec === 0) {
+        labelEl.textContent = "Session Clock";
+        valEl.textContent = "00:00";
+        unitEl.textContent = "open";
+      } else {
+        labelEl.textContent = "Target Time";
+        valEl.textContent = formatMMSS(targetDurationSec);
+        unitEl.textContent = "min";
+      }
+      return;
+    }
+
+    if (targetDurationSec === 0) {
+      labelEl.textContent = "Elapsed";
+      valEl.textContent = formatMMSS(sessionElapsedSec);
+      unitEl.textContent = "free";
+    } else {
+      labelEl.textContent = "Remaining";
+      valEl.textContent = formatMMSS(targetDurationSec - sessionElapsedSec);
+      unitEl.textContent = "min";
+    }
   }
 
   async function requestWakeLock() {
     try {
-      if ("wakeLock" in navigator) {
-        wakeLock = await navigator.wakeLock.request("screen");
-      }
+      if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
     } catch (_) {}
   }
 
-  function releaseWakeLock() {
-    if (wakeLock) {
-      wakeLock.release().catch(() => {});
-      wakeLock = null;
-    }
-  }
-
   document.getElementById("btnSessionToggle").addEventListener("click", () => {
-    if (!isRunning) {
-      isRunning = true;
-      elapsedSec = 0;
-      remainingSec = sessionDurationSec;
-      coherenceSamples = [];
-      rmssdSamples = [];
+    if (!isSessionRunning) {
+      // Flush any accumulated passive buffer before starting active session
+      if (passiveEnabled && passiveSecCounter >= 45) {
+        savePassiveSnapshot(passiveSecCounter);
+      }
+      isSessionRunning = true;
+      sessionElapsedSec = 0;
+      activeHRBuffer = [];
+      activeRMSSDBuffer = [];
+      activeCohBuffer = [];
       rateAmplitudeMap = {};
       lockedRate = null;
       lastBreathPhase = "";
       if (pacingMode === "adaptive") targetRate = 6.2;
       document.getElementById("adaptiveLockBadge").style.display = "none";
-      document.getElementById("btnSessionToggle").textContent = "Finish & Save";
+      document.getElementById("btnSessionToggle").textContent = "Finish & Save Breath";
       requestWakeLock();
+      updateClockUI();
     } else {
-      completeSession();
+      finishActiveSession();
     }
   });
 
-  function completeSession() {
-    isRunning = false;
-    releaseWakeLock();
-    document.getElementById("btnSessionToggle").textContent = "Start Session";
-    document.getElementById("breathPhaseText").textContent = "Session Logged";
-    document.getElementById("breathDetailText").textContent = "View longitudinal insights in Analytics & Vault.";
+  function finishActiveSession() {
+    isSessionRunning = false;
+    document.getElementById("btnSessionToggle").textContent = "Start Guided Breath";
+    document.getElementById("breathPhaseText").textContent = "Session Saved · Passive Resumed";
+    document.getElementById("breathDetailText").textContent = "Background HRV tracking continues automatically.";
 
-    const avgRMSSD = rmssdSamples.length
-      ? Math.round(rmssdSamples.reduce((a, b) => a + b, 0) / rmssdSamples.length)
+    const avgHR = activeHRBuffer.length
+      ? Math.round(activeHRBuffer.reduce((a, b) => a + b, 0) / activeHRBuffer.length)
+      : currentHR;
+    const avgRMSSD = activeRMSSDBuffer.length
+      ? Math.round(activeRMSSDBuffer.reduce((a, b) => a + b, 0) / activeRMSSDBuffer.length)
       : rmssdScore;
-    const avgCoh = coherenceSamples.length
-      ? Math.round(coherenceSamples.reduce((a, b) => a + b, 0) / coherenceSamples.length)
+    const avgCoh = activeCohBuffer.length
+      ? Math.round(activeCohBuffer.reduce((a, b) => a + b, 0) / activeCohBuffer.length)
       : coherenceScore;
 
-    const record = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    const entry = {
+      id: `act-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      type: "active",
       timestamp: new Date().toISOString(),
-      context: document.getElementById("contextSelect").value,
-      durationSec: Math.max(15, elapsedSec),
+      context: document.getElementById("contextInput").value.trim() || "Guided Breath",
+      durationSec: Math.max(15, sessionElapsedSec),
       cadence: parseFloat((lockedRate || targetRate).toFixed(1)),
+      hr: avgHR,
       rmssd: avgRMSSD,
       coherence: avgCoh,
       tension: perceivedTension
     };
 
-    sessions.unshift(record);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
-    remainingSec = sessionDurationSec;
-    updateTimerDisplay();
-    renderShiftGrid();
+    logs.unshift(entry);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    sessionElapsedSec = 0;
+    updateClockUI();
   }
 
   /* =========================================================
-     9. ANIMATION & PHYSIOLOGICAL LOOP (60FPS CANVAS + 1HZ TICK)
+     9. CANVAS ANIMATION & 1HZ TELEMETRY TICK
      ========================================================= */
   const canvas = document.getElementById("waveCanvas");
   const ctx = canvas.getContext("2d");
@@ -1545,7 +1669,6 @@
     const goldColor = style.getPropertyValue("--accent-gold").trim();
     const borderColor = style.getPropertyValue("--border").trim();
 
-    // Subtle baseline axis
     ctx.strokeStyle = borderColor;
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -1553,7 +1676,6 @@
     ctx.lineTo(w, h / 2);
     ctx.stroke();
 
-    // Breath phase calculation (42% inhale, 58% exhale for vagal efficiency)
     const cycleSec = 60 / targetRate;
     const phasePos = (animTime % cycleSec) / cycleSec;
     const isInhale = phasePos < 0.42;
@@ -1561,7 +1683,7 @@
       ? Math.sin((phasePos / 0.42) * (Math.PI / 2))
       : Math.cos(((phasePos - 0.42) / 0.58) * (Math.PI / 2));
 
-    if (isRunning) {
+    if (isSessionRunning) {
       const currentPhase = isInhale ? "inhale" : "exhale";
       if (currentPhase !== lastBreathPhase) {
         lastBreathPhase = currentPhase;
@@ -1569,33 +1691,39 @@
       }
       if (pacingMode === "unforced") {
         document.getElementById("breathPhaseText").textContent = "Unforced Natural Flow";
-        document.getElementById("breathDetailText").textContent = "Breathe effortlessly without counting seconds";
+        document.getElementById("breathDetailText").textContent = "Breathe effortlessly · Press Finish whenever ready";
       } else {
         document.getElementById("breathPhaseText").textContent = isInhale ? "Inhale Smoothly" : "Exhale Slowly";
         document.getElementById("breathDetailText").textContent = `${targetRate.toFixed(1)} breaths/min · Coherence ${coherenceScore}%`;
       }
+
+      // Draw Guide Breath Wave only when guided session is running
+      ctx.strokeStyle = goldColor;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let x = 0; x < w; x += 4) {
+        const t = animTime - (w - x) * 0.015;
+        const p = ((t % cycleSec) + cycleSec) % cycleSec / cycleSec;
+        const yNorm = p < 0.42
+          ? Math.sin((p / 0.42) * Math.PI - Math.PI / 2)
+          : Math.sin(((p - 0.42) / 0.58) * Math.PI + Math.PI / 2);
+        const y = h / 2 - yNorm * (h * 0.34);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      const orbY = h / 2 - (breathWave - 0.5) * (h * 0.62);
+      ctx.fillStyle = goldColor;
+      ctx.beginPath();
+      ctx.arc(w - 28, orbY, 8 + breathWave * 5, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    // Draw Guide Breath Wave (Gold)
-    ctx.strokeStyle = goldColor;
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    for (let x = 0; x < w; x += 4) {
-      const t = animTime - (w - x) * 0.015;
-      const p = ((t % cycleSec) + cycleSec) % cycleSec / cycleSec;
-      const yNorm = p < 0.42
-        ? Math.sin((p / 0.42) * Math.PI - Math.PI / 2)
-        : Math.sin(((p - 0.42) / 0.58) * Math.PI + Math.PI / 2);
-      const y = h / 2 - yNorm * (h * 0.34);
-      if (x === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    // Draw Live HR Oscillation Wave (Primary Ink)
+    // Always draw Live HR Oscillation Wave (Passive & Active)
     if (hrHistory.length > 2) {
       ctx.strokeStyle = inkColor;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
       const step = w / Math.max(30, hrHistory.length - 1);
       hrHistory.forEach((val, idx) => {
@@ -1607,13 +1735,6 @@
       });
       ctx.stroke();
     }
-
-    // Breathing Orb Indicator on right edge
-    const orbY = h / 2 - (breathWave - 0.5) * (h * 0.62);
-    ctx.fillStyle = goldColor;
-    ctx.beginPath();
-    ctx.arc(w - 28, orbY, 8 + breathWave * 5, 0, Math.PI * 2);
-    ctx.fill();
   }
 
   let lastFrame = performance.now();
@@ -1625,111 +1746,214 @@
   }
   requestAnimationFrame(loop);
 
-  // 1-second simulation & timer tick
   setInterval(() => {
     if (isSimulating) {
       const cycleSec = 60 / targetRate;
       const phasePos = (animTime % cycleSec) / cycleSec;
       const rsaWave = Math.sin(phasePos * Math.PI * 2);
-      const jitter = isRunning ? (Math.random() - 0.5) * 1.4 : (Math.random() - 0.5) * 4.5;
-      const amp = isRunning ? 6.5 : 3.2;
-      const simHR = 68 + rsaWave * amp + jitter;
+      const jitter = isSessionRunning ? (Math.random() - 0.5) * 1.4 : (Math.random() - 0.5) * 5.2;
+      const amp = isSessionRunning ? 6.5 : 2.8;
+      const simHR = (isSessionRunning ? 66 : 72) + rsaWave * amp + jitter;
       const simRR = Math.round(60000 / simHR);
       pushRR(simRR);
       updateTelemetry(simHR);
     }
 
-    if (isRunning) {
-      elapsedSec++;
-      remainingSec--;
-
-      // Adaptive sweep step every 25s if not yet locked
-      if (pacingMode === "adaptive" && !lockedRate && elapsedSec % 25 === 0 && targetRate > 4.6) {
+    if (isSessionRunning) {
+      sessionElapsedSec++;
+      if (pacingMode === "adaptive" && !lockedRate && sessionElapsedSec % 20 === 0 && targetRate > 4.6) {
         targetRate = Math.max(4.5, parseFloat((targetRate - 0.3).toFixed(1)));
       }
-
-      updateTimerDisplay();
-      if (remainingSec <= 0) {
-        completeSession();
+      updateClockUI();
+      if (targetDurationSec > 0 && sessionElapsedSec >= targetDurationSec) {
+        finishActiveSession();
+      }
+    } else if (passiveEnabled && (isSimulating || bleDevice)) {
+      passiveSecCounter++;
+      const rem = PASSIVE_INTERVAL_SEC - passiveSecCounter;
+      const cdEl = document.getElementById("passiveCountdown");
+      if (cdEl) cdEl.textContent = formatMMSS(rem);
+      if (passiveSecCounter >= PASSIVE_INTERVAL_SEC) {
+        savePassiveSnapshot(PASSIVE_INTERVAL_SEC);
       }
     }
   }, 1000);
 
   /* =========================================================
-     10. ANALYTICS, SVG CHART, SYNC VAULT & PDF REPORT
+     10. DAILY AUTONOMIC SYNTHESIS ENGINE & ANALYTICS
      ========================================================= */
+  const dateInput = document.getElementById("summaryDateInput");
+  dateInput.value = new Date().toISOString().slice(0, 10);
+  dateInput.addEventListener("change", renderDailySynthesis);
+
+  function renderDailySynthesis() {
+    const targetDate = dateInput.value || new Date().toISOString().slice(0, 10);
+    const dayLogs = logs.filter((l) => l.timestamp.startsWith(targetDate));
+
+    const badge = document.getElementById("dailyStateBadge");
+    const headline = document.getElementById("dailyHeadline");
+    const narrative = document.getElementById("dailyNarrative");
+    const rxList = document.getElementById("dailyRxList");
+
+    const passiveCount = dayLogs.filter((l) => l.type === "passive").length;
+    const activeCount = dayLogs.filter((l) => l.type === "active").length;
+    document.getElementById("dayCountTotal").textContent = dayLogs.length;
+    document.getElementById("dayCountBreakdown").textContent = `${passiveCount} passive, ${activeCount} active`;
+
+    if (dayLogs.length === 0) {
+      badge.className = "state-badge state-neutral";
+      badge.textContent = "No Logs For Selected Date";
+      document.getElementById("dayAvgRMSSD").textContent = "--";
+      document.getElementById("dayAvgHR").textContent = "--";
+      headline.textContent = `No passive snapshots or active sessions recorded on ${targetDate}.`;
+      narrative.textContent = "Keep your Garmin/BLE sensor paired in the background while working, or click 'Load Full-Day Sample' below to preview the daily synthesis engine.";
+      rxList.innerHTML = `
+        <li>
+          <strong>1. Enable Background Stream</strong>
+          Connect your Garmin / BLE sensor on the Live Monitor tab; CADENCE will automatically log passive snapshots every 5 minutes without requiring a formal timer.
+        </li>
+      `;
+      return;
+    }
+
+    const avgRMSSD = Math.round(dayLogs.reduce((a, b) => a + b.rmssd, 0) / dayLogs.length);
+    const avgHR = Math.round(dayLogs.reduce((a, b) => a + b.hr, 0) / dayLogs.length);
+    const avgTension = (dayLogs.reduce((a, b) => a + (b.tension || 3), 0) / dayLogs.length).toFixed(1);
+
+    document.getElementById("dayAvgRMSSD").textContent = avgRMSSD;
+    document.getElementById("dayAvgHR").textContent = avgHR;
+
+    // Identify lowest RMSSD activity window of the day
+    let lowestEntry = dayLogs[0];
+    let highestEntry = dayLogs[0];
+    dayLogs.forEach((l) => {
+      if (l.rmssd < lowestEntry.rmssd) lowestEntry = l;
+      if (l.rmssd > highestEntry.rmssd) highestEntry = l;
+    });
+
+    const lowTime = new Date(lowestEntry.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const highTime = new Date(highestEntry.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+    // Compare against overall 14-day baseline
+    const allAvgRMSSD = logs.length
+      ? Math.round(logs.slice(0, 50).reduce((a, b) => a + b.rmssd, 0) / Math.min(50, logs.length))
+      : avgRMSSD;
+
+    const prescriptions = [];
+
+    if (avgRMSSD < Math.max(42, allAvgRMSSD * 0.85)) {
+      badge.className = "state-badge state-strain";
+      badge.textContent = "Sympathetic Strain Detected";
+      headline.textContent = `Elevated autonomic load across ${dayLogs.length} readings (Mean RMSSD ${avgRMSSD} ms vs. ${allAvgRMSSD} ms baseline).`;
+      narrative.textContent = `Your vagal tone dipped sharpest during "${lowestEntry.context}" around ${lowTime} (${lowestEntry.rmssd} ms, ${lowestEntry.hr} bpm), while subjective tension averaged ${avgTension}/5. Your nervous system spent prolonged time in sympathetic drive.`;
+
+      prescriptions.push({
+        title: "Immediate 4–5 Min Resonance Downshift",
+        desc: `Run an Adaptive Lock session at ~5.2–5.5 br/min before ending your workday to clear residual cortisol and prevent sleep fragmentation.`
+      });
+      if (lowestEntry.context.toLowerCase().includes("meal")) {
+        prescriptions.push({
+          title: "Post-Prandial Vagal Support",
+          desc: `Your sharpest HRV drop occurred after eating (${lowTime}). Take a 10-minute light walk or avoid heavy refined carbs at lunch tomorrow.`
+        });
+      } else {
+        prescriptions.push({
+          title: `Buffer Around "${lowestEntry.context}"`,
+          desc: `Insert a 90-second Unforced Natural breath break right before ${lowestEntry.context} tomorrow to blunt sympathetic spikes.`
+        });
+      }
+      prescriptions.push({
+        title: "Evening Recovery & Caffeine Cutoff",
+        desc: "Halt caffeine intake immediately and prioritize 7.5+ hours of sleep; avoid high-intensity anaerobic training until morning RMSSD rebounds."
+      });
+    } else if (avgRMSSD >= allAvgRMSSD * 1.05 && avgRMSSD >= 52) {
+      badge.className = "state-badge state-optimal";
+      badge.textContent = "High Vagal Reserve · Recovered";
+      headline.textContent = `Strong autonomic resilience today (Mean RMSSD ${avgRMSSD} ms, Mean HR ${avgHR} bpm).`;
+      narrative.textContent = `Across ${passiveCount} passive snapshots and ${activeCount} active sessions, your nervous system maintained healthy parasympathetic balance—peaking during "${highestEntry.context}" at ${highTime} (${highestEntry.rmssd} ms).`;
+
+      prescriptions.push({
+        title: "Optimal Window for Deep Cognitive or Physical Load",
+        desc: "Your autonomic readiness supports high-focus strategic work or higher-intensity training sessions today."
+      });
+      prescriptions.push({
+        title: "Maintain Micro-Recovery Habit",
+        desc: `Keep using brief 2-minute resets around "${lowestEntry.context}" (${lowTime}) where RMSSD dipped mildly to ${lowestEntry.rmssd} ms.`
+      });
+    } else {
+      badge.className = "state-badge state-neutral";
+      badge.textContent = "Balanced / Steady State";
+      headline.textContent = `Steady autonomic baseline across ${dayLogs.length} readings (Mean RMSSD ${avgRMSSD} ms).`;
+      narrative.textContent = `Your physiological load remained within normal bounds today. Highest recovery appeared at ${highTime} (${highestEntry.context}, ${highestEntry.rmssd} ms) and lowest at ${lowTime} (${lowestEntry.context}, ${lowestEntry.rmssd} ms).`;
+
+      prescriptions.push({
+        title: activeCount === 0 ? "Add One 3-Min Active Resonance Session" : "Sustain Current Cadence",
+        desc: activeCount === 0
+          ? "All of today's logs were passive background snapshots. Adding one 3-minute guided breath session will actively train baroreflex sensitivity."
+          : `Your active breathing lifted coherence to ${highestEntry.coherence}%. Repeat a short session before sleep to consolidate recovery.`
+      });
+      prescriptions.push({
+        title: `Watch "${lowestEntry.context}" Load`,
+        desc: `Monitor whether "${lowestEntry.context}" consistently marks your daily low point over the next 3 days.`
+      });
+    }
+
+    rxList.innerHTML = prescriptions.map((p) => `
+      <li>
+        <strong>${p.title}</strong>
+        ${p.desc}
+      </li>
+    `).join("");
+  }
+
   function renderAnalytics() {
     document.getElementById("printDateLine").textContent =
-      `Generated on ${new Date().toLocaleDateString("en-US", { dateStyle: "full" })} · Total Logs: ${sessions.length}`;
+      `Generated on ${new Date().toLocaleDateString("en-US", { dateStyle: "full" })} · Total Logs: ${logs.length}`;
 
-    document.getElementById("statTotalSessions").textContent = sessions.length;
+    document.getElementById("statTotalSessions").textContent = logs.length;
 
-    if (sessions.length > 0) {
-      const recent14 = sessions.slice(0, 28);
-      const avgRMSSD = Math.round(recent14.reduce((a, b) => a + b.rmssd, 0) / recent14.length);
-      const avgCoh = Math.round(recent14.reduce((a, b) => a + b.coherence, 0) / recent14.length);
-      const latest = sessions[0];
-      const deltaPct = Math.round(((latest.rmssd - avgRMSSD) / Math.max(1, avgRMSSD)) * 100);
-
+    if (logs.length > 0) {
+      const recent = logs.slice(0, 60);
+      const avgRMSSD = Math.round(recent.reduce((a, b) => a + b.rmssd, 0) / recent.length);
       document.getElementById("statBaselineRMSSD").textContent = avgRMSSD;
-      document.getElementById("statBaselineStatus").textContent =
-        deltaPct >= 0
-          ? `Latest session is +${deltaPct}% above baseline (Optimal)`
-          : `Latest session is ${deltaPct}% below baseline (Prioritize recovery)`;
-      document.getElementById("statMeanCoherence").textContent = avgCoh;
 
-      // Best cadence
-      let best = sessions[0];
-      sessions.forEach((s) => {
-        if (s.coherence > best.coherence) best = s;
-      });
-      document.getElementById("statSweetSpot").textContent = best.cadence.toFixed(1);
-
-      // Context Impact Analysis
-      const byCtx = {};
-      sessions.forEach((s) => {
-        if (!byCtx[s.context]) byCtx[s.context] = [];
-        byCtx[s.context].push(s.rmssd);
-      });
-      let lowestCtx = null;
-      let lowestAvg = 999;
-      Object.entries(byCtx).forEach(([ctxName, vals]) => {
-        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-        if (avg < lowestAvg) {
-          lowestAvg = avg;
-          lowestCtx = ctxName;
-        }
-      });
-      if (lowestCtx) {
-        document.getElementById("insightContextText").textContent =
-          `Your lowest average RMSSD (${Math.round(lowestAvg)} ms) occurs during "${lowestCtx}" checkpoints. Schedule a 5-minute resonance reset during this window.`;
+      const passiveLogs = logs.filter((l) => l.type === "passive");
+      const activeLogs = logs.filter((l) => l.type === "active");
+      if (passiveLogs.length > 0 && activeLogs.length > 0) {
+        const pAvg = passiveLogs.reduce((a, b) => a + b.rmssd, 0) / passiveLogs.length;
+        const aAvg = activeLogs.reduce((a, b) => a + b.rmssd, 0) / activeLogs.length;
+        const lift = Math.round(((aAvg - pAvg) / Math.max(1, pAvg)) * 100);
+        document.getElementById("statResonanceLift").textContent = (lift >= 0 ? "+" : "") + lift;
+      } else {
+        document.getElementById("statResonanceLift").textContent = "--";
       }
 
-      // Recovery Velocity
-      const highTension = sessions.filter((s) => s.tension >= 4);
-      if (highTension.length > 0) {
-        const avgHighCoh = Math.round(highTension.reduce((a, b) => a + b.coherence, 0) / highTension.length);
-        document.getElementById("insightRecoveryText").textContent =
-          `Across ${highTension.length} high-tension sessions (4–5/5), you achieved an average coherence of ${avgHighCoh}%, confirming rapid vagal downshift.`;
+      if (activeLogs.length > 0) {
+        let best = activeLogs[0];
+        activeLogs.forEach((s) => {
+          if (s.coherence > best.coherence) best = s;
+        });
+        document.getElementById("statSweetSpot").textContent = best.cadence.toFixed(1);
       }
     }
 
+    renderDailySynthesis();
     renderTrendSVG();
     renderLedgerTable();
   }
 
   function renderTrendSVG() {
     const container = document.getElementById("trendChartContainer");
-    const data = [...sessions].slice(0, 14).reverse();
+    const data = [...logs].slice(0, 20).reverse();
     if (data.length < 2) {
-      container.innerHTML = `<p style="font-size:0.8rem; color:var(--ink-muted); padding:14px 0;">Record at least 2 sessions (or click "Load 14-Day Sample") to visualize longitudinal trends.</p>`;
+      container.innerHTML = `<p style="font-size:0.8rem; color:var(--ink-muted); padding:14px 0;">Record at least 2 passive snapshots or sessions (or click "Load Full-Day Sample") to visualize your trajectory.</p>`;
       return;
     }
 
     const w = 780;
     const h = 180;
     const pad = 28;
-    const maxR = Math.max(90, ...data.map((d) => d.rmssd));
+    const maxR = Math.max(95, ...data.map((d) => d.rmssd));
     const ptsRMSSD = data.map((d, i) => {
       const x = pad + (i / (data.length - 1)) * (w - pad * 2);
       const y = h - pad - (d.rmssd / maxR) * (h - pad * 2);
@@ -1750,83 +1974,95 @@
         ${data.map((d, i) => {
           const x = pad + (i / (data.length - 1)) * (w - pad * 2);
           const y = h - pad - (d.rmssd / maxR) * (h - pad * 2);
-          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--ink)" />`;
+          const fill = d.type === "active" ? "var(--peak)" : "var(--ink)";
+          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${fill}" />`;
         }).join("")}
       </svg>
-      <div style="display:flex; gap:16px; font-size:0.74rem; color:var(--ink-muted); margin-top:4px;">
-        <span><strong>— Solid Line:</strong> RMSSD (ms)</span>
-        <span style="color:var(--accent-gold);"><strong>--- Dashed Line:</strong> Coherence (%)</span>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.74rem; color:var(--ink-muted); margin-top:4px;">
+        <span><strong>● Dark Dot:</strong> Passive Snapshot</span>
+        <span style="color:var(--peak);"><strong>● Green Dot:</strong> Active Guided Session</span>
+        <span style="color:var(--accent-gold);"><strong>--- Dashed:</strong> Coherence (%)</span>
       </div>
     `;
   }
 
   function renderLedgerTable() {
     const tbody = document.getElementById("ledgerBody");
-    if (sessions.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" style="color:var(--ink-muted);">No sessions recorded yet.</td></tr>`;
+    if (logs.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="color:var(--ink-muted);">No telemetry logged yet.</td></tr>`;
       return;
     }
-    tbody.innerHTML = sessions.slice(0, 40).map((s) => {
+    tbody.innerHTML = logs.slice(0, 50).map((s) => {
       const dt = new Date(s.timestamp).toLocaleString([], {
         month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
       });
+      const badge = s.type === "active"
+        ? `<span class="type-pill type-active">Active (${s.cadence} br/m)</span>`
+        : `<span class="type-pill type-passive">Passive Auto</span>`;
+      const durText = s.durationSec >= 60 ? `${Math.round(s.durationSec / 60)}m` : `${s.durationSec}s`;
       return `
         <tr>
           <td>${dt}</td>
+          <td>${badge}</td>
           <td><strong>${s.context}</strong></td>
-          <td>${Math.round(s.durationSec / 60)}m</td>
-          <td>${s.cadence.toFixed(1)} br/m</td>
+          <td>${durText}</td>
+          <td>${s.hr} bpm</td>
           <td><strong>${s.rmssd} ms</strong></td>
           <td>${s.coherence}%</td>
-          <td>${s.tension}/5</td>
         </tr>
       `;
     }).join("");
   }
 
-  // Sample 14-day dataset generator
+  // Full-day mixed passive + active sample dataset
   document.getElementById("btnLoadSample").addEventListener("click", () => {
-    const contexts = ["Shift Start", "Midday Reset", "Post-Meal", "Shift Off"];
-    const now = Date.now();
-    const sample = [];
-    for (let d = 0; d < 14; d++) {
-      const ctx = contexts[d % contexts.length];
-      const base = ctx === "Post-Meal" ? 42 : ctx === "Shift Start" ? 64 : 56;
-      sample.push({
-        id: `sample-${d}-${now}`,
-        timestamp: new Date(now - d * 86400000).toISOString(),
-        context: ctx,
-        durationSec: ctx === "Shift Off" ? 300 : 180,
-        cadence: parseFloat((5.2 + (d % 4) * 0.2).toFixed(1)),
-        rmssd: base + (d % 7) * 3,
-        coherence: ctx === "Post-Meal" ? 66 : 82 + (d % 10),
-        tension: ctx === "Midday Reset" ? 4 : 2
-      });
-    }
-    mergeSessionLists(sample);
+    const today = dateInput.value || new Date().toISOString().slice(0, 10);
+    const timeline = [
+      { time: "08:30:00", type: "active", context: "Morning Baseline", dur: 240, cad: 5.4, hr: 63, rmssd: 68, coh: 86, ten: 2 },
+      { time: "10:15:00", type: "passive", context: "Desk / Deep Work", dur: 300, cad: 0, hr: 72, rmssd: 51, coh: 48, ten: 3 },
+      { time: "11:45:00", type: "passive", context: "Meeting / Calls", dur: 300, cad: 0, hr: 79, rmssd: 38, coh: 34, ten: 4 },
+      { time: "13:10:00", type: "passive", context: "Post-Meal / Digestion", dur: 300, cad: 0, hr: 82, rmssd: 34, coh: 31, ten: 3 },
+      { time: "14:00:00", type: "active", context: "Focus Reset", dur: 180, cad: 5.2, hr: 67, rmssd: 61, coh: 84, ten: 4 },
+      { time: "16:20:00", type: "passive", context: "Desk / Deep Work", dur: 300, cad: 0, hr: 74, rmssd: 46, coh: 44, ten: 3 },
+      { time: "17:45:00", type: "active", context: "High-Stress Decompress", dur: 300, cad: 5.2, hr: 64, rmssd: 66, coh: 89, ten: 4 }
+    ];
+
+    const generated = timeline.map((item, idx) => ({
+      id: `sample-${today}-${idx}`,
+      type: item.type,
+      timestamp: `${today}T${item.time}`,
+      context: item.context,
+      durationSec: item.dur,
+      cadence: item.cad,
+      hr: item.hr,
+      rmssd: item.rmssd,
+      coherence: item.coh,
+      tension: item.ten
+    }));
+
+    mergeLogLists(generated);
     renderAnalytics();
-    renderShiftGrid();
   });
 
-  // Cross-Device Sync Phrase (Compact Base64 UTF-8)
-  function mergeSessionLists(incoming) {
+  // Cross-Device Sync Phrase
+  function mergeLogLists(incoming) {
     const map = new Map();
-    sessions.forEach((s) => map.set(s.id, s));
+    logs.forEach((s) => map.set(s.id, s));
     incoming.forEach((s) => {
       if (s && s.id && s.timestamp) map.set(s.id, s);
     });
-    sessions = Array.from(map.values()).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+    logs = Array.from(map.values()).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
   }
 
   document.getElementById("btnCopySyncKey").addEventListener("click", async () => {
-    const compact = sessions.slice(0, 60).map((s) => [
-      s.id, s.timestamp, s.context, s.durationSec, s.cadence, s.rmssd, s.coherence, s.tension
+    const compact = logs.slice(0, 70).map((s) => [
+      s.id, s.type, s.timestamp, s.context, s.durationSec, s.cadence, s.hr, s.rmssd, s.coherence, s.tension
     ]);
-    const encoded = "CADENCE:" + btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
+    const encoded = "CADENCE3:" + btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
     try {
       await navigator.clipboard.writeText(encoded);
-      alert("Sync Phrase copied! Paste it on your phone or laptop under Analytics & Vault -> Paste Sync Phrase.");
+      alert("Sync Phrase copied! Paste it on your phone or laptop under Daily Synthesis & Vault -> Paste Sync Phrase.");
     } catch (_) {
       prompt("Copy your Sync Phrase manually:", encoded);
     }
@@ -1839,30 +2075,31 @@
 
   document.getElementById("btnMergeSyncPhrase").addEventListener("click", () => {
     const raw = document.getElementById("syncPhraseInput").value.trim();
-    if (!raw.startsWith("CADENCE:")) {
-      alert("Invalid Sync Phrase. Must start with CADENCE:");
+    if (!raw.startsWith("CADENCE3:")) {
+      alert("Invalid Sync Phrase. Must start with CADENCE3:");
       return;
     }
     try {
-      const parsed = JSON.parse(decodeURIComponent(escape(atob(raw.slice(8)))));
+      const parsed = JSON.parse(decodeURIComponent(escape(atob(raw.slice(9)))));
       const restored = parsed.map((arr) => ({
         id: arr[0],
-        timestamp: arr[1],
-        context: arr[2],
-        durationSec: arr[3],
-        cadence: arr[4],
-        rmssd: arr[5],
-        coherence: arr[6],
-        tension: arr[7]
+        type: arr[1],
+        timestamp: arr[2],
+        context: arr[3],
+        durationSec: arr[4],
+        cadence: arr[5],
+        hr: arr[6],
+        rmssd: arr[7],
+        coherence: arr[8],
+        tension: arr[9]
       }));
-      mergeSessionLists(restored);
+      mergeLogLists(restored);
       renderAnalytics();
-      renderShiftGrid();
       document.getElementById("syncPhraseInput").value = "";
       document.getElementById("syncPasteArea").style.display = "none";
-      alert(`Merged successfully. Total unique sessions: ${sessions.length}`);
+      alert(`Merged successfully. Total unique records: ${logs.length}`);
     } catch (_) {
-      alert("Could not decode Sync Phrase. Ensure the entire text was copied.");
+      alert("Could not decode Sync Phrase. Ensure the full text was copied.");
     }
   });
 
@@ -1877,7 +2114,7 @@
   }
 
   document.getElementById("btnExportJSON").addEventListener("click", () => {
-    downloadFile(`cadence-vault-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(sessions, null, 2), "application/json");
+    downloadFile(`cadence-vault-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(logs, null, 2), "application/json");
   });
 
   document.getElementById("inputImportJSON").addEventListener("change", (e) => {
@@ -1888,9 +2125,8 @@
       try {
         const data = JSON.parse(reader.result);
         if (Array.isArray(data)) {
-          mergeSessionLists(data);
+          mergeLogLists(data);
           renderAnalytics();
-          renderShiftGrid();
           alert(`Imported and merged ${data.length} records.`);
         }
       } catch (_) {
@@ -1901,23 +2137,20 @@
   });
 
   document.getElementById("btnExportCSV").addEventListener("click", () => {
-    const header = "id,timestamp,context,duration_sec,cadence_br_min,rmssd_ms,coherence_pct,perceived_tension\n";
-    const rows = sessions.map((s) =>
-      `${s.id},${s.timestamp},"${s.context}",${s.durationSec},${s.cadence},${s.rmssd},${s.coherence},${s.tension}`
+    const header = "id,type,timestamp,context,duration_sec,cadence_br_min,hr_bpm,rmssd_ms,coherence_pct,perceived_tension\n";
+    const rows = logs.map((s) =>
+      `${s.id},${s.type},${s.timestamp},"${s.context}",${s.durationSec},${s.cadence},${s.hr},${s.rmssd},${s.coherence},${s.tension}`
     ).join("\n");
     downloadFile(`cadence-telemetry-${new Date().toISOString().slice(0, 10)}.csv`, header + rows, "text/csv");
   });
 
-  document.getElementById("btnPrintPDF").addEventListener("click", () => {
-    window.print();
-  });
+  document.getElementById("btnPrintPDF").addEventListener("click", () => window.print());
 
   document.getElementById("btnClearLogs").addEventListener("click", () => {
-    if (confirm("Delete all local session logs on this device?")) {
-      sessions = [];
+    if (confirm("Delete all passive snapshots and active sessions on this device?")) {
+      logs = [];
       localStorage.removeItem(STORAGE_KEY);
       renderAnalytics();
-      renderShiftGrid();
     }
   });
 
@@ -1933,11 +2166,11 @@
       url: "https://doi.org/10.3389/fpsyg.2014.00756"
     },
     {
-      title: "The Effects of Heart Rate Variability Biofeedback on Workplace Stress and Executive Function",
-      journal: "Applied Psychophysiology and Biofeedback",
-      year: "2022",
-      abstract: "Demonstrates that brief daily HRV biofeedback spot-checks significantly elevate RMSSD and reduce cognitive fatigue across knowledge workers.",
-      url: "https://pubmed.ncbi.nlm.nih.gov/?term=heart+rate+variability+biofeedback+workplace+stress"
+      title: "Ambulatory Heart Rate Variability Monitoring in Daily Work and Recovery",
+      journal: "Psychophysiology · Kim et al.",
+      year: "2021",
+      abstract: "Demonstrates how passive 5-minute ambulatory RMSSD windows capture cognitive workload, meeting stress, and post-prandial autonomic shifts.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/?term=ambulatory+heart+rate+variability+workplace+stress"
     },
     {
       title: "Heart Rate Variability and Cardiac Vagal Tone in Psychophysiological Research",
@@ -1958,13 +2191,12 @@
   async function loadLiterature(forceRefresh = false) {
     const topic = document.getElementById("litTopicSelect").value;
     const statusEl = document.getElementById("litStatusText");
-    const grid = document.getElementById("litGrid");
 
     const queries = {
       all: '("heart rate variability biofeedback" OR "resonance frequency breathing")',
       biofeedback: '("heart rate variability biofeedback" AND "vagal")',
       resonance: '("resonance frequency breathing" OR "slow paced breathing" AND "baroreflex")',
-      workplace: '("heart rate variability" AND ("workplace stress" OR "autonomic recovery"))'
+      workplace: '("heart rate variability" AND ("workplace stress" OR "ambulatory"))'
     };
 
     const cache = JSON.parse(localStorage.getItem(LIT_CACHE_KEY) || "{}");
@@ -1979,7 +2211,7 @@
       const q = encodeURIComponent(queries[topic]);
       const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&resultType=core&pageSize=6&sort_date:y%20desc&format=json`;
       const res = await fetch(url);
-      if (!res.ok) throw new Error("Network response error");
+      if (!res.ok) throw new Error("Network error");
       const json = await res.json();
       const results = (json.resultList?.result || []).map((item) => ({
         title: item.title || "Untitled Study",
@@ -1997,7 +2229,7 @@
         renderLiteratureCards(results);
         statusEl.textContent = `Live feed updated (${results.length} peer-reviewed publications cached offline).`;
       } else {
-        throw new Error("Empty result");
+        throw new Error("Empty");
       }
     } catch (_) {
       renderLiteratureCards(cache[topic] || FALLBACK_PAPERS);
@@ -2006,8 +2238,7 @@
   }
 
   function renderLiteratureCards(list) {
-    const grid = document.getElementById("litGrid");
-    grid.innerHTML = list.map((p) => `
+    document.getElementById("litGrid").innerHTML = list.map((p) => `
       <article class="lit-card">
         <div>
           <div class="lit-meta">${p.year} · ${p.journal}</div>
@@ -2024,9 +2255,7 @@
   document.getElementById("btnRefreshLit").addEventListener("click", () => loadLiterature(true));
   document.getElementById("litTopicSelect").addEventListener("change", () => loadLiterature(false));
 
-  // Initial render
-  renderShiftGrid();
-  updateTimerDisplay();
+  updateClockUI();
 })();
 </script>
 </body>
